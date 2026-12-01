@@ -2,8 +2,8 @@
 
 Nintendo Switch 1 homebrew prototype (libnx) plus browser-playable HTML prototype.
 
-## Browser build
-Open [web/index.html](web/index.html) or download it and open in a browser. Features include:
+## Character selection
+At a new game, choose one of two playable characters: **Maya** (female, dark wavy hair, blue casual jacket) or **Ethan** (male, short textured hair, green casual jacket). The browser prototype shows custom portrait cards and changes the player avatar styling. The Switch prototype also includes a simple startup character-selection screen. These are prototype/vector representations, not realistic 3D character models yet.\n\n## Browser build\nOpen [web/index.html](web/index.html) or download it and open in a browser. Features include:
 - Simplified top-down roaming map and keyboard movement
 - Walking/driving toggle with different movement speeds
 - Destination selection/navigation indicator
