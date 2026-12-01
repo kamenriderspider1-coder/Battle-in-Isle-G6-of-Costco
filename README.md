@@ -16,6 +16,11 @@ Use a devkitPro environment with Switch devkitA64 and libnx installed:
 ```sh
 make
 ```
+
 The expected output is `NorthVegasRoam.nro`.
 
 The GitHub Actions workflow builds on pushes to `main` and can also be started manually from the Actions tab. If the build succeeds, the NRO is uploaded as a workflow artifact.
+
+## Map layout reference
+
+The user-provided satellite-style map layout has been recorded in [`docs/NORTHVEGASROAM_MAP_REFERENCE.md`](docs/NORTHVEGASROAM_MAP_REFERENCE.md). It outlines the intended neighborhoods, road corridors, and landmarks. This is a design reference only; the current console prototype does not yet render this map in 3D. The reference image itself was not added as a binary file in this commit.
