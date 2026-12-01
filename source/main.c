@@ -1,86 +1,13 @@
 #include <switch.h>
 #include <stdio.h>
-
 #define MAP_W 24
 #define MAP_H 12
-
-/* Small placeholder map for the early console prototype. */
-static const char *base_map[MAP_H] = {
-    "########################",
-    "#....R............S....#",
-    "#....R....P......S.....#",
-    "#....R....P......S.....#",
-    "#....R....P......S.....#",
-    "#....R....P......S.....#",
-    "#....R....P......S.....#",
-    "#....R...........S.....#",
-    "#..........B.......... #",
-    "#..........B.......... #",
-    "#....................  #",
-    "########################"
-};
-
-static int px = 3, py = 2, tick = 0, driving = 0;
-static char msg[96] = "Welcome to NorthVegasRoam!";
-
-static void draw(void) {
-    consoleClear();
-    printf("NorthVegasRoam | Switch 1 Prototype\n");
-    printf("D-pad: move  A: walk/drive  X: interact  +: quit\n");
-    printf("Mode: %s | Time: %02d:%02d\n\n",
-           driving ? "Driving" : "Walking", 8 + (tick / 60) % 12, tick % 60);
-
-    for (int y = 0; y < MAP_H; y++) {
-        for (int x = 0; x < MAP_W; x++) {
-            if (x == px && y == py) putchar('@');
-            else putchar(base_map[y][x]);
-        }
-        putchar('\n');
-    }
-
-    printf("\nLegend: # border  R road  P park  S shops  B business\n");
-    printf("%s\n", msg);
-    consoleUpdate(NULL);
-}
-
-int main(void) {
-    consoleInit(NULL);
-    padConfigureInput(1, HidNpadStyleSet_NpadStandard);
-
-    PadState pad;
-    padInitializeDefault(&pad);
-
-    while (appletMainLoop()) {
-        padUpdate(&pad);
-        u64 k = padGetButtonsDown(&pad);
-
-        if (k & HidNpadButton_Plus) break;
-        if (k & HidNpadButton_A) {
-            driving = !driving;
-            snprintf(msg, sizeof(msg), "%s mode selected.", driving ? "Driving" : "Walking");
-        }
-        if (k & HidNpadButton_X)
-            snprintf(msg, sizeof(msg), "Interact: nearby businesses (prototype).");
-        if (k & HidNpadButton_B)
-            snprintf(msg, sizeof(msg), "North Las Vegas neighborhood prototype.");
-
-        int nx = px, ny = py;
-        if (k & HidNpadButton_Up) ny--;
-        if (k & HidNpadButton_Down) ny++;
-        if (k & HidNpadButton_Left) nx--;
-        if (k & HidNpadButton_Right) nx++;
-
-        if (nx >= 1 && nx < MAP_W - 1 && ny >= 1 && ny < MAP_H - 1 &&
-            base_map[ny][nx] && base_map[ny][nx] != '#') {
-            px = nx;
-            py = ny;
-        }
-
-        if (k & (HidNpadButton_Up | HidNpadButton_Down |
-                  HidNpadButton_Left | HidNpadButton_Right)) tick++;
-        draw();
-    }
-
-    consoleExit(NULL);
-    return 0;
-}
+static const char *map[MAP_H]={"########################","#....R............S....#","#....R....P......S.....#","#....R....P......S.....#","#....R....P......S.....#","#....R....P......S.....#","#....R....P......S.....#","#....R...........S.....#","#..........B.......... #","#..........B.......... #","#....................  #","########################"};
+static const char *places[]={"Home neighborhood","Costco Wholesale","Star Nursery","CarMax Centennial","MountainView Hospital","Lone Mountain"};
+static int x=3,y=2,t=0,drive=0,money=250,energy=100,place=0,style=0,snacks=0,saved=0,sx,sy,sm,se,st,sd;
+static char msg[100]="Welcome! Explore, shop, rest, and customize.";
+static void draw(){consoleClear();printf("NORTHVEGASROAM | Switch life-sim prototype\nD-pad: move | A: walk/drive | X: interact | Y: quick shop\nL/R: destination | Minus: style | ZL: save | ZR: load | +: quit\n\nMode: %s  Time: %02d:%02d  Cash: $%d  Energy: %d%%\nGPS: %s\n\n",drive?"Driving":"Walking",8+(t/60)%12,t%60,money,energy,places[place]);for(int yy=0;yy<MAP_H;yy++){for(int xx=0;xx<MAP_W;xx++)putchar(xx==x&&yy==y?'@':map[yy][xx]);putchar('\n');}printf("\nLegend # edge R road P park S shops B business @ player\nInventory: phone 1 | keys 1 | snacks %d | garden items %d\nStyle: %s\n%s\n",snacks,snacks,style?"Desert casual":"Streetwear",msg);consoleUpdate(NULL);}
+static void interact(){if(place==0){energy=100;snacks++;snprintf(msg,sizeof(msg),"At home: energy restored, snack added.");}else if(place==1||place==2){if(money>=25){money-=25;snacks++;snprintf(msg,sizeof(msg),"Shopping: $25 purchase added to inventory.");}else snprintf(msg,sizeof(msg),"Not enough money.");}else if(place==3)snprintf(msg,sizeof(msg),"CarMax: browse vehicles (prototype activity).");else if(place==4)snprintf(msg,sizeof(msg),"Hospital/community visit.");else{energy=energy<92?energy+8:100;snprintf(msg,sizeof(msg),"Park visit: energy refreshed.");}}
+static void save(){saved=1;sx=x;sy=y;sm=money;se=energy;st=t;sd=drive;snprintf(msg,sizeof(msg),"Quick-save saved in RAM until the app closes.");}
+static void load(){if(!saved){snprintf(msg,sizeof(msg),"No quick-save yet. Press ZL.");return;}x=sx;y=sy;money=sm;energy=se;t=st;drive=sd;snprintf(msg,sizeof(msg),"Quick-save restored.");}
+int main(){consoleInit(NULL);padConfigureInput(1,HidNpadStyleSet_NpadStandard);PadState p;padInitializeDefault(&p);while(appletMainLoop()){padUpdate(&p);u64 k=padGetButtonsDown(&p);if(k&HidNpadButton_Plus)break;if(k&HidNpadButton_A){drive=!drive;snprintf(msg,sizeof(msg),"%s mode.",drive?"Driving":"Walking");}if(k&HidNpadButton_X)interact();if(k&HidNpadButton_Y){if(money>=15){money-=15;snacks++;snprintf(msg,sizeof(msg),"Snack purchased for $15.");}else snprintf(msg,sizeof(msg),"Insufficient cash.");}if(k&HidNpadButton_L)place=(place+5)%6;if(k&HidNpadButton_R)place=(place+1)%6;if(k&HidNpadButton_Minus){style=!style;snprintf(msg,sizeof(msg),"Outfit changed: %s.",style?"Desert casual":"Streetwear");}if(k&HidNpadButton_ZL)save();if(k&HidNpadButton_ZR)load();int nx=x,ny=y;if(k&HidNpadButton_Up)ny--;if(k&HidNpadButton_Down)ny++;if(k&HidNpadButton_Left)nx--;if(k&HidNpadButton_Right)nx++;if(nx>0&&nx<MAP_W-1&&ny>0&&ny<MAP_H-1&&map[ny][nx]!='#'){x=nx;y=ny;}if(k&(HidNpadButton_Up|HidNpadButton_Down|HidNpadButton_Left|HidNpadButton_Right)){t++;if(!drive&&energy>0)energy--;if(energy<=0&&!drive)snprintf(msg,sizeof(msg),"Low energy. Visit home or park to recover.");}draw();}consoleExit(NULL);return 0;}
