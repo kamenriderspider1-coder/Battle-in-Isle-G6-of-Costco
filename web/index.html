@@ -88,6 +88,28 @@ window.carPlayOpen=function(app){if(!connected){showStatus('Connect a phone firs
 window.carPlaySetRoute=function(){const v=document.getElementById('carPlayDest').value;route=v;showStatus('Route started to '+v+' • in-game GPS.');};window.carPlayToggle=function(){playing=!playing;showStatus(playing?'Playback started (game radio).':'Playback paused.');};window.carPlayNext=function(){showStatus('Next game-radio track.');};window.carPlayPrev=function(){showStatus('Previous game-radio track.');};
 })();
 </script>
+
+<script>
+(function(){
+  const launch = document.createElement('button');
+  launch.id = 'nvr-launch-new-tab';
+  launch.textContent = '▶ Play Game in New Tab';
+  launch.style.cssText = 'background:#73d5a3;color:#08110c;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;';
+  launch.addEventListener('click', function(){
+    const url = new URL(window.location.href);
+    url.searchParams.set('play','1');
+    const tab = window.open(url.toString(), '_blank', 'noopener');
+    if (!tab) alert('Your browser blocked the new tab. Allow pop-ups for this page, then try again.');
+  });
+  const header = document.querySelector('header');
+  if (header && !document.getElementById(launch.id)) header.appendChild(launch);
+  if (new URLSearchParams(window.location.search).get('play') === '1') {
+    const style = document.createElement('style');
+    style.textContent = 'header,footer,.side{display:none!important}main{display:block!important;max-width:none!important;padding:0!important;margin:0!important}.game{position:fixed!important;inset:0!important;min-height:100vh!important;border:0!important;border-radius:0!important}canvas{height:100vh!important;min-height:100vh!important}';
+    document.head.appendChild(style);
+  }
+})();
+</script>
 </body></html>+p.price+'</p><button onclick="buyPhone('+i+')">Purchase</button></div>').join('')}
 function phonePurchase(brand,model,price,category){if(cash<price){document.getElementById('phoneStoreNote').textContent='Not enough in-game cash. This phone costs if(n.distance>75){logMsg('Move closer to interact with '+n.name+'.');return}if(n.kind==='shop'){if(n.name==='Costco Wholesale'||n.name==='Star Nursery'){let item=n.name==='Costco Wholesale'?'Snacks':'Garden supplies';if(cash>=25){cash-=25;inventory[item]=(inventory[item]||0)+1;logMsg('Purchased '+item+' for $25.')}else logMsg('Not enough cash for this purchase.')}else if(n.name.includes('CarMax')){logMsg('Dealership: vehicle browsing interface (prototype).')} }else if(n.kind==='home'){energy=100;logMsg('Home: rested, energy restored.')}else if(n.kind==='park'){energy=Math.min(100,energy+8);logMsg('Enjoyed the park. Energy +8.')}else{logMsg('Visited '+n.name+'.')}updateUI()}
 function setDestination(name){dest=name;logMsg('GPS destination set: '+name);updateUI()}
