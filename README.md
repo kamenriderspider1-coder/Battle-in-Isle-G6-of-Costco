@@ -1,26 +1,32 @@
-# Battle-in-Isle-G6-of-Costco / NorthVegasRoam
+# NorthVegasRoam
 
-Early Nintendo Switch 1 homebrew prototype, built with devkitPro/libnx.
+Nintendo Switch 1 homebrew prototype (libnx) plus browser-playable HTML prototype.
 
-## Included
-- Native Switch NRO build configuration (Makefile)
-- GitHub Actions workflow to compile on pushes and manual runs
-- Simple text-console neighborhood map and player marker
-- D-pad movement, A toggles walking/driving mode, X interaction message, B status message, Plus exits
+## Browser build
+Open [web/index.html](web/index.html) or download it and open in a browser. Features include:
+- Simplified top-down roaming map and keyboard movement
+- Walking/driving toggle with different movement speeds
+- Destination selection/navigation indicator
+- Basic interactions, shop purchases, cash, inventory
+- Home rest/energy recovery and park activity
+- Outfit and hair choices
+- Local browser save/load using localStorage
+- In-game clock and timed activity starter
 
-## Status and limitations
-This is a **very early console prototype**, not the finished open-world game. It does not yet include 3D rendering, real map/geodata, actual vehicles or driving physics, business interiors, NPC schedules, inventory, save system, or complete game mechanics. The current map is a tiny placeholder.
+Controls: WASD/arrows move, E interact, V toggle driving. UI buttons provide shops, wardrobe, destinations, saving/loading.
 
-## Build
-Use a devkitPro environment with Switch devkitA64 and libnx installed:
-```sh
-make
-```
+## Switch NRO
+Native console prototype controls:
+- D-pad movement, A walking/driving toggle
+- L/R destination selection, X interaction, Y quick shop
+- Minus outfit toggle, ZL save / ZR load (RAM only; lost on exit)
+- Clock, money, energy, inventory status
 
-The expected output is `NorthVegasRoam.nro`.
+Build in devkitPro/devkitA64: `make`. Expected output: `NorthVegasRoam.nro`.
+GitHub Actions builds on pushes to main and uploads an NRO artifact if the build succeeds. The current Actions run failed with `make: No targets. Stop.`; the NRO artifact was not produced. Build setup needs repair.
 
-The GitHub Actions workflow builds on pushes to `main` and can also be started manually from the Actions tab. If the build succeeds, the NRO is uploaded as a workflow artifact.
+## Limitations
+These are prototypes, not the finished game. The HTML map is a simplified illustrative 2D layout, not an exact surveyed map. The native Switch version is a text-console prototype and lacks 3D rendering, real road geodata, vehicle physics, interiors, simulated NPCs, online multiplayer, and persistent Switch save data. HTML saves use browser localStorage; timed activities are simple.
 
-## Map layout reference
-
-The user-provided satellite-style map layout has been recorded in [`docs/NORTHVEGASROAM_MAP_REFERENCE.md`](docs/NORTHVEGASROAM_MAP_REFERENCE.md). It outlines the intended neighborhoods, road corridors, and landmarks. This is a design reference only; the current console prototype does not yet render this map in 3D. The reference image itself was not added as a binary file in this commit.
+## Map reference
+See [docs/NORTHVEGASROAM_MAP_REFERENCE.md](docs/NORTHVEGASROAM_MAP_REFERENCE.md) for the intended map layout.
