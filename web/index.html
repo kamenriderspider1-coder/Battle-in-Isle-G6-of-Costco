@@ -45,7 +45,7 @@ function draw(){const w=canvas.clientWidth,h=canvas.clientHeight,scale=0.52;ctx.
  // player character: distinct avatar styling based on selected profile
  const cx=w/2,cy=h/2;
  ctx.save();ctx.translate(cx,cy);
- if(vehicle){ctx.fillStyle='#e2c45d';ctx.fillRect(-11,-7,22,14);ctx.fillStyle='#222';ctx.fillRect(-8,-9,5,3);ctx.fillRect(4,-9,5,3);ctx.fillRect(-8,6,5,3);ctx.fillRect(4,6,5,3);}
+ if(vehicle){ctx.fillStyle='#8239c8';ctx.beginPath();ctx.roundRect(-13,-10,26,20,7);ctx.fill();ctx.fillStyle='#d2b8ff';ctx.beginPath();ctx.roundRect(-7,-6,14,8,3);ctx.fill();ctx.fillStyle='#27232b';ctx.fillRect(-9,-12,6,3);ctx.fillRect(3,-12,6,3);ctx.fillRect(-9,9,6,3);ctx.fillRect(3,9,6,3);ctx.fillStyle='#eee7ff';ctx.fillRect(-11,-2,3,3);ctx.fillRect(8,-2,3,3);}
  else {ctx.fillStyle=selectedCharacter==='Maya'?'#475f70':'#4f6553';ctx.beginPath();ctx.roundRect(-6,-5,12,14,3);ctx.fill();ctx.fillStyle=selectedCharacter==='Maya'?'#c88e6b':'#b9825e';ctx.beginPath();ctx.arc(0,-9,5,0,Math.PI*2);ctx.fill();ctx.fillStyle=selectedCharacter==='Maya'?'#30221e':'#2a211c';ctx.beginPath();ctx.arc(0,-11,5,Math.PI,0);ctx.fill();ctx.fillStyle='#273238';ctx.fillRect(-7,7,4,5);ctx.fillRect(3,7,4,5);}
  ctx.restore();
  if(dest){const l=landmarks.find(q=>q.name===dest);if(l){ctx.strokeStyle='#a9f5cb';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(w/2+(l.x-player.x)*scale,h/2+(l.y-player.y)*scale);ctx.stroke();ctx.setLineDash([])}}
