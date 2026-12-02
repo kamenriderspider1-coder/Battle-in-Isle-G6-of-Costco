@@ -1,10 +1,10 @@
 name: Build Mac and Windows Desktop Games
 
 on:
-  workflow_dispatch:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,15 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
-            platform: mac
+          - os: macos-14
             command: dist:mac
-            artifact: mac-build
+            artifact: NorthVegasRoam-macOS-arm64
             file: "dist/*.dmg"
           - os: windows-latest
-            platform: windows
             command: dist:win
-            artifact: windows-build
+            artifact: NorthVegasRoam-Windows-x64
             file: "dist/*.exe"
     runs-on: ${{ matrix.os }}
     steps:
@@ -31,18 +29,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
         run: npm install
+      - name: Validate embedded game JavaScript
+        run: node desktop/check-html.cjs
       - name: Package desktop game
         run: npm run ${{ matrix.command }}
-      - name: Upload desktop installer
+      - name: Upload installer build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.file }}
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
