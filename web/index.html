@@ -31,7 +31,7 @@ function draw(){const w=canvas.clientWidth,h=canvas.clientHeight,scale=0.52;ctx.
  // neighborhood blocks and yards
  for(let gx=-1000;gx<1000;gx+=110)for(let gy=-800;gy<800;gy+=100){let sx=w/2+(gx-player.x)*scale,sy=h/2+(gy-player.y)*scale;ctx.fillStyle=((gx/110+gy/100)%2<1)?'#89977a':'#929f81';ctx.fillRect(sx,sy,75*scale,65*scale)}
  // streets
- const road=(x1,y1,x2,y2,width=30)=>{ctx.beginPath();ctx.moveTo(w/2+(x1-player.x)*scale,h/2+(y1-player.y)*scale);ctx.lineTo(w/2+(x2-player.x)*scale,h/2+(y2-player.y)*scale);ctx.lineWidth=width*scale;ctx.strokeStyle='#3c4145';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='#c8c0a3';ctx.setLineDash([12,12]);ctx.stroke();ctx.setLineDash([]};
+ const road=(x1,y1,x2,y2,width=30)=>{ctx.beginPath();ctx.moveTo(w/2+(x1-player.x)*scale,h/2+(y1-player.y)*scale);ctx.lineTo(w/2+(x2-player.x)*scale,h/2+(y2-player.y)*scale);ctx.lineWidth=width*scale;ctx.strokeStyle='#3c4145';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='#c8c0a3';ctx.setLineDash([12,12]);ctx.stroke();ctx.setLineDash([]);};
  road(-900,-250,900,-250,46);road(-900,220,900,220,34);road(100,-900,100,900,38);road(420,-800,420,900,36);road(-520,-900,-520,900,30);
  // small local grid
  for(let y=-700;y<=700;y+=160)road(-850,y,850,y,18);
