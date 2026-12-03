@@ -17,7 +17,7 @@ scripts.forEach((match, index) => {
     console.log("Inline script " + (index + 1) + ": syntax OK");
   } catch (error) {
     failed = true;
-    console.error("Inline script " + (index + 1) + ": " + error.message);
+    console.error(error.stack || ("Inline script " + (index + 1) + ": " + error.message));
   }
 });
 
