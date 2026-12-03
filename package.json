@@ -7,7 +7,7 @@
   "scripts": {
     "start": "electron .",
     "check:html": "node desktop/check-html.cjs",
-    "dist:mac": "electron-builder --mac dmg --arm64",
+    "dist:mac": "electron-builder --mac dmg --arm64 --publish never",
     "dist:win": "electron-builder --win nsis --x64"
   },
   "devDependencies": {
