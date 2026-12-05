@@ -1,32 +1,40 @@
 # NorthVegasRoam
 
-Nintendo Switch 1 homebrew prototype (libnx) plus browser-playable HTML prototype.
+NorthVegasRoam is an in-development open-world life-simulation project set in North Las Vegas.
 
-## Character selection
-At a new game, choose one of two playable characters: **Maya** (female, dark wavy hair, blue casual jacket) or **Ethan** (male, short textured hair, green casual jacket). The browser prototype shows custom portrait cards and changes the player avatar styling. The Switch prototype also includes a simple startup character-selection screen. These are prototype/vector representations, not realistic 3D character models yet.\n\n## Browser build\nOpen [web/index.html](web/index.html) or download it and open in a browser. Features include:
-- Simplified top-down roaming map and keyboard movement
-- Walking/driving toggle with different movement speeds
-- Destination selection/navigation indicator
-- Basic interactions, shop purchases, cash, inventory
-- Home rest/energy recovery and park activity
-- Outfit and hair choices
-- Local browser save/load using localStorage
-- In-game clock and timed activity starter
+## Current playable milestone: WebGL 3D foundation
 
-Controls: WASD/arrows move, E interact, V toggle driving. UI buttons provide shops, wardrobe, destinations, saving/loading.
+The desktop app now opens the self-contained [WebGL 3D world](web/3d.html). The browser entry page ([web/index.html](web/index.html)) redirects to that 3D build.
 
-## Switch NRO
-Native console prototype controls:
-- D-pad movement, A walking/driving toggle
-- L/R destination selection, X interaction, Y quick shop
-- Minus outfit toggle, ZL save / ZR load (RAM only; lost on exit)
-- Clock, money, energy, inventory status
+Current features:
+- Real-time WebGL 2 3D rendering with a third-person follow camera and mouse orbit.
+- Selectable Maya and Ethan character profiles with distinct in-world character models.
+- Procedurally generated North Las Vegas-style neighborhood blocks, streets, homes, desert vegetation, distant mountain silhouettes, and commercial lots.
+- Starting home lot at the intended 6017 Guild Ct origin, with a two-storey house massing and garage/charger marker.
+- Purple electric sports-car model, enter/exit controls, walking and driving movement.
+- Initial destination landmarks for Costco Decatur, Star Nursery, CarMax Centennial, MountainView Hospital, St. Elizabeth Ann Seton Church, Lone Mountain, and Game Repair Center.
+- Basic interactions, starter cash, inventory, permanent car key and garage-door opener concepts.
+- No external runtime libraries, CDN calls, or downloaded assets are required for the 3D scene.
 
-Build in devkitPro/devkitA64: `make`. Expected output: `NorthVegasRoam.nro`.
-GitHub Actions builds on pushes to main and uploads an NRO artifact if the build succeeds. The current Actions run failed with `make: No targets. Stop.`; the NRO artifact was not produced. Build setup needs repair.
+Controls: WASD/arrows move, Shift runs on foot, mouse drag orbits the camera, V enters/exits the car, and E interacts with nearby locations.
 
-## Limitations
-These are prototypes, not the finished game. The HTML map is a simplified illustrative 2D layout, not an exact surveyed map. The native Switch version is a text-console prototype and lacks 3D rendering, real road geodata, vehicle physics, interiors, simulated NPCs, online multiplayer, and persistent Switch save data. HTML saves use browser localStorage; timed activities are simple.
+## Build targets
 
-## Map reference
-See [docs/NORTHVEGASROAM_MAP_REFERENCE.md](docs/NORTHVEGASROAM_MAP_REFERENCE.md) for the intended map layout.
+- macOS app: Electron loads `web/3d.html`.
+- Windows app: uses the same Electron entry point and 3D scene.
+- Browser test: open `web/3d.html` directly or use the repository's GitHub Pages configuration if enabled.
+- Nintendo Switch 1 NRO: separate native C/libnx target. The current Switch source has not yet been upgraded to the 3D game.
+
+## Important development status
+
+This is a **first 3D vertical slice**, not the complete game. Procedural models and materials establish a real-time 3D foundation but are not photorealistic or equivalent to GTA V graphics. The map is an illustrative compact layout, not a surveyed 1:1 geospatial recreation. The following major systems still need development and verification:
+- Detailed high-fidelity art assets, realistic lighting/shadows/reflections, animation, and optimized platform-specific rendering.
+- Accurate roads, landmarks, detailed interiors, and enterable buildings.
+- Fully functional Tesla cockpit, vehicle physics, charging, keys, and CarPlay-like phone integration.
+- NPCs, traffic, business opening hours, workers/visitors, complete shopping/checkout, car and home purchasing.
+- Persistent save system, robust mission/activity systems, and gameplay QA.
+- Native 3D rendering for Switch 1 and performance-specific optimization.
+
+## Release policy
+
+A successful packaging build does not mean the full game is complete. Do not mark the full-game release gate ready until the requested systems are implemented and end-to-end gameplay tests pass. The Mac app and DMG must both remain under 1 GB.
