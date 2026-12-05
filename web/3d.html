@@ -19,7 +19,7 @@
 <canvas id="scene" aria-label="NorthVegasRoam 3D game world"></canvas>
 <div id="top"><div id="brand"><strong>🌵 NORTHVEGASROAM</strong><span>North Las Vegas • 3D world prototype</span></div><div id="stats"><div>Cash<b id="cash">$600,000</b></div><div>Mode<b id="mode">On foot</b></div><div>Time<b id="clock">08:00</b></div></div></div>
 <div id="help"><b>CONTROLS</b><br>WASD / arrows: move & drive · Mouse drag: orbit camera · E: interact · V: enter/exit car · Shift: run<br><span class="muted">Walk up to a landmark or house and press E. P opens phone, I opens inventory, V enters/exits car.</span></div>
-<div id="interaction"></div><div id="quickapps"><button id="phoneBtn">📱 Phone [P]</button><button id="bagBtn">🎒 Inventory [I]</button></div><div id="dashboard">TESLA DRIVE<br><b id="speedReadout">0 MPH</b><span>PHONE CONNECTED · MAPS · MUSIC · HOME CHARGING</span></div><div id="gamepanel"><div class="sheet"><button class="closebtn" id="closePanel">Close ✕</button><div id="panelContent"></div></div></div><div id="map"><strong>GPS / AREA</strong><br><span id="place">6017 Guild Ct</span><br><span class="muted" id="coords">0 m, 0 m</span><br><span id="goal">Free roam</span></div>
+<div id="interaction"></div><div id="quickapps"><button id="phoneBtn">📱 Phone [P]</button><button id="bagBtn">🎒 Inventory [I]</button></div><div id="dashboard">TESLA DRIVE<br><b id="speedReadout">0 MPH</b><span>PHONE CONNECTED · MAPS · MUSIC · HOME CHARGING</span></div><div id="gamepanel"><div class="sheet"><button class="closebtn" id="closePanel">Close ✕</button><div id="panelContent"></div></div></div><div id="map"><strong>GPS / AREA</strong><br><span id="place">6017 Guild Ct</span><br><span class="muted" id="coords">0 m, 0 m</span><br><span class="muted" id="chunk">Chunk 0, 0 • 500 m</span><br><span id="goal">Free roam</span></div>
 <div id="start"><div class="panel"><h1>NorthVegasRoam</h1><p>A 3D open-world life-simulation foundation set in North Las Vegas. Start at home, explore the neighborhood, and take your purple electric sports car out for a drive.</p><div class="choices"><button class="choice" id="maya"><div class="portrait">👩🏻</div><b>Maya</b><span>Female character • blue casual jacket</span></button><button class="choice" id="ethan"><div class="portrait">👨🏽</div><b>Ethan</b><span>Male character • green casual jacket</span></button></div><button class="primary" id="begin">Start game</button><p><small>Self-contained WebGL build. The map and models are procedural game assets, not a finished photorealistic recreation.</small></p></div></div>
 <script>
 (()=>{
@@ -105,270 +105,110 @@ function carModel(x,z,yaw=0,paint=C.purple){let base=mul(translate(x,.75,z),rota
 function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
 let vp,cam=[0,8,12];
 function renderInterior(){draw('cube',player.x,-.35,player.z,34,.5,34,[.47,.44,.38]);draw('cube',player.x,5,player.z,34,.4,34,[.82,.79,.71]);draw('cube',player.x-17,2.3,player.z, .5,5,34,[.69,.65,.58]);draw('cube',player.x+17,2.3,player.z,.5,5,34,[.69,.65,.58]);draw('cube',player.x,2.3,player.z-17,34,5,.5,[.69,.65,.58]);draw('cube',player.x,2.3,player.z+17,34,5,.5,[.69,.65,.58]);if(interior==='home'){draw('cube',player.x-5,.2,player.z-5,7,.5,5,[.35,.25,.18]);draw('cube',player.x-5,1,player.z-5,7,1.3,3,[.52,.36,.24]);draw('cube',player.x+6,.4,player.z+4,6,.8,4,[.25,.28,.31]);draw('cube',player.x,2,player.z-12,8,2,.2,C.glass);}else{for(let x=-10;x<=10;x+=5){draw('cube',player.x+x,1.4,player.z-5,2,2.8,8,[.45,.48,.46]);draw('cube',player.x+x,1.4,player.z+5,2,2.8,8,[.45,.48,.46]);}draw('cube',player.x,1.1,player.z-14,12,2.2,.4,C.glass);}if(player.car)carModel(player.x,player.z,player.yaw);else character();}
-function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
- // roads, avenues and lanes
- for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
- for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
- // small streets
- for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
- for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
- // houses in a procedural neighborhood, with driveways and yards
- for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
- // home lot and 2-storey home
- draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
- // garage Tesla charger
- draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
- // Costco shopping center at east side
- building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
- building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);building(350,-100,38,8,26,[.72,.72,.69]);draw('cube',350,8.6,-86,16,.5,.5,[.65,.08,.1]);
- // hospital red cross
- draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
- // mountain ridge in distance
- for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
- for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}carModel(-220+((day*1.1)%440),-160,Math.PI/2,[.72,.73,.7]);carModel(180-((day*.8)%360),160,-Math.PI/2,[.22,.27,.3]);carModel(160,-260+((day*.65)%360),0,[.65,.16,.12]);for(let i=0;i<7;i++){let nx=-210+i*68,nz=105+Math.sin(day*.025+i)*7;draw('sphere',nx,1.55,nz,.42,.5,.38,[.62,.43,.31]);draw('cube',nx,1.02,nz,.58,.85,.35,i%2?[.17,.28,.4]:[.42,.25,.18]);draw('cylinder',nx-.16,.35,nz,.13,.7,.13,C.rubber);draw('cylinder',nx+.16,.35,nz,.13,.7,.13,C.rubber);}
- // commercial parking bays
- for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+function world(){
+ // Stream a 3 x 3 neighborhood of 500 m terrain chunks around the player.
+ // Geometry outside these chunks is not submitted to the renderer.
+ const CHUNK=500, cx=Math.floor(player.x/CHUNK), cz=Math.floor(player.z/CHUNK);
+ const visible=[];
+ for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){
+   const gx=cx+dx,gz=cz+dz,ox=gx*CHUNK,oz=gz*CHUNK;
+   visible.push({gx,gz,ox,oz});
+   draw('cube',ox+CHUNK/2,-.82,oz+CHUNK/2,CHUNK,1,CHUNK,C.grass);
+   // Local street grid: 160 m arterial roads and 80 m neighborhood streets.
+   for(let rz=Math.ceil(oz/80)*80;rz<oz+CHUNK;rz+=80){
+     const arterial=((Math.round(rz/160)%1)===0 && Math.abs(rz/160-Math.round(rz/160))<.001);
+     const width=arterial?23:9;
+     draw('cube',ox+CHUNK/2,-.23,rz,CHUNK,.16,width,C.road);
+     if(arterial){
+       for(const side of [-1,1])draw('cube',ox+CHUNK/2,-.12,rz+side*13.2,CHUNK,.24,1.1,C.concrete);
+       for(let lx=ox+12;lx<ox+CHUNK-8;lx+=30)draw('cube',lx,-.115,rz,10,.035,.22,C.line);
+     } else {
+       for(const side of [-1,1])draw('cube',ox+CHUNK/2,-.14,rz+side*5.4,CHUNK,.12,.7,C.concrete);
+     }
+   }
+   for(let rx=Math.ceil(ox/80)*80;rx<ox+CHUNK;rx+=80){
+     const arterial=Math.abs(rx/160-Math.round(rx/160))<.001;
+     const width=arterial?23:9;
+     draw('cube',rx,-.23,oz+CHUNK/2,width,.16,CHUNK,C.road);
+     if(arterial){
+       for(const side of [-1,1])draw('cube',rx+side*13.2,-.12,oz+CHUNK/2,1.1,.24,CHUNK,C.concrete);
+       for(let lz=oz+12;lz<oz+CHUNK-8;lz+=30)draw('cube',rx,-.115,lz,.22,.035,10,C.line);
+     } else {
+       for(const side of [-1,1])draw('cube',rx+side*5.4,-.14,oz+CHUNK/2,.7,.12,CHUNK,C.concrete);
+     }
+   }
+   // Deterministic residential lots, generated in world coordinates so chunk
+   // boundaries never move or duplicate a house when the player crosses them.
+   const firstX=Math.ceil(ox/80)*80,firstZ=Math.ceil(oz/80)*80;
+   for(let hx=firstX;hx<ox+CHUNK;hx+=80)for(let hz=firstZ;hz<oz+CHUNK;hz+=80){
+     const roadX=Math.abs(hx/80-Math.round(hx/80))*80;
+     const roadZ=Math.abs(hz/80-Math.round(hz/80))*80;
+     if(Math.abs(((hx%160)+160)%160)<20||Math.abs(((hz%160)+160)%160)<20)continue;
+     const px=hx+(((Math.floor(hz/80)%2)+2)%2)*11;
+     const pz=hz+(((Math.floor(hx/80)%2)+2)%2)*9;
+     if(Math.hypot(px-player.x,pz-player.z)>390||Math.hypot(px,pz)<58)continue;
+     draw('cube',px,-.05,pz,45,.12,43,[.35,.43,.29]);
+     building(px,pz,16,6.5,14,((Math.floor(hx/80)+Math.floor(hz/80))%2)?C.stucco:[.72,.68,.57]);
+     draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);
+     draw('cube',px+8,.4,pz+12,5,.12,11,C.concrete);
+   }
+   // Sparse desert landscaping with stable positions per chunk.
+   for(let i=0;i<9;i++){
+     const tx=ox+35+((i*137+gx*53+gz*29)%430);
+     const tz=oz+35+((i*211+gx*31+gz*71)%430);
+     if(Math.hypot(tx-player.x,tz-player.z)<28)continue;
+     tree(tx,tz);
+   }
+ }
+ // The starting property and key destination buildings retain fixed map positions.
+ draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);
+ building(0,0,28,7.6,26,[.72,.67,.57]);
+ draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);
+ draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);
+ draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);
+ draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);
+ draw('cube',0,.1,23,11,.12,15,C.concrete);
+ draw('cube',-9,1.6,11,1,.7,.2,C.white);
+ draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
+ const landmarks=[
+   [145,-90,75,13,45,[.68,.68,.64]], [260,85,42,8,28,[.49,.62,.43]],
+   [430,130,58,10,36,[.69,.7,.66]], [160,330,65,18,45,[.77,.78,.76]],
+   [-280,300,44,12,38,[.74,.69,.56]], [320,-220,34,7,25,[.54,.61,.65]],
+   [350,-100,38,8,26,[.72,.72,.69]]
+ ];
+ for(const b of landmarks){if(Math.hypot(b[0]-player.x,b[1]-player.z)<650)building(b[0],b[1],b[2],b[3],b[4],b[5]);}
+ if(Math.hypot(145-player.x,-90-player.z)<650){
+   draw('cube',145,13.3,-67,76,.45,4,C.white);
+   draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
+   for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+ }
+ if(Math.hypot(160-player.x,330-player.z)<650){
+   draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);
+   draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
+ }
+ // Distant mountain silhouettes are only drawn near the northern edge of view.
+ if(Math.hypot(player.x,player.z+560)<900){
+   for(let i=0;i<18;i++){const x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
+ }
+ // Traffic stays local to the active area.
+ const traffic=[
+   [-220+((day*1.1)%440),-160,Math.PI/2,[.72,.73,.7]],
+   [180-((day*.8)%360),160,-Math.PI/2,[.22,.27,.3]],
+   [160,-260+((day*.65)%360),0,[.65,.16,.12]]
+ ];
+ for(const v of traffic)if(Math.hypot(v[0]-player.x,v[1]-player.z)<420)carModel(v[0],v[1],v[2],v[3]);
+ for(let i=0;i<7;i++){
+   const nx=player.x-210+i*68,nz=player.z+105+Math.sin(day*.025+i)*7;
+   draw('sphere',nx,1.55,nz,.42,.5,.38,[.62,.43,.31]);
+   draw('cube',nx,1.02,nz,.58,.85,.35,i%2?[.17,.28,.4]:[.42,.25,.18]);
+   draw('cylinder',nx-.16,.35,nz,.13,.7,.13,C.rubber);
+   draw('cylinder',nx+.16,.35,nz,.13,.7,.13,C.rubber);
+ }
 }
 function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;driveSpeed=player.car?Math.min(120,Math.max(0,Math.hypot(f,s)*27)):0;if(Math.floor(t/5000)!==Math.floor((t-dt*1000)/5000))saveGame();}
 gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));let sunAngle=(day/1440)*Math.PI*2;gl.uniform3fv(loc.sun,[Math.cos(sunAngle),Math.max(.18,Math.sin(sunAngle)),.35]);gl.uniform3fv(loc.camera,cam);
 if(interior)renderInterior();else world();if(!interior){if(player.car)carModel(player.x,player.z,player.yaw);else character();}
-let p=near();document.getElementById('mode').textContent=interior?'Indoors':(player.car?'Driving':'On foot');document.getElementById('dashboard').style.display=player.car&&!interior?'block':'none';document.getElementById('speedReadout').textContent=Math.round(Math.abs(driveSpeed))+' MPH';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
-requestAnimationFrame(render);
-})();
-</script></body></html>+player.costcoBalance.toLocaleString()+'</small></button><button class="gamebtn" data-act="garage"><b>Garage</b><small>Vehicles and home charger</small></button><button class="gamebtn" data-act="homes"><b>Real estate</b><small>Browse available homes</small></button><button class="gamebtn" data-act="save"><b>Save game</b><small>Save locally on this device</small></button></div>');}
-function openInventory(){openPanel('Inventory','<p>Permanent items stay with your character.</p><div class="panelgrid">'+player.inventory.map(x=>'<div class="gamebtn"><b>'+x+'</b><small>In your inventory</small></div>').join('')+'</div><p>Vehicles owned: '+player.ownedCars.join(', ')+'</p><p>Homes owned: '+player.ownedHomes.join(', ')+'</p>');}
-function enterInterior(kind){if(interior)return;exteriorPosition={x:player.x,z:player.z};interior=kind;player.x=0;player.z=0;player.car=false;showMessage('Entered '+kind+'. Press E to leave.');}
-function exitInterior(){interior=null;if(exteriorPosition){player.x=exteriorPosition.x;player.z=exteriorPosition.z;}showMessage('Returned outside.');}
-const costcoProducts=[{name:'Game console',price:499},{name:'Wireless controller',price:69},{name:'Video game',price:59},{name:'TV',price:449},{name:'Headset',price:89}];
-const verizonPhones=[{name:'iPhone 17',price:799},{name:'Google Pixel',price:699},{name:'Samsung Galaxy',price:899}];
-function shopScreen(kind){let products=kind==='verizon'?verizonPhones:costcoProducts;let title=kind==='verizon'?'Verizon Store':'Costco Electronics';openPanel(title,'<p>Select an item to purchase. Prices are sample in-game prices and need verification against current retail pricing before the final release.</p><div class="panelgrid">'+products.map((p,i)=>'<button class="gamebtn" data-buy="'+kind+':'+i+'"><b>'+p.name+'</b><small>
-function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
-function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
-function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
-function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
-function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
-let vp,cam=[0,8,12];
-function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
- // roads, avenues and lanes
- for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
- for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
- // small streets
- for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
- for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
- // houses in a procedural neighborhood, with driveways and yards
- for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
- // home lot and 2-storey home
- draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
- // garage Tesla charger
- draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
- // Costco shopping center at east side
- building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
- building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
- // hospital red cross
- draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
- // mountain ridge in distance
- for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
- for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
- // commercial parking bays
- for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
-}
-function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
-gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));let sunAngle=(day/1440)*Math.PI*2;gl.uniform3fv(loc.sun,[Math.cos(sunAngle),Math.max(.18,Math.sin(sunAngle)),.35]);gl.uniform3fv(loc.camera,cam);
-if(interior)renderInterior();else{world();if(player.car)carModel(player.x,player.z,player.yaw);else character();}document.getElementById('dashboard').style.display=player.car&&!interior?'block':'none';document.getElementById('speedReadout').textContent=Math.round(Math.abs(driveSpeed))+' MPH';
-let p=near();document.getElementById('mode').textContent=interior?'Indoors':(player.car?'Driving':'On foot');document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
-requestAnimationFrame(render);
-})();
-</script></body></html>+p.price.toLocaleString()+' • Add to inventory</small></button>').join('')+'</div><p>Cash: 
-function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
-function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
-function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
-function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
-function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
-let vp,cam=[0,8,12];
-function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
- // roads, avenues and lanes
- for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
- for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
- // small streets
- for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
- for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
- // houses in a procedural neighborhood, with driveways and yards
- for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
- // home lot and 2-storey home
- draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
- // garage Tesla charger
- draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
- // Costco shopping center at east side
- building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
- building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
- // hospital red cross
- draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
- // mountain ridge in distance
- for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
- for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
- // commercial parking bays
- for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
-}
-function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
-gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
-world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
-let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
-requestAnimationFrame(render);
-})();
-</script></body></html>+player.cash.toLocaleString()+' · Costco card balance: 
-function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
-function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
-function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
-function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
-function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
-let vp,cam=[0,8,12];
-function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
- // roads, avenues and lanes
- for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
- for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
- // small streets
- for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
- for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
- // houses in a procedural neighborhood, with driveways and yards
- for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
- // home lot and 2-storey home
- draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
- // garage Tesla charger
- draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
- // Costco shopping center at east side
- building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
- building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
- // hospital red cross
- draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
- // mountain ridge in distance
- for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
- for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
- // commercial parking bays
- for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
-}
-function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
-gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
-world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
-let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
-requestAnimationFrame(render);
-})();
-</script></body></html>+player.costcoBalance.toLocaleString()+'</p>');}
-function buyProduct(kind,index){let products=kind==='verizon'?verizonPhones:costcoProducts,p=products[index];if(!p)return;if(player.cash<p.price){showMessage('Not enough cash for this purchase.');return;}player.cash-=p.price;player.inventory.push(p.name);player.items.push(p.name);document.getElementById('cash').textContent='
-function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
-function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
-function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
-function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
-function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
-let vp,cam=[0,8,12];
-function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
- // roads, avenues and lanes
- for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
- for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
- // small streets
- for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
- for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
- // houses in a procedural neighborhood, with driveways and yards
- for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
- // home lot and 2-storey home
- draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
- // garage Tesla charger
- draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
- // Costco shopping center at east side
- building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
- building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
- // hospital red cross
- draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
- // mountain ridge in distance
- for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
- for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
- // commercial parking bays
- for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
-}
-function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
-gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
-world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
-let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
-requestAnimationFrame(render);
-})();
-</script></body></html>+player.cash.toLocaleString();saveGame();showMessage('Purchased '+p.name+'. Added to inventory.');shopScreen(kind);}
-function homeScreen(){openPanel('6017 Guild Ct • Home','<p>Your two-storey starting home, garage, and EV charger.</p><div class="panelgrid"><div class="gamebtn"><b>Garage charger</b><small>Ready for your purple electric car</small></div><div class="gamebtn"><b>Permanent key</b><small>Tesla key and garage opener retained</small></div></div><button class="gamebtn" data-act="exit"><b>Leave home</b><small>Return to the street</small></button>');}
-function homesScreen(){openPanel('Real estate','<p>Starting property: 6017 Guild Ct. Other homes are not yet modeled as purchasable properties.</p><div class="gamebtn"><b>6017 Guild Ct</b><small>Owned • Starting home</small></div>');}
-function garageScreen(){openPanel('Garage','<p>Owned vehicles: '+player.ownedCars.join(', ')+'</p><p>Permanent Tesla key and garage-door opener are in your inventory. The home garage includes an EV charger marker.</p>');}
-function handlePanelAction(action){if(action==='verizon')shopScreen('verizon');if(action==='costco')shopScreen('costco');if(action==='garage')garageScreen();if(action==='homes')homesScreen();if(action==='map'){closePanel();goal='Explore North Las Vegas';showMessage('GPS set to explore the North Las Vegas map.');}if(action==='save'){saveGame();showMessage('Game saved on this device.');}if(action==='exit'){closePanel();exitInterior();}}
-document.getElementById('panelContent').addEventListener('click',e=>{let b=e.target.closest('[data-act],[data-buy]');if(!b)return;if(b.dataset.act)handlePanelAction(b.dataset.act);if(b.dataset.buy){let [kind,index]=b.dataset.buy.split(':');buyProduct(kind,Number(index));}});
-function interact(){if(interior){if(interior==='home')homeScreen();else shopScreen(interior);return;}let p=near();if(p.d>38){showMessage('Move closer to a destination to interact.');return;}if(p.kind==='home'){enterInterior('home');homeScreen();}else if(p.kind==='store'){enterInterior('costco');shopScreen('costco');}else if(p.kind==='verizon'){enterInterior('verizon');shopScreen('verizon');}else if(p.kind==='dealer'){openPanel('CarMax Centennial','<p>Vehicle showroom. Vehicle models, accurate current pricing, and purchase/ownership integration are still being built.</p>');}else if(p.kind==='park'){showMessage('Lone Mountain • You take a break and enjoy the desert view.');}else{showMessage('You visited '+p.name+'.');}saveGame();document.getElementById('cash').textContent='
-function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
-function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
-function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
-function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
-function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
-let vp,cam=[0,8,12];
-function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
- // roads, avenues and lanes
- for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
- for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
- // small streets
- for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
- for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
- // houses in a procedural neighborhood, with driveways and yards
- for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
- // home lot and 2-storey home
- draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
- // garage Tesla charger
- draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
- // Costco shopping center at east side
- building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
- building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
- // hospital red cross
- draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
- // mountain ridge in distance
- for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
- for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
- // commercial parking bays
- for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
-}
-function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
-gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
-world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
-let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
-requestAnimationFrame(render);
-})();
-</script></body></html>+player.cash.toLocaleString();}
-
-function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
-function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
-function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
-function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
-function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
-let vp,cam=[0,8,12];
-function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
- // roads, avenues and lanes
- for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
- for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
- // small streets
- for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
- for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
- // houses in a procedural neighborhood, with driveways and yards
- for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
- // home lot and 2-storey home
- draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
- // garage Tesla charger
- draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
- // Costco shopping center at east side
- building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
- building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
- // hospital red cross
- draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
- // mountain ridge in distance
- for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
- for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
- // commercial parking bays
- for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
-}
-function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
-gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
-world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
-let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+let p=near();document.getElementById('mode').textContent=interior?'Indoors':(player.car?'Driving':'On foot');document.getElementById('dashboard').style.display=player.car&&!interior?'block':'none';document.getElementById('speedReadout').textContent=Math.round(Math.abs(driveSpeed))+' MPH';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('chunk').textContent='Chunk '+Math.floor(player.x/500)+', '+Math.floor(player.z/500)+' • 500 m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
 requestAnimationFrame(render);
 })();
 </script></body></html>
