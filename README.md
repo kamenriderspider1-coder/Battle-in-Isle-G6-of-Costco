@@ -73,7 +73,7 @@ The game uses an original, simplified local-coordinate road layout based on thos
 
 The following public sources were checked for the building identity, address and visible architectural features. The game uses original 3D geometry inspired by these references; third-party photos are not redistributed as game textures without permission.
 
-- Starting home: [private starting-home reference in the Las Vegas area](https://www.redfin.com/NV/Las-Vegas/6017-Guild-Ct-89131/home/29012545) (2-storey stucco home, tile roof, three-car garage).
+- Starting home: private starting-home reference in the Las Vegas area (exact residential address intentionally omitted from the public repository) (2-storey stucco home, tile roof, three-car garage).
 - Costco Centennial: [official warehouse listing, 6555 N Decatur Blvd](https://www.costco.com/w/-/NV/LASVEGAS/737) and [storefront photo reference](https://www.loc8nearme.com/nevada/las-vegas/costco/156172/).
 - Star Nursery North: [official Ann Road & Simmons location, 2600 W Ann Rd](https://www.starnursery.com/locations/) and [North Las Vegas garden-center photo references](https://www.loc8nearme.com/nevada/north-las-vegas/star-nursery-garden-and-rock-centers/7643593/).
 - CarMax Centennial: [official store page, 4900 N Rancho Dr](https://www.carmax.com/stores/6074) and [exterior photo reference](https://www.loc8nearme.com/nevada/las-vegas/carmax/756487/).
