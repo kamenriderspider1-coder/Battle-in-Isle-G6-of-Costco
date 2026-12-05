@@ -2,7 +2,7 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Current playable milestone: v1.5.0 real-street-layout prototype
+## Current playable milestone: v1.6.0 controls and landmark-architecture prototype
 
 The Mac desktop app and browser entry point load the self-contained WebGL 2 game at [web/3d.html](web/3d.html).
 
@@ -14,7 +14,8 @@ The Mac desktop app and browser entry point load the self-contained WebGL 2 game
 - Named North Las Vegas road network replacing the previous repeating generic grid: Decatur Boulevard, Rancho Drive, Simmons Street, Losee Road, Lone Mountain Road, Ann Road, Craig Road, Centennial Parkway, Alexander Road and Cheyenne Avenue.
 - Road geometry is clipped to the streamed view distance, with curb edges, broken arterial lane markings and GPS HUD street-name detection.
 - Procedural lighting with changing sun direction, fog, surface variation and specular highlights.
-- More detailed building facades, windows, roof trim and storefronts.
+- Landmark-specific 3D facades guided by reference imagery: Costco's beige warehouse and red/blue fascia, Star Nursery's ribbed garden-center shed and outdoor plant yard, CarMax's tan showroom with white entrance frame and blue/yellow fascia, MountainView Hospital's pale multi-wing facade with vertical blue glass and covered drop-off, and the church's beige stucco front with blue inset and cross.
+- Verified address metadata for the starting house, Costco, Star Nursery, CarMax, MountainView Hospital, St. Elizabeth Ann Seton Church and Verizon Craig Road store.
 - Ambient traffic vehicles and pedestrian figures.
 - Starting property at the 6017 Guild Ct map origin, with a two-storey home massing, garage and EV charger marker.
 - Purple electric sports-car prototype with simplified cabin geometry, a Tesla-style dashboard, phone-connected display and entry/exit controls.
@@ -26,7 +27,7 @@ The Mac desktop app and browser entry point load the self-contained WebGL 2 game
 - Vehicle trunk storage for purchased items.
 - Permanent Tesla key, garage-door opener, phone and Costco card inventory items.
 
-Controls: WASD/arrows move, Shift runs on foot, mouse drag orbits the camera, V enters/exits the purple car, E interacts, P opens the phone and I opens inventory. Use Escape to close a panel or leave an interior.
+Controls: On foot, WASD or arrow keys move and Shift runs. In the car, W/S accelerate or reverse and A/D steer. Drag the mouse on the game view to orbit the camera. V enters/exits the car, E interacts, P opens the phone and I opens inventory. Repeated keydown events no longer toggle the car repeatedly. Use Escape to close a panel or leave an interior.
 
 ## Build targets
 
@@ -37,7 +38,7 @@ Controls: WASD/arrows move, Shift runs on foot, mouse drag orbits the camera, V 
 
 ## Important development status
 
-**This is an expanded 3D prototype, not the finished game.** The scene is still built from procedural primitive geometry and shader effects. The streamed chunk system and named-street layout improve world organization and geographic direction, but they do not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
+**This is an expanded 3D prototype, not the finished game.** The scene still uses procedural primitive geometry and shader effects. The new landmark models are original geometry guided by publicly visible reference photos, not photo textures copied into the installer. The streamed chunk system and named-street layout improve world organization and geographic direction, but they do not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
 
 The following requested systems still need substantial work:
 - High-fidelity real-world character, vehicle, architecture, road, landscape and interior assets; realistic shadows, reflections, materials and animations.
@@ -66,3 +67,18 @@ The v1.5.0 road layout uses the City of North Las Vegas / RTC regional transport
 - [Clark County Street Centerline Map, Las Vegas Valley](https://maps.clarkcountynv.gov/gisplot_pdfs/gis/GI5.7.1_Street_Centerline_Valley.pdf)
 
 The game uses an original, simplified local-coordinate road layout based on those named real streets. It does not copy Google Maps imagery, tiles, or proprietary map data. **The current road coordinates and landmark positions are approximate game placements, not GPS-surveyed positions or a street-for-street Google Maps reconstruction.** Exact road curvature, intersections, parcel outlines, building footprints and verified landmark coordinates remain future map-data work.
+
+
+## Landmark research and visual references (v1.6.0)
+
+The following public sources were checked for the building identity, address and visible architectural features. The game uses original 3D geometry inspired by these references; third-party photos are not redistributed as game textures without permission.
+
+- Starting home: [6017 Guild Ct, Las Vegas, NV 89131](https://www.redfin.com/NV/Las-Vegas/6017-Guild-Ct-89131/home/29012545) (2-storey stucco home, tile roof, three-car garage).
+- Costco Centennial: [official warehouse listing, 6555 N Decatur Blvd](https://www.costco.com/w/-/NV/LASVEGAS/737) and [storefront photo reference](https://www.loc8nearme.com/nevada/las-vegas/costco/156172/).
+- Star Nursery North: [official Ann Road & Simmons location, 2600 W Ann Rd](https://www.starnursery.com/locations/) and [North Las Vegas garden-center photo references](https://www.loc8nearme.com/nevada/north-las-vegas/star-nursery-garden-and-rock-centers/7643593/).
+- CarMax Centennial: [official store page, 4900 N Rancho Dr](https://www.carmax.com/stores/6074) and [exterior photo reference](https://www.loc8nearme.com/nevada/las-vegas/carmax/756487/).
+- MountainView Hospital: [official address and directions, 3100 N Tenaya Way](https://www.sunrisehealthinfo.com/locations/mountainview-hospital/about-us/contact-us) and [entrance photo reference](https://www.fox5vegas.com/2026/04/13/mountainview-hospital-conduct-mass-casualty-emergency-drill/).
+- St. Elizabeth Ann Seton Church: [parish address, 1811 Pueblo Vista Dr](https://www.seaslv.org/) and [exterior photo reference](https://catholicchurch.directory/gallery/3389_1684975178.jpg).
+- Verizon Craig Road: [1735 W Craig Rd, North Las Vegas](https://www.verizon.com/stores/details/nevada/north-las-vegas/1735-w-craig-rd-1933148/).
+
+Game-world landmark coordinates are still approximate and need a separate GPS/geospatial placement pass. Game Repair Center's exact address was not independently verified, so its current placement remains provisional.
