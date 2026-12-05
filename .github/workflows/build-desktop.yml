@@ -35,6 +35,16 @@ jobs:
           test -x "$APP/Contents/MacOS/NorthVegasRoam"
           lipo "$APP/Contents/MacOS/NorthVegasRoam" -verify_arch arm64
           codesign --verify --deep --strict --verbose=2 "$APP"
+
+          # Keep both the installed app bundle and downloadable DMG below 1 GB.
+          MAX_BYTES=1000000000
+          APP_BYTES=$(( $(du -sk "$APP" | awk '{print $1}') * 1024 ))
+          DMG_BYTES="$(stat -f%z "$DMG")"
+          echo "Installed app size: $APP_BYTES bytes"
+          echo "DMG download size: $DMG_BYTES bytes"
+          test "$APP_BYTES" -lt "$MAX_BYTES" || { echo "App bundle exceeds the 1 GB limit"; exit 1; }
+          test "$DMG_BYTES" -lt "$MAX_BYTES" || { echo "DMG exceeds the 1 GB limit"; exit 1; }
+
           MOUNT="$(mktemp -d)"
           hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$DMG"
           trap 'hdiutil detach "$MOUNT" -quiet || true; rmdir "$MOUNT" || true' EXIT
