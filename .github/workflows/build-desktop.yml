@@ -31,15 +31,13 @@ jobs:
           test -n "$APP"
           test -n "$DMG"
           test -x "$APP/Contents/MacOS/NorthVegasRoam"
-          codesign --verify --deep --strict --verbose=2 "$APP"
           lipo -verify_arch arm64 "$APP/Contents/MacOS/NorthVegasRoam"
           MOUNT="$(mktemp -d)"
           hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$DMG"
           trap 'hdiutil detach "$MOUNT" -quiet || true; rmdir "$MOUNT" || true' EXIT
           test -d "$MOUNT/NorthVegasRoam.app"
-          codesign --verify --deep --strict --verbose=2 "$MOUNT/NorthVegasRoam.app"
           test -x "$MOUNT/NorthVegasRoam.app/Contents/MacOS/NorthVegasRoam"
-          echo "DMG contains a signed Apple Silicon NorthVegasRoam.app."
+          echo "DMG contains the NorthVegasRoam Apple Silicon app bundle. This CI build is not Developer ID signed or notarized."
       - name: Upload Mac installer artifact
         uses: actions/upload-artifact@v4
         with:
@@ -56,20 +54,20 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
-      - name: Move the rolling v1.1 tag to this game update
+      - name: Move the v1.1.2 release tag to this game update
         run: |
-          git tag -f v1.1 "$GITHUB_SHA"
-          git push origin refs/tags/v1.1 --force
+          git tag -f v1.1.2 "$GITHUB_SHA"
+          git push origin refs/tags/v1.1.2 --force
       - uses: actions/download-artifact@v4
         with:
           name: NorthVegasRoam-macOS-arm64
           path: release-assets
-      - name: Update the existing v1.1 GitHub Release
+      - name: Update the v1.1.2 GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1
-          name: NorthVegasRoam v1.1
-          body: "Latest Mac build of NorthVegasRoam. This release is updated in place whenever the game is updated on the main branch."
+          tag_name: v1.1.2
+          name: NorthVegasRoam v1.1.2
+          body: "NorthVegasRoam v1.1.2 Mac Apple Silicon build. The app bundle and DMG are checked by CI. This build is not Developer ID signed or Apple-notarized, so macOS may show an unidentified-developer warning. The current game content remains the browser-based prototype."
           files: release-assets/*.dmg
           overwrite_files: true
           fail_on_unmatched_files: true
