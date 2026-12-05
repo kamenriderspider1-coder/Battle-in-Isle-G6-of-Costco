@@ -1,7 +1,7 @@
 {
   "name": "northvegasroam",
-  "version": "1.6.0",
-  "description": "NorthVegasRoam reference-based landmark and repaired-controls 3D open-world prototype",
+  "version": "1.7.0",
+  "description": "NorthVegasRoam upgraded WebGL rendering and detailed procedural 3D prototype",
   "main": "desktop/main.cjs",
   "private": true,
   "scripts": {
