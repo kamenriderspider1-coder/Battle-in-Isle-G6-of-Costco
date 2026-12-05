@@ -8,7 +8,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 640,
     title: "NorthVegasRoam",
-    backgroundColor: "#10151b",
+    backgroundColor: "#101820",
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
@@ -17,7 +17,8 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, "..", "web", "index.html"));
+  // Launch the new self-contained WebGL 3D world instead of the legacy 2D prototype.
+  win.loadFile(path.join(__dirname, "..", "web", "3d.html"));
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https://") || url.startsWith("http://")) shell.openExternal(url);
     return { action: "deny" };
