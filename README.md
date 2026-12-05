@@ -2,7 +2,7 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Current playable milestone: v1.8.0 landmark-environment upgrade
+## Current playable milestone: v1.9.0 material and lighting upgrade
 
 The Mac desktop app and browser entry point load the self-contained WebGL 2 game at [web/3d.html](web/3d.html).
 
@@ -13,7 +13,7 @@ The Mac desktop app and browser entry point load the self-contained WebGL 2 game
 - 500 m × 500 m terrain chunks streamed around the player in a 3 × 3 active neighborhood, with deterministic lot placement across chunk boundaries.
 - Named North Las Vegas road network replacing the previous repeating generic grid: Decatur Boulevard, Rancho Drive, Simmons Street, Losee Road, Lone Mountain Road, Ann Road, Craig Road, Centennial Parkway, Alexander Road and Cheyenne Avenue.
 - Road geometry is clipped to the streamed view distance, with curb edges, broken arterial lane markings and GPS HUD street-name detection.
-- Upgraded physically-inspired WebGL lighting with tone mapping, view-dependent highlights, procedural multi-scale surface variation, distance fog and a time-varying daylight sky.
+- v1.9.0 material pass: multi-scale procedural surface detail differentiated for desert ground, asphalt, concrete, stucco, roof surfaces and glazing; material roughness response, specular highlights, fresnel reflections, warm daylight balance, tone mapping and distance haze.
 - More detailed layered residential facades with separate garage panels, window frames, sills, trim and exterior fixtures.
 - Redesigned electric sports-car silhouette with separate body panels, windshield and rear glass, roof, mirrors, bumpers, headlight and tail-light bars, alloy-style wheels and cabin details.
 - Landmark-specific 3D facades guided by reference imagery: Costco's beige warehouse and red/blue fascia, Star Nursery's ribbed garden-center shed and outdoor plant yard, CarMax's tan showroom with white entrance frame and blue/yellow fascia, MountainView Hospital's pale multi-wing facade with vertical blue glass and covered drop-off, and the church's beige stucco front with blue inset and cross.
@@ -40,7 +40,7 @@ Controls: On foot, WASD or arrow keys move and Shift runs. In the car, W/S accel
 
 ## Important development status
 
-**This is an expanded 3D prototype, not the finished game.** The scene still uses procedural primitive geometry and shader effects. The v1.7.0 and v1.8.0 work improves shading, model detail and landmark-specific scene composition, but it does not add scanned photorealistic assets, physically based texture maps, advanced shadow mapping, ray tracing, or GTA V-scale art production. The new landmark models are original geometry guided by publicly visible reference photos, not photo textures copied into the installer. The streamed chunk system and named-street layout improve world organization and geographic direction, but they do not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
+**This is an expanded 3D prototype, not the finished game.** The scene still uses procedural primitive geometry and shader effects. The v1.7.0 through v1.9.0 work improves shading, procedural material detail, model detail and landmark-specific scene composition, but it does not add imported high-detail PBR texture maps, advanced shadow mapping, ray tracing, or GTA V-scale art production. The new landmark models are original geometry guided by publicly visible reference photos, not photo textures copied into the installer. The streamed chunk system and named-street layout improve world organization and geographic direction, but they do not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
 
 The following requested systems still need substantial work:
 - A production asset pipeline with high-detail original or properly licensed character, vehicle, architecture, road, landscape and interior models; PBR texture maps, shadow mapping, reflection probes, animation rigs and cinematic post-processing.
