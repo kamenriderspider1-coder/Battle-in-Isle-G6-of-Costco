@@ -31,7 +31,7 @@ jobs:
           test -n "$APP"
           test -n "$DMG"
           test -x "$APP/Contents/MacOS/NorthVegasRoam"
-          lipo -verify_arch arm64 "$APP/Contents/MacOS/NorthVegasRoam"
+          lipo "$APP/Contents/MacOS/NorthVegasRoam" -verify_arch arm64
           MOUNT="$(mktemp -d)"
           hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$DMG"
           trap 'hdiutil detach "$MOUNT" -quiet || true; rmdir "$MOUNT" || true' EXIT
