@@ -19,7 +19,7 @@
 <canvas id="scene" aria-label="NorthVegasRoam 3D game world"></canvas>
 <div id="top"><div id="brand"><strong>🌵 NORTHVEGASROAM</strong><span>North Las Vegas • 3D world prototype</span></div><div id="stats"><div>Cash<b id="cash">$600,000</b></div><div>Mode<b id="mode">On foot</b></div><div>Time<b id="clock">08:00</b></div></div></div>
 <div id="help"><b>CONTROLS</b><br>WASD / arrows: move & drive · Mouse drag: orbit camera · E: interact · V: enter/exit car · Shift: run<br><span class="muted">Walk up to a landmark or house and press E. P opens phone, I opens inventory, V enters/exits car.</span></div>
-<div id="interaction"></div><div id="quickapps"><button id="phoneBtn">📱 Phone [P]</button><button id="bagBtn">🎒 Inventory [I]</button></div><div id="dashboard">TESLA DRIVE<br><b id="speedReadout">0 MPH</b><span>PHONE CONNECTED · MAPS · MUSIC · HOME CHARGING</span></div><div id="gamepanel"><div class="sheet"><button class="closebtn" id="closePanel">Close ✕</button><div id="panelContent"></div></div></div><div id="map"><strong>GPS / AREA</strong><br><span id="place">6017 Guild Ct</span><br><span class="muted" id="coords">0 m, 0 m</span><br><span class="muted" id="chunk">Chunk 0, 0 • 500 m</span><br><span id="goal">Free roam</span></div>
+<div id="interaction"></div><div id="quickapps"><button id="phoneBtn">📱 Phone [P]</button><button id="bagBtn">🎒 Inventory [I]</button></div><div id="dashboard">TESLA DRIVE<br><b id="speedReadout">0 MPH</b><span>PHONE CONNECTED · MAPS · MUSIC · HOME CHARGING</span></div><div id="gamepanel"><div class="sheet"><button class="closebtn" id="closePanel">Close ✕</button><div id="panelContent"></div></div></div><div id="map"><strong>GPS / REAL STREET LAYOUT (APPROX.)</strong><br><span id="place">6017 Guild Ct</span><br><span class="muted" id="coords">0 m, 0 m</span><br><span class="muted" id="chunk">Chunk 0, 0 • 500 m</span><br><span id="goal">Free roam</span></div>
 <div id="start"><div class="panel"><h1>NorthVegasRoam</h1><p>A 3D open-world life-simulation foundation set in North Las Vegas. Start at home, explore the neighborhood, and take your purple electric sports car out for a drive.</p><div class="choices"><button class="choice" id="maya"><div class="portrait">👩🏻</div><b>Maya</b><span>Female character • blue casual jacket</span></button><button class="choice" id="ethan"><div class="portrait">👨🏽</div><b>Ethan</b><span>Male character • green casual jacket</span></button></div><button class="primary" id="begin">Start game</button><p><small>Self-contained WebGL build. The map and models are procedural game assets, not a finished photorealistic recreation.</small></p></div></div>
 <script>
 (()=>{
@@ -94,20 +94,37 @@ const roadNetwork=[
  {name:'Neighborhood connector',x1:520,z1:-520,x2:520,z2:880,width:9,type:'local'}
 ];
 function drawRoadNetwork(){
+ const radius=1180;
  for(const r of roadNetwork){
-  const dx=r.x2-r.x1,dz=r.z2-r.z1,len=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
-  const mx=(r.x1+r.x2)/2,mz=(r.z1+r.z2)/2;
-  if(Math.hypot(mx-player.x,mz-player.z)>1900+len*.5)continue;
-  draw('cube',mx,-.23,mz,r.width,.17,len,C.road,angle);
-  const nx=dz/len,nz=-dx/len,edge=r.width*.5+1.2;
-  for(const side of [-1,1])draw('cube',mx+nx*edge,-.13,mz+nz*edge,.8,.22,len,C.concrete,angle);
+  const dx=r.x2-r.x1,dz=r.z2-r.z1,len=Math.hypot(dx,dz);
+  const ux=dx/len,uz=dz/len,px=player.x-r.x1,pz=player.z-r.z1;
+  const along=px*ux+pz*uz,perp=px*(-uz)+pz*ux;
+  if(Math.abs(perp)>radius+r.width)continue;
+  const reach=Math.sqrt(Math.max(0,radius*radius-perp*perp));
+  const start=Math.max(0,along-reach),end=Math.min(len,along+reach);
+  if(end-start<8)continue;
+  const sx=r.x1+ux*start,sz=r.z1+uz*start,ex=r.x1+ux*end,ez=r.z1+uz*end;
+  const seg=end-start,angle=Math.atan2(ux,uz),mx=(sx+ex)/2,mz=(sz+ez)/2;
+  draw('cube',mx,-.23,mz,r.width,.17,seg,C.road,angle);
+  const nx=uz,nz=-ux,edge=r.width*.5+1.2;
+  for(const side of [-1,1])draw('cube',mx+nx*edge,-.13,mz+nz*edge,.8,.22,seg,C.concrete,angle);
   if(r.type!=='local'){
-   for(let d=18;d<len-10;d+=34){
-    const px=r.x1+dx*d/len,pz=r.z1+dz*d/len;
-    draw('cube',px,-.115,pz,.22,.035,12,C.line,angle);
+   for(let d=12;d<seg-6;d+=34){
+    const lx=sx+ux*d,lz=sz+uz*d;
+    draw('cube',lx,-.115,lz,.22,.035,12,C.line,angle);
    }
   }
  }
+}
+function nearestRoad(){
+ let best=null;
+ for(const r of roadNetwork){
+  const dx=r.x2-r.x1,dz=r.z2-r.z1,l2=dx*dx+dz*dz;
+  const t=Math.max(0,Math.min(1,((player.x-r.x1)*dx+(player.z-r.z1)*dz)/l2));
+  const d=Math.hypot(player.x-(r.x1+t*dx),player.z-(r.z1+t*dz));
+  if(!best||d<best.d)best={name:r.name,d};
+ }
+ return best;
 }
 function near(){return places.map(p=>({...p,d:Math.hypot(p.x-player.x,p.z-player.z)})).sort((a,b)=>a.d-b.d)[0]}
 function toggleCar(){if(player.car){player.car=false;lastInteract='You stepped out. The Tesla key remains in your inventory.';}else{let d=Math.hypot(player.x,player.z);if(d<28){player.car=true;lastInteract='You unlocked your purple electric sports car.';}else lastInteract='Walk closer to your purple Tesla to enter it.';}showMessage(lastInteract)}
@@ -225,7 +242,7 @@ function world(){
 function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;driveSpeed=player.car?Math.min(120,Math.max(0,Math.hypot(f,s)*27)):0;if(Math.floor(t/5000)!==Math.floor((t-dt*1000)/5000))saveGame();}
 gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));let sunAngle=(day/1440)*Math.PI*2;gl.uniform3fv(loc.sun,[Math.cos(sunAngle),Math.max(.18,Math.sin(sunAngle)),.35]);gl.uniform3fv(loc.camera,cam);
 if(interior)renderInterior();else world();if(!interior){if(player.car)carModel(player.x,player.z,player.yaw);else character();}
-let p=near();document.getElementById('mode').textContent=interior?'Indoors':(player.car?'Driving':'On foot');document.getElementById('dashboard').style.display=player.car&&!interior?'block':'none';document.getElementById('speedReadout').textContent=Math.round(Math.abs(driveSpeed))+' MPH';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('chunk').textContent='Chunk '+Math.floor(player.x/500)+', '+Math.floor(player.z/500)+' • 500 m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+let p=near();document.getElementById('mode').textContent=interior?'Indoors':(player.car?'Driving':'On foot');document.getElementById('dashboard').style.display=player.car&&!interior?'block':'none';document.getElementById('speedReadout').textContent=Math.round(Math.abs(driveSpeed))+' MPH';const road=nearestRoad();document.getElementById('place').textContent=p.d<60?p.name:(road.d<48?road.name:'North Las Vegas');document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('chunk').textContent='Chunk '+Math.floor(player.x/500)+', '+Math.floor(player.z/500)+' • 500 m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
 requestAnimationFrame(render);
 })();
 </script></body></html>
