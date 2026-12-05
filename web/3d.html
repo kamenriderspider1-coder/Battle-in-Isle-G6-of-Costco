@@ -39,23 +39,47 @@ float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix
 void main(){
  vec3 n=normalize(vNormal),l=normalize(uSun),v=normalize(uCamera-vWorld),h=normalize(l+v);
  float sunHeight=clamp(l.y*.5+.5,0.0,1.0);
- float roughness=mix(.9,.36,clamp(max(uColor.r,max(uColor.g,uColor.b))*.72,0.0,1.0));
- float wrapLight=max(0.0,(dot(n,l)+.28)/1.28);
- float spec=pow(max(dot(n,h),0.0),mix(10.0,92.0,1.0-roughness))*(1.0-roughness)*.42;
+ float luminance=dot(uColor,vec3(.2126,.7152,.0722));
+ float greenBias=uColor.g-max(uColor.r,uColor.b);
+ float blueBias=uColor.b-max(uColor.r,uColor.g);
+ vec3 p=vWorld;
+ float broad=noise3(p*.055),mid=noise3(p*.42),fine=noise3(p*3.7),micro=noise3(p*17.0);
+ float surface=0.0,roughness=.82;
+ if(n.y>.62){
+   if(greenBias>.025){
+     float dryPatch=noise3(p.xzz*.035);
+     surface=(broad-.5)*.24+(mid-.5)*.13+(fine-.5)*.055+(micro-.5)*.025;
+     surface+=smoothstep(.35,.78,dryPatch)*.045;
+     roughness=.96;
+   }else if(luminance<.34){
+     surface=(mid-.5)*.12+(fine-.5)*.095+(micro-.5)*.045;
+     roughness=.91;
+   }else{
+     surface=(broad-.5)*.035+(fine-.5)*.055+(micro-.5)*.028;
+     roughness=.78;
+   }
+ }else{
+   surface=(broad-.5)*.035+(mid-.5)*.045+(fine-.5)*.035+(micro-.5)*.018;
+   roughness=blueBias>.025?.24:.84;
+   if(blueBias>.025)surface+=(noise3(p.xzy*1.4)-.5)*.025;
+ }
+ vec3 albedo=max(uColor*(1.0+surface),vec3(.006));
+ float wrapLight=max(0.0,(dot(n,l)+.32)/1.32);
+ vec3 warmSun=mix(vec3(1.0,.72,.52),vec3(1.0,.96,.88),sunHeight);
+ vec3 ambient=mix(vec3(.16,.19,.22),vec3(.34,.39,.44),sunHeight);
+ float specPower=mix(7.0,110.0,1.0-roughness);
+ float spec=pow(max(dot(n,h),0.0),specPower)*(1.0-roughness)*.62;
  float fresnel=pow(1.0-max(dot(n,v),0.0),5.0);
- float grain=(noise3(vWorld*.19)-.5)*.035+(noise3(vWorld*2.8)-.5)*.012;
- vec3 albedo=max(uColor*(1.0+grain),vec3(.008));
- vec3 warmSun=mix(vec3(1.0,.78,.59),vec3(1.0,.96,.88),sunHeight);
- vec3 color=albedo*(.24+.30*max(n.y,0.0)+wrapLight*.78)*warmSun;
- color+=vec3(.72,.82,.9)*spec;
- color+=mix(vec3(.12,.18,.22),vec3(.32,.39,.43),sunHeight)*fresnel*.12;
+ vec3 color=albedo*(ambient+warmSun*(.13+wrapLight*.84)+max(n.y,0.0)*.13);
+ color+=vec3(.78,.86,.94)*spec;
+ if(blueBias>.025)color+=vec3(.15,.24,.30)*fresnel*.24;
+ float fog=clamp((length(uCamera-vWorld)-210.0)/760.0,0.0,.84);
+ vec3 horizon=mix(vec3(.91,.53,.38),vec3(.55,.72,.84),sunHeight);
+ vec3 sky=mix(horizon,vec3(.27,.43,.58),clamp(n.y*.42+.18,0.0,.65));
  color=color/(color+vec3(1.0));
  color=pow(max(color,vec3(0.0)),vec3(1.0/2.2));
- float fog=clamp((length(uCamera-vWorld)-150.0)/620.0,0.0,.88);
- vec3 horizon=mix(vec3(.86,.48,.32),vec3(.49,.67,.79),sunHeight);
- vec3 sky=mix(horizon,vec3(.22,.39,.56),clamp(n.y*.42+.18,0.0,.65));
  outColor=vec4(mix(color,sky,fog),1.0);
-}`;
+}`
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
 const loc={pos:gl.getAttribLocation(prog,'aPosition'),norm:gl.getAttribLocation(prog,'aNormal'),mvp:gl.getUniformLocation(prog,'uMVP'),model:gl.getUniformLocation(prog,'uModel'),color:gl.getUniformLocation(prog,'uColor'),sun:gl.getUniformLocation(prog,'uSun'),camera:gl.getUniformLocation(prog,'uCamera')};
