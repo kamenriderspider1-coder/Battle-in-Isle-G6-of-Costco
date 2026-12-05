@@ -66,6 +66,13 @@ jobs:
     needs: build-mac
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Point the preview tag at the exact tested source commit
+        run: |
+          git tag -f v1.6.0 "$GITHUB_SHA"
+          git push origin refs/tags/v1.6.0 --force
       - uses: actions/download-artifact@v4
         with:
           name: NorthVegasRoam-macOS-arm64
