@@ -2,7 +2,7 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Current playable milestone: v1.7.0 WebGL graphics-foundation upgrade
+## Current playable milestone: v1.8.0 landmark-environment upgrade
 
 The Mac desktop app and browser entry point load the self-contained WebGL 2 game at [web/3d.html](web/3d.html).
 
@@ -40,7 +40,7 @@ Controls: On foot, WASD or arrow keys move and Shift runs. In the car, W/S accel
 
 ## Important development status
 
-**This is an expanded 3D prototype, not the finished game.** The scene still uses procedural primitive geometry and shader effects. The v1.7.0 work improves shading and model detail, but it does not add scanned photorealistic assets, physically based texture maps, advanced shadow mapping, ray tracing, or GTA V-scale art production. The new landmark models are original geometry guided by publicly visible reference photos, not photo textures copied into the installer. The streamed chunk system and named-street layout improve world organization and geographic direction, but they do not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
+**This is an expanded 3D prototype, not the finished game.** The scene still uses procedural primitive geometry and shader effects. The v1.7.0 and v1.8.0 work improves shading, model detail and landmark-specific scene composition, but it does not add scanned photorealistic assets, physically based texture maps, advanced shadow mapping, ray tracing, or GTA V-scale art production. The new landmark models are original geometry guided by publicly visible reference photos, not photo textures copied into the installer. The streamed chunk system and named-street layout improve world organization and geographic direction, but they do not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
 
 The following requested systems still need substantial work:
 - A production asset pipeline with high-detail original or properly licensed character, vehicle, architecture, road, landscape and interior models; PBR texture maps, shadow mapping, reflection probes, animation rigs and cinematic post-processing.
@@ -84,3 +84,19 @@ The following public sources were checked for the building identity, address and
 - Verizon Craig Road: [1735 W Craig Rd, North Las Vegas](https://www.verizon.com/stores/details/nevada/north-las-vegas/1735-w-craig-rd-1933148/).
 
 Game-world landmark coordinates are still approximate and need a separate GPS/geospatial placement pass. Game Repair Center's exact address was not independently verified, so its current placement remains provisional.
+
+
+## v1.8.0 landmark environment pass
+
+The v1.8.0 source update expands the landmark scenes using original WebGL geometry informed by public visual references:
+
+- **Costco Centennial:** broad warehouse massing, layered facade bands, entrance glazing, stone-like base, cart apron, bollards, service/tire-center wing, loading doors, rooftop equipment, parking bays, light poles, parked cars and palms.
+- **Star Nursery:** warehouse-style garden-center building, open-sided shade bays, support frames, plant tables, flower groupings, landscape-rock bins, desert shrubs, parking and palms.
+- **CarMax Centennial:** showroom glazing, tall entrance portal, peaked canopy beams, blue/yellow sign panels, side display windows, service frontage, marked parking and rows of display cars.
+- **MountainView Hospital:** multi-wing campus massing, blue-green glass cores, window grids, covered drop-off canopy, columns, wayfinding panel, benches, bollards, desert planters, palms and parking.
+- **St. Elizabeth Ann Seton:** warm stucco parish facade, inset mosaic feature, entry portico, columns, steps, stained-glass-style windows, cross and courtyard landscaping.
+- **Verizon / Game Repair Center:** separate tenant storefront treatment, glazing grids, sign bands, awnings, planters, parking and parked vehicles.
+
+The source references include the [official Costco Centennial listing](https://www.costco.com/warehouse-locations/-737.html), [Costco-area aerial/site reference](https://images1.showcase.com/d2/67b3wW1HdxhGnOYNiXXgqgItViLMvB3ML3WQYV-Y0kw/document.pdf#page=1), [Star Nursery Ann Road location](https://www.starnursery.com/locations/), [CarMax Centennial store page](https://www.carmax.com/stores/6074), [MountainView Hospital entrance reference](https://www.fox5vegas.com/2026/04/13/mountainview-hospital-conduct-mass-casualty-emergency-drill/), and [St. Elizabeth Ann Seton front-entry photo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saint_Elizabeth_Ann_Seton_Las_Vegas_Nevada_Front_Entry.jpg).
+
+These references guide building silhouettes, visible facade details and landscape composition. The project does not redistribute the reference photos as textures. The current renderer still uses primitive meshes and procedural shading, so the result remains an early 3D prototype and is not equivalent to GTA V. Photorealistic materials, high-detail imported models, shadow maps, reflections, physically based rendering, character rigs, animation and dense world dressing remain future work.
