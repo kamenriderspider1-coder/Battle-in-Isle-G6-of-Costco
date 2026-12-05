@@ -71,8 +71,8 @@ jobs:
           fetch-depth: 0
       - name: Point the preview tag at the exact tested source commit
         run: |
-          git tag -f v1.7.0 "$GITHUB_SHA"
-          git push origin refs/tags/v1.7.0 --force
+          git tag -f v1.8.0 "$GITHUB_SHA"
+          git push origin refs/tags/v1.8.0 --force
       - uses: actions/download-artifact@v4
         with:
           name: NorthVegasRoam-macOS-arm64
@@ -80,13 +80,13 @@ jobs:
       - name: Publish the 3D foundation Mac preview
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.7.0
+          tag_name: v1.8.0
           target_commitish: ${{ github.sha }}
-          name: NorthVegasRoam v1.7.0 - Streamed 3D World Preview
+          name: NorthVegasRoam v1.8.0 - Landmark Environment Preview
           body: |
-            This is the NorthVegasRoam v1.7.0 WebGL rendering and procedural-model upgrade, not the completed game.
-            Repairs vehicle entry/exit and driving input, separates the car's position from the walking character, makes W/S accelerate or reverse and A/D steer, prevents key-repeat toggles, restores mouse camera drag, and improves camera follow. Adds a more detailed physically-inspired lighting shader, procedural surface variation, layered residential facades, and a redesigned electric sports-car model. Landmark facades remain original procedural reference-inspired geometry. Adds verified address metadata for the home and listed landmarks. Road and local game placements are still approximate, not surveyed GPS geometry.
-            The new facades are original procedural 3D geometry guided by reference imagery, not copied photo textures. They are a visual improvement but are not photorealistic or GTA V-level. Exact GPS road curves and building placement, production-grade textures and models, full interiors, advanced NPC AI, complete purchase systems, native Switch 3D support, and full gameplay QA remain in development.
+            This is the NorthVegasRoam v1.8.0 landmark-environment and WebGL prototype update, not the completed game.
+            Repairs vehicle entry/exit and driving input, separates the car's position from the walking character, makes W/S accelerate or reverse and A/D steer, prevents key-repeat toggles, restores mouse camera drag, and improves camera follow. Adds a more detailed physically-inspired lighting shader, procedural surface variation, layered residential facades, and a redesigned electric sports-car model. Expands the landmark environments with more detailed original geometry: Costco warehouse frontage, service wing and parking; Star Nursery shade bays, plant tables and rock yard; CarMax peaked showroom entrance and display-car rows; MountainView Hospital wings, glazed cores and covered drop-off; St. Elizabeth Ann Seton entry, mosaic niche, windows and courtyard; and detailed Verizon / repair storefronts. Adds verified address metadata for the home and listed landmarks. Road and local game placements are still approximate, not surveyed GPS geometry.
+            The landmark scenes are original procedural 3D geometry guided by public reference imagery, not copied photo textures. They are more detailed and location-specific, but are not photorealistic or GTA V-level. Exact GPS road curves and building placement, production-grade textures and models, full interiors, advanced NPC AI, complete purchase systems, native Switch 3D support, and full gameplay QA remain in development.
             The Mac installer is checked by CI for architecture and mounted app contents. The exact 999,000,000-byte requirement is enforced only for the full-game publishing gate.
           prerelease: true
           files: release-assets/*.dmg
