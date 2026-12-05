@@ -2,7 +2,7 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Current playable milestone: v1.4.0 streamed 3D world prototype
+## Current playable milestone: v1.5.0 real-street-layout prototype
 
 The Mac desktop app and browser entry point load the self-contained WebGL 2 game at [web/3d.html](web/3d.html).
 
@@ -11,7 +11,8 @@ The Mac desktop app and browser entry point load the self-contained WebGL 2 game
 - Selectable Maya and Ethan character profiles.
 - Procedural neighborhood blocks, roads, homes, commercial lots, desert vegetation and distant mountain silhouettes.
 - 500 m × 500 m terrain chunks streamed around the player in a 3 × 3 active neighborhood, with deterministic lot placement across chunk boundaries.
-- Locally rendered road segments, curb/sidewalk edges, broken arterial lane markings, and distance-limited landmark, traffic and mountain rendering.
+- Named North Las Vegas road network replacing the previous repeating generic grid: Decatur Boulevard, Rancho Drive, Simmons Street, Losee Road, Lone Mountain Road, Ann Road, Craig Road, Centennial Parkway, Alexander Road and Cheyenne Avenue.
+- Road geometry is clipped to the streamed view distance, with curb edges, broken arterial lane markings and GPS HUD street-name detection.
 - Procedural lighting with changing sun direction, fog, surface variation and specular highlights.
 - More detailed building facades, windows, roof trim and storefronts.
 - Ambient traffic vehicles and pedestrian figures.
@@ -36,7 +37,7 @@ Controls: WASD/arrows move, Shift runs on foot, mouse drag orbits the camera, V 
 
 ## Important development status
 
-**This is an expanded 3D prototype, not the finished game.** The scene is still built from procedural primitive geometry and shader effects. The new chunk system improves world organization and rendering scope, but it does not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
+**This is an expanded 3D prototype, not the finished game.** The scene is still built from procedural primitive geometry and shader effects. The streamed chunk system and named-street layout improve world organization and geographic direction, but they do not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
 
 The following requested systems still need substantial work:
 - High-fidelity real-world character, vehicle, architecture, road, landscape and interior assets; realistic shadows, reflections, materials and animations.
@@ -56,3 +57,12 @@ The current shop catalogue prices are sample in-game values and are **not verifi
 ## Release policy
 
 A successful packaging build does not mean the full game is complete. Do not mark the full-game release gate ready until all requested systems are implemented and end-to-end gameplay tests pass. The Mac app and DMG must both remain under 1 GB.
+
+## Real-world map reference and accuracy
+
+The v1.5.0 road layout uses the City of North Las Vegas / RTC regional transportation map and Clark County street-centerline map as public geographic references:
+
+- [RTC / City of North Las Vegas Comprehensive Master Transportation Plan, Figure 22](https://www.rtcsnv.com/projects-initiatives/wp-content/uploads/sites/4/2025/03/2024-06-Report_FINAL_SM.pdf)
+- [Clark County Street Centerline Map, Las Vegas Valley](https://maps.clarkcountynv.gov/gisplot_pdfs/gis/GI5.7.1_Street_Centerline_Valley.pdf)
+
+The game uses an original, simplified local-coordinate road layout based on those named real streets. It does not copy Google Maps imagery, tiles, or proprietary map data. **The current road coordinates and landmark positions are approximate game placements, not GPS-surveyed positions or a street-for-street Google Maps reconstruction.** Exact road curvature, intersections, parcel outlines, building footprints and verified landmark coordinates remain future map-data work.
