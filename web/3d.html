@@ -2,11 +2,24 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NorthVegasRoam | 3D World</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#f4f7f8}#scene{position:fixed;inset:0;width:100%;height:100%;display:block}#top{position:fixed;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;align-items:flex-start}#brand,#stats,#help,#interaction,#map{background:#101820d9;border:1px solid #ffffff24;border-radius:12px;padding:11px 14px;backdrop-filter:blur(12px);box-shadow:0 8px 28px #0003}#brand strong{display:block;font-size:16px;letter-spacing:.04em}#brand span,.muted{color:#b9c8d1;font-size:12px}#stats{display:flex;gap:18px;font-size:13px}#stats b{display:block;color:#a7ebc7;font-size:16px}#help{position:fixed;left:14px;bottom:14px;max-width:330px;font-size:12px;line-height:1.65;color:#d2dde2}#interaction{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:13px;display:none}#map{position:fixed;right:14px;bottom:14px;width:210px;font-size:12px;line-height:1.65}#map strong{color:#a7ebc7}#start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#516f7b,#101820 68%);padding:18px}.panel{width:min(700px,100%);background:#101820ed;border:1px solid #a7ebc755;border-radius:20px;padding:25px;box-shadow:0 30px 90px #0009}.panel h1{margin:0;color:#a7ebc7;font-size:clamp(26px,5vw,42px)}.panel p{color:#c1cdd3;line-height:1.5}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.choice{background:#1e3039;border:1px solid #ffffff30;border-radius:14px;padding:16px;cursor:pointer;text-align:left;color:white}.choice:hover,.choice:focus{border-color:#a7ebc7}.choice b{display:block;font-size:18px;margin:6px 0}.choice span{font-size:12px;color:#b9c8d1}.portrait{height:105px;border-radius:10px;background:linear-gradient(135deg,#819da6,#d3c9ad);display:flex;align-items:center;justify-content:center;font-size:46px}.primary{border:0;border-radius:10px;background:#a7ebc7;color:#11221b;padding:12px 18px;font-weight:800;cursor:pointer}.panel small{color:#9eafb8}@media(max-width:650px){#stats{gap:9px;font-size:11px;padding:8px}#stats b{font-size:13px}#map{display:none}.choices{gap:8px}.panel{padding:17px}#help{max-width:260px}} 
+
+#gamepanel{position:fixed;z-index:4;inset:0;display:none;place-items:center;background:#050b10b8;padding:18px}
+#gamepanel .sheet{width:min(560px,100%);max-height:82vh;overflow:auto;background:#111e26f5;border:1px solid #a7ebc766;border-radius:18px;padding:20px;box-shadow:0 24px 80px #000b}
+#gamepanel h2{margin:0 0 8px;color:#a7ebc7}#gamepanel p{color:#bdcbd1;font-size:13px;line-height:1.5}
+.panelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.gamebtn{border:1px solid #ffffff30;background:#20343e;color:#f4f7f8;padding:12px;border-radius:10px;text-align:left;cursor:pointer}
+.gamebtn b{display:block;color:#a7ebc7;margin-bottom:4px}.gamebtn small{color:#bac8ce}
+.gamebtn:disabled{opacity:.4;cursor:not-allowed}.closebtn{float:right;border:0;background:#344c56;color:white;border-radius:8px;padding:7px 11px;cursor:pointer}
+#quickapps{position:fixed;top:92px;right:14px;display:flex;flex-direction:column;gap:7px}
+#quickapps button{background:#101820d9;color:#eaf5f1;border:1px solid #ffffff30;border-radius:9px;padding:9px 12px;cursor:pointer;backdrop-filter:blur(10px)}
+#dashboard{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:none;background:#111c24eF;border:1px solid #a7ebc7aa;border-radius:12px;padding:9px 15px;text-align:center;font-size:12px;min-width:220px}
+#dashboard b{color:#a7ebc7;font-size:16px;display:block}
+@media(max-width:650px){#quickapps{top:auto;bottom:110px;right:10px}#quickapps button{padding:7px 9px;font-size:11px}.panelgrid{grid-template-columns:1fr}}
 </style></head><body>
 <canvas id="scene" aria-label="NorthVegasRoam 3D game world"></canvas>
 <div id="top"><div id="brand"><strong>🌵 NORTHVEGASROAM</strong><span>North Las Vegas • 3D world prototype</span></div><div id="stats"><div>Cash<b id="cash">$600,000</b></div><div>Mode<b id="mode">On foot</b></div><div>Time<b id="clock">08:00</b></div></div></div>
 <div id="help"><b>CONTROLS</b><br>WASD / arrows: move & drive · Mouse drag: orbit camera · E: interact · V: enter/exit car · Shift: run<br><span class="muted">Walk up to a landmark and press E. Press V near your purple car.</span></div>
-<div id="interaction"></div><div id="map"><strong>GPS / AREA</strong><br><span id="place">6017 Guild Ct</span><br><span class="muted" id="coords">0 m, 0 m</span><br><span id="goal">Free roam</span></div>
+<div id="interaction"></div><div id="quickapps"><button id="phoneBtn">📱 Phone [P]</button><button id="bagBtn">🎒 Inventory [I]</button></div><div id="dashboard">TESLA DRIVE<br><b id="speedReadout">0 MPH</b><span>REVERSE · PARK · DRIVE</span></div><div id="gamepanel"><div class="sheet"><button class="closebtn" id="closePanel">Close ✕</button><div id="panelContent"></div></div></div><div id="map"><strong>GPS / AREA</strong><br><span id="place">6017 Guild Ct</span><br><span class="muted" id="coords">0 m, 0 m</span><br><span id="goal">Free roam</span></div>
 <div id="start"><div class="panel"><h1>NorthVegasRoam</h1><p>A 3D open-world life-simulation foundation set in North Las Vegas. Start at home, explore the neighborhood, and take your purple electric sports car out for a drive.</p><div class="choices"><button class="choice" id="maya"><div class="portrait">👩🏻</div><b>Maya</b><span>Female character • blue casual jacket</span></button><button class="choice" id="ethan"><div class="portrait">👨🏽</div><b>Ethan</b><span>Male character • green casual jacket</span></button></div><button class="primary" id="begin">Start game</button><p><small>Self-contained WebGL build. The map and models are procedural game assets, not a finished photorealistic recreation.</small></p></div></div>
 <script>
 (()=>{
@@ -16,7 +29,14 @@ if(!gl){document.body.innerHTML='<div style="padding:30px;color:white">This brow
 const vs=`#version 300 es
 in vec3 aPosition;in vec3 aNormal;uniform mat4 uMVP;uniform mat4 uModel;out vec3 vNormal;out vec3 vWorld;void main(){vec4 w=uModel*vec4(aPosition,1.0);vWorld=w.xyz;vNormal=mat3(uModel)*aNormal;gl_Position=uMVP*vec4(aPosition,1.0);}`;
 const fs=`#version 300 es
-precision highp float;in vec3 vNormal;in vec3 vWorld;uniform vec3 uColor;uniform vec3 uSun;uniform vec3 uCamera;out vec4 outColor;void main(){vec3 n=normalize(vNormal);float sun=max(dot(n,normalize(uSun)),0.0);float hemi=.35+.35*max(n.y,0.0);vec3 lit=uColor*(hemi+sun*.78);float fog=clamp((length(uCamera-vWorld)-75.0)/260.0,0.0,.72);vec3 sky=vec3(.57,.68,.72);outColor=vec4(mix(lit,sky,fog),1.0);}`;
+precision highp float;in vec3 vNormal;in vec3 vWorld;uniform vec3 uColor;uniform vec3 uSun;uniform vec3 uCamera;out vec4 outColor;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+void main(){vec3 n=normalize(vNormal);vec3 l=normalize(uSun);vec3 v=normalize(uCamera-vWorld);vec3 h=normalize(l+v);
+float ndl=max(dot(n,l),0.0);float hemi=.30+.38*max(n.y,0.0);float rough=.78;float spec=pow(max(dot(n,h),0.0),mix(72.0,8.0,rough))*(1.0-rough)*.45;
+float grain=(hash(floor(vWorld*3.0))-.5)*.035;float sunWarm=clamp(l.y,0.0,1.0);
+vec3 albedo=max(uColor+grain,vec3(0.0));vec3 lit=albedo*(hemi+ndl*(.72+.22*sunWarm))+vec3(spec);
+float distanceToCamera=length(uCamera-vWorld);float fog=clamp((distanceToCamera-90.0)/340.0,0.0,.78);
+vec3 sky=mix(vec3(.86,.53,.34),vec3(.48,.66,.78),sunWarm);outColor=vec4(mix(lit,sky,fog),1.0);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
 const loc={pos:gl.getAttribLocation(prog,'aPosition'),norm:gl.getAttribLocation(prog,'aNormal'),mvp:gl.getUniformLocation(prog,'uMVP'),model:gl.getUniformLocation(prog,'uModel'),color:gl.getUniformLocation(prog,'uColor'),sun:gl.getUniformLocation(prog,'uSun'),camera:gl.getUniformLocation(prog,'uCamera')};
@@ -38,18 +58,268 @@ function lookAt(e,c,u){let z=norm([e[0]-c[0],e[1]-c[1],e[2]-c[2]]),x=norm(cross(
 function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}function norm(a){let l=Math.hypot(...a)||1;return a.map(x=>x/l)}
 function draw(kind,x,y,z,sx,sy,sz,color,ry=0){let model=mul(translate(x,y,z),mul(rotateY(ry),scale(sx,sy,sz))),mvp=mul(vp,model);gl.uniformMatrix4fv(loc.model,false,new Float32Array(model));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mvp));gl.uniform3fv(loc.color,color);gl.bindVertexArray(meshes[kind].vao);gl.drawElements(gl.TRIANGLES,meshes[kind].count,gl.UNSIGNED_SHORT,0);}
 const C={grass:[.43,.51,.34],sand:[.66,.57,.42],road:[.16,.18,.19],line:[.78,.73,.58],concrete:[.53,.54,.51],white:[.76,.75,.69],stucco:[.68,.58,.46],roof:[.28,.25,.23],glass:[.14,.27,.31],green:[.23,.39,.25],tree:[.19,.31,.20],trunk:[.28,.20,.13],purple:[.35,.10,.65],rubber:[.035,.04,.045],chrome:[.48,.52,.55],skin:[.66,.43,.31],blue:[.12,.25,.43],olive:[.22,.29,.19]};
-const player={x:0,z:25,yaw:0,car:true,character:'Maya',cash:600000,inventory:['Tesla key','Garage-door opener','Phone','Costco card']};let keys={},drag=false,lastX=0,yawCam=0,pitch=.25,started=false,day=8*60,goal='Free roam',lastInteract='';
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('nvr-save-v2')||'{}')}catch{return {}}})();
+const player={x:Number(saved.x)||0,z:Number(saved.z)||25,yaw:0,car:true,character:saved.character||'Maya',cash:Number.isFinite(saved.cash)?saved.cash:600000,inventory:Array.isArray(saved.inventory)?saved.inventory:['Tesla key','Garage-door opener','Phone','Costco card'],costcoBalance:Number.isFinite(saved.costcoBalance)?saved.costcoBalance:600000,ownedCars:Array.isArray(saved.ownedCars)?saved.ownedCars:['Purple electric sports car'],ownedHomes:Array.isArray(saved.ownedHomes)?saved.ownedHomes:['6017 Guild Ct'],items:Array.isArray(saved.items)?saved.items:[]};
+for(const permanent of ['Tesla key','Garage-door opener','Phone','Costco card'])if(!player.inventory.includes(permanent))player.inventory.push(permanent);
+let keys={},drag=false,lastX=0,yawCam=0,pitch=.25,started=false,day=8*60,goal='Free roam',lastInteract='',interior=null,exteriorPosition=null,driveSpeed=0;
+function saveGame(){try{localStorage.setItem('nvr-save-v2',JSON.stringify({x:player.x,z:player.z,character:player.character,cash:player.cash,inventory:player.inventory,costcoBalance:player.costcoBalance,ownedCars:player.ownedCars,ownedHomes:player.ownedHomes,items:player.items}));}catch{}}
+
 document.getElementById('maya').onclick=()=>{player.character='Maya';document.querySelectorAll('.choice').forEach(b=>b.style.outline='');document.getElementById('maya').style.outline='2px solid #a7ebc7'};
 document.getElementById('ethan').onclick=()=>{player.character='Ethan';document.querySelectorAll('.choice').forEach(b=>b.style.outline='');document.getElementById('ethan').style.outline='2px solid #a7ebc7'};
 document.getElementById('begin').onclick=()=>{started=true;document.getElementById('start').style.display='none';};
-window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==='v')toggleCar();if(e.key.toLowerCase()==='e')interact();});
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();const k=e.key.toLowerCase();if(k==='v'&&!panelOpen())toggleCar();if(k==='e'&&!panelOpen())interact();if(k==='p')openPhone();if(k==='i')openInventory();if(k==='escape'){closePanel();if(interior)exitInterior();}});
+
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(drag){yawCam+=(e.clientX-lastX)*.006;pitch=Math.max(-.05,Math.min(.8,pitch+(e.movementY||0)*.002));lastX=e.clientX}});
-const places=[{name:'6017 Guild Ct • Home',x:0,z:0,kind:'home'},{name:'Costco Wholesale • Decatur',x:145,z:-90,kind:'store'},{name:'Star Nursery',x:260,z:85,kind:'store'},{name:'CarMax Centennial',x:430,z:130,kind:'dealer'},{name:'MountainView Hospital',x:160,z:330,kind:'public'},{name:'St. Elizabeth Ann Seton Church',x:-280,z:300,kind:'public'},{name:'Lone Mountain',x:-360,z:40,kind:'park'},{name:'Game Repair Center',x:320,z:-220,kind:'store'}];
+const places=[{name:'6017 Guild Ct • Home',x:0,z:0,kind:'home'},{name:'Costco Wholesale • Decatur',x:145,z:-90,kind:'store'},{name:'Star Nursery',x:260,z:85,kind:'store'},{name:'CarMax Centennial',x:430,z:130,kind:'dealer'},{name:'MountainView Hospital',x:160,z:330,kind:'public'},{name:'St. Elizabeth Ann Seton Church',x:-280,z:300,kind:'public'},{name:'Lone Mountain',x:-360,z:40,kind:'park'},{name:'Game Repair Center',x:320,z:-220,kind:'store'},{name:'Verizon Store',x:350,z:-100,kind:'verizon'}];
 function near(){return places.map(p=>({...p,d:Math.hypot(p.x-player.x,p.z-player.z)})).sort((a,b)=>a.d-b.d)[0]}
 function toggleCar(){if(player.car){player.car=false;lastInteract='You stepped out. The Tesla key remains in your inventory.';}else{let d=Math.hypot(player.x,player.z);if(d<28){player.car=true;lastInteract='You unlocked your purple electric sports car.';}else lastInteract='Walk closer to your purple Tesla to enter it.';}showMessage(lastInteract)}
 function showMessage(t){let el=document.getElementById('interaction');el.textContent=t;el.style.display='block';clearTimeout(showMessage.timer);showMessage.timer=setTimeout(()=>el.style.display='none',3500)}
-function interact(){let p=near();if(p.d>38){showMessage('Move closer to a destination to interact.');return;}if(p.kind==='home'){showMessage('Home • Garage charger connected. Your car key and garage opener are permanent inventory items.');}else if(p.kind==='store'){player.cash=Math.max(0,player.cash-25);player.inventory.push('Store purchase');showMessage(p.name+' • Bought a small item for $25. Cash: $'+player.cash.toLocaleString());}else if(p.kind==='dealer'){showMessage('CarMax • Vehicle showroom. Vehicle purchasing interface is planned for a later milestone.');}else if(p.kind==='park'){showMessage('Lone Mountain • You take a break and enjoy the desert view.');}else showMessage('You visited '+p.name+'.');document.getElementById('cash').textContent='$'+player.cash.toLocaleString();}
+let panelVisible=false;
+function panelOpen(){return panelVisible}
+function openPanel(title,body){document.getElementById('panelContent').innerHTML='<h2>'+title+'</h2>'+body;document.getElementById('gamepanel').style.display='grid';panelVisible=true;}
+function closePanel(){document.getElementById('gamepanel').style.display='none';panelVisible=false;}
+document.getElementById('closePanel').onclick=closePanel;
+document.getElementById('phoneBtn').onclick=openPhone;
+document.getElementById('bagBtn').onclick=openInventory;
+function openPhone(){openPanel('Your phone','<p>Phone home screen • Verizon-connected device</p><div class="panelgrid"><button class="gamebtn" data-act="verizon"><b>Verizon</b><small>Browse phones and plans</small></button><button class="gamebtn" data-act="map"><b>Maps / GPS</b><small>North Las Vegas destinations</small></button><button class="gamebtn" data-act="costco"><b>Costco card</b><small>Balance: 
+function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
+function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
+function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
+function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
+function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
+let vp,cam=[0,8,12];
+function renderInterior(){draw('cube',player.x,-.35,player.z,34,.5,34,[.47,.44,.38]);draw('cube',player.x,5,player.z,34,.4,34,[.82,.79,.71]);draw('cube',player.x-17,2.3,player.z, .5,5,34,[.69,.65,.58]);draw('cube',player.x+17,2.3,player.z,.5,5,34,[.69,.65,.58]);draw('cube',player.x,2.3,player.z-17,34,5,.5,[.69,.65,.58]);draw('cube',player.x,2.3,player.z+17,34,5,.5,[.69,.65,.58]);if(interior==='home'){draw('cube',player.x-5,.2,player.z-5,7,.5,5,[.35,.25,.18]);draw('cube',player.x-5,1,player.z-5,7,1.3,3,[.52,.36,.24]);draw('cube',player.x+6,.4,player.z+4,6,.8,4,[.25,.28,.31]);draw('cube',player.x,2,player.z-12,8,2,.2,C.glass);}else{for(let x=-10;x<=10;x+=5){draw('cube',player.x+x,1.4,player.z-5,2,2.8,8,[.45,.48,.46]);draw('cube',player.x+x,1.4,player.z+5,2,2.8,8,[.45,.48,.46]);}draw('cube',player.x,1.1,player.z-14,12,2.2,.4,C.glass);}if(player.car)carModel(player.x,player.z,player.yaw);else character();}
+function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
+ // roads, avenues and lanes
+ for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
+ for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
+ // small streets
+ for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
+ for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
+ // houses in a procedural neighborhood, with driveways and yards
+ for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
+ // home lot and 2-storey home
+ draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
+ // garage Tesla charger
+ draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
+ // Costco shopping center at east side
+ building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
+ building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
+ // hospital red cross
+ draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
+ // mountain ridge in distance
+ for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
+ for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
+ // commercial parking bays
+ for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+}
+function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;driveSpeed=player.car?Math.min(120,Math.max(0,Math.hypot(f,s)*27)):0;if(Math.floor(t/5000)!==Math.floor((t-dt*1000)/5000))saveGame();}
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));let sunAngle=(day/1440)*Math.PI*2;gl.uniform3fv(loc.sun,[Math.cos(sunAngle),Math.max(.18,Math.sin(sunAngle)),.35]);gl.uniform3fv(loc.camera,cam);
+if(interior)renderInterior();else world();if(!interior){if(player.car)carModel(player.x,player.z,player.yaw);else character();}
+let p=near();document.getElementById('mode').textContent=interior?'Indoors':(player.car?'Driving':'On foot');document.getElementById('dashboard').style.display=player.car&&!interior?'block':'none';document.getElementById('speedReadout').textContent=Math.round(Math.abs(driveSpeed))+' MPH';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+requestAnimationFrame(render);
+})();
+</script></body></html>+player.costcoBalance.toLocaleString()+'</small></button><button class="gamebtn" data-act="garage"><b>Garage</b><small>Vehicles and home charger</small></button><button class="gamebtn" data-act="homes"><b>Real estate</b><small>Browse available homes</small></button><button class="gamebtn" data-act="save"><b>Save game</b><small>Save locally on this device</small></button></div>');}
+function openInventory(){openPanel('Inventory','<p>Permanent items stay with your character.</p><div class="panelgrid">'+player.inventory.map(x=>'<div class="gamebtn"><b>'+x+'</b><small>In your inventory</small></div>').join('')+'</div><p>Vehicles owned: '+player.ownedCars.join(', ')+'</p><p>Homes owned: '+player.ownedHomes.join(', ')+'</p>');}
+function enterInterior(kind){if(interior)return;exteriorPosition={x:player.x,z:player.z};interior=kind;player.x=0;player.z=0;player.car=false;showMessage('Entered '+kind+'. Press E to leave.');}
+function exitInterior(){interior=null;if(exteriorPosition){player.x=exteriorPosition.x;player.z=exteriorPosition.z;}showMessage('Returned outside.');}
+const costcoProducts=[{name:'Game console',price:499},{name:'Wireless controller',price:69},{name:'Video game',price:59},{name:'TV',price:449},{name:'Headset',price:89}];
+const verizonPhones=[{name:'iPhone 17',price:799},{name:'Google Pixel',price:699},{name:'Samsung Galaxy',price:899}];
+function shopScreen(kind){let products=kind==='verizon'?verizonPhones:costcoProducts;let title=kind==='verizon'?'Verizon Store':'Costco Electronics';openPanel(title,'<p>Select an item to purchase. Prices are sample in-game prices and need verification against current retail pricing before the final release.</p><div class="panelgrid">'+products.map((p,i)=>'<button class="gamebtn" data-buy="'+kind+':'+i+'"><b>'+p.name+'</b><small>
+function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
+function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
+function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
+function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
+function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
+let vp,cam=[0,8,12];
+function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
+ // roads, avenues and lanes
+ for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
+ for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
+ // small streets
+ for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
+ for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
+ // houses in a procedural neighborhood, with driveways and yards
+ for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
+ // home lot and 2-storey home
+ draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
+ // garage Tesla charger
+ draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
+ // Costco shopping center at east side
+ building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
+ building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
+ // hospital red cross
+ draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
+ // mountain ridge in distance
+ for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
+ for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
+ // commercial parking bays
+ for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+}
+function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
+world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
+let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+requestAnimationFrame(render);
+})();
+</script></body></html>+p.price.toLocaleString()+' • Add to inventory</small></button>').join('')+'</div><p>Cash: 
+function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
+function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
+function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
+function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
+function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
+let vp,cam=[0,8,12];
+function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
+ // roads, avenues and lanes
+ for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
+ for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
+ // small streets
+ for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
+ for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
+ // houses in a procedural neighborhood, with driveways and yards
+ for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
+ // home lot and 2-storey home
+ draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
+ // garage Tesla charger
+ draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
+ // Costco shopping center at east side
+ building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
+ building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
+ // hospital red cross
+ draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
+ // mountain ridge in distance
+ for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
+ for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
+ // commercial parking bays
+ for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+}
+function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
+world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
+let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+requestAnimationFrame(render);
+})();
+</script></body></html>+player.cash.toLocaleString()+' · Costco card balance: 
+function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
+function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
+function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
+function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
+function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
+let vp,cam=[0,8,12];
+function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
+ // roads, avenues and lanes
+ for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
+ for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
+ // small streets
+ for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
+ for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
+ // houses in a procedural neighborhood, with driveways and yards
+ for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
+ // home lot and 2-storey home
+ draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
+ // garage Tesla charger
+ draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
+ // Costco shopping center at east side
+ building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
+ building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
+ // hospital red cross
+ draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
+ // mountain ridge in distance
+ for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
+ for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
+ // commercial parking bays
+ for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+}
+function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
+world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
+let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+requestAnimationFrame(render);
+})();
+</script></body></html>+player.costcoBalance.toLocaleString()+'</p>');}
+function buyProduct(kind,index){let products=kind==='verizon'?verizonPhones:costcoProducts,p=products[index];if(!p)return;if(player.cash<p.price){showMessage('Not enough cash for this purchase.');return;}player.cash-=p.price;player.inventory.push(p.name);player.items.push(p.name);document.getElementById('cash').textContent='
+function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
+function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
+function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
+function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
+function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
+let vp,cam=[0,8,12];
+function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
+ // roads, avenues and lanes
+ for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
+ for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
+ // small streets
+ for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
+ for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
+ // houses in a procedural neighborhood, with driveways and yards
+ for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
+ // home lot and 2-storey home
+ draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
+ // garage Tesla charger
+ draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
+ // Costco shopping center at east side
+ building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
+ building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
+ // hospital red cross
+ draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
+ // mountain ridge in distance
+ for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
+ for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
+ // commercial parking bays
+ for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+}
+function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
+world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
+let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+requestAnimationFrame(render);
+})();
+</script></body></html>+player.cash.toLocaleString();saveGame();showMessage('Purchased '+p.name+'. Added to inventory.');shopScreen(kind);}
+function homeScreen(){openPanel('6017 Guild Ct • Home','<p>Your two-storey starting home, garage, and EV charger.</p><div class="panelgrid"><div class="gamebtn"><b>Garage charger</b><small>Ready for your purple electric car</small></div><div class="gamebtn"><b>Permanent key</b><small>Tesla key and garage opener retained</small></div></div><button class="gamebtn" data-act="exit"><b>Leave home</b><small>Return to the street</small></button>');}
+function homesScreen(){openPanel('Real estate','<p>Starting property: 6017 Guild Ct. Other homes are not yet modeled as purchasable properties.</p><div class="gamebtn"><b>6017 Guild Ct</b><small>Owned • Starting home</small></div>');}
+function garageScreen(){openPanel('Garage','<p>Owned vehicles: '+player.ownedCars.join(', ')+'</p><p>Permanent Tesla key and garage-door opener are in your inventory. The home garage includes an EV charger marker.</p>');}
+function handlePanelAction(action){if(action==='verizon')shopScreen('verizon');if(action==='costco')shopScreen('costco');if(action==='garage')garageScreen();if(action==='homes')homesScreen();if(action==='map'){closePanel();goal='Explore North Las Vegas';showMessage('GPS set to explore the North Las Vegas map.');}if(action==='save'){saveGame();showMessage('Game saved on this device.');}if(action==='exit'){closePanel();exitInterior();}}
+document.getElementById('panelContent').addEventListener('click',e=>{let b=e.target.closest('[data-act],[data-buy]');if(!b)return;if(b.dataset.act)handlePanelAction(b.dataset.act);if(b.dataset.buy){let [kind,index]=b.dataset.buy.split(':');buyProduct(kind,Number(index));}});
+function interact(){if(interior){if(interior==='home')homeScreen();else shopScreen(interior);return;}let p=near();if(p.d>38){showMessage('Move closer to a destination to interact.');return;}if(p.kind==='home'){enterInterior('home');homeScreen();}else if(p.kind==='store'){enterInterior('costco');shopScreen('costco');}else if(p.kind==='verizon'){enterInterior('verizon');shopScreen('verizon');}else if(p.kind==='dealer'){openPanel('CarMax Centennial','<p>Vehicle showroom. Vehicle models, accurate current pricing, and purchase/ownership integration are still being built.</p>');}else if(p.kind==='park'){showMessage('Lone Mountain • You take a break and enjoy the desert view.');}else{showMessage('You visited '+p.name+'.');}saveGame();document.getElementById('cash').textContent='
+function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
+function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
+function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
+function carModel(x,z,yaw=0){let base=mul(translate(x,.75,z),rotateY(yaw));function part(k,px,py,pz,sx,sy,sz,c,rz=0){let m=mul(base,mul(translate(px,py,pz),mul(rotateZ(rz),scale(sx,sy,sz))));gl.uniformMatrix4fv(loc.model,false,new Float32Array(m));gl.uniformMatrix4fv(loc.mvp,false,new Float32Array(mul(vp,m)));gl.uniform3fv(loc.color,c);gl.bindVertexArray(meshes[k].vao);gl.drawElements(gl.TRIANGLES,meshes[k].count,gl.UNSIGNED_SHORT,0);}part('cube',0,0,0,2.4,.55,4.4,C.purple);part('cube',0,.55,-.15,1.8,.75,2.15,[.18,.13,.25]);part('cube',0,.56,-.15,1.65,.64,2.05,C.glass);for(let x of [-1.12,1.12])for(let z of [-1.35,1.35])part('cylinder',x,-.34,z,.68,.32,.68,C.rubber,Math.PI/2);part('cube',0,-.02,2.2,1.4,.16,.12,C.chrome);part('cube',0,.08,-2.18,1.5,.12,.1,[.8,.1,.09]);}
+function character(){let skin=C.skin,shirt=player.character==='Maya'?C.blue:C.olive;draw('sphere',player.x,1.65,player.z,.52,.62,.48,skin);draw('sphere',player.x,2.02,player.z,.55,.35,.5,player.character==='Maya'?[.12,.07,.05]:[.08,.07,.06]);draw('cube',player.x,1.02,player.z,.82,1.15,.48,shirt);draw('cylinder',player.x-.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x+.22,.35,player.z,.19,.7,.19,C.rubber);draw('cylinder',player.x-.53,1.03,player.z,.17,.9,.17,skin);draw('cylinder',player.x+.53,1.03,player.z,.17,.9,.17,skin);}
+let vp,cam=[0,8,12];
+function world(){draw('cube',0,-.8,0,1200,1,1200,C.grass);
+ // roads, avenues and lanes
+ for(let z=-600;z<=600;z+=160){draw('cube',0,-.22,z,1100,.15,24,C.road);draw('cube',0,-.12,z,1100,.03,.22,C.line);}
+ for(let x=-600;x<=600;x+=160){draw('cube',x,-.22,0,24,.15,1100,C.road);draw('cube',x,-.12,0,.22,.03,1100,C.line);}
+ // small streets
+ for(let z=-560;z<=560;z+=80)draw('cube',0,-.28,z,1100,.12,9,C.concrete);
+ for(let x=-560;x<=560;x+=80)draw('cube',x,-.28,0,9,.12,1100,C.concrete);
+ // houses in a procedural neighborhood, with driveways and yards
+ for(let x=-480;x<=480;x+=80)for(let z=-480;z<=480;z+=80){if(Math.abs(x%160)<8||Math.abs(z%160)<8)continue;let px=x+((z/80)%2)*12,pz=z+((x/80)%2)*9;if(Math.hypot(px,pz)<65||Math.hypot(px-player.x,pz-player.z)>330)continue;draw('cube',px,-.05,pz,48,.12,46,[.35,.43,.29]);building(px, pz,17,6.5,14,((x+z)/80)%2?C.stucco:[.72,.68,.57]);draw('cube',px,3.3,pz+7.15,3,3,.18,C.glass);draw('cube',px+8,.4,pz+12,5,.12,12,C.concrete);if((x+z)%160===0)tree(px-13,pz-10);}
+ // home lot and 2-storey home
+ draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);building(0,0,28,7.6,26,[.72,.67,.57]);draw('cube',0,8.15,0,30,.8,28,[.25,.22,.2]);draw('cube',-6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',6,5.7,13.1,5,2.5,.12,C.glass);draw('cube',0,1.8,13.2,4,3.6,.18,C.roof);draw('cube',0,.1,23,11,.12,15,C.concrete);
+ // garage Tesla charger
+ draw('cube',-9,1.6,11,1,.7,.2,C.white);draw('cube',-9,2.2,11,.15,.8,.15,C.rubber);
+ // Costco shopping center at east side
+ building(145,-90,75,13,45,[.68,.68,.64]);draw('cube',145,13.3,-67,76,.45,4,C.white);draw('cube',145,11.8,-67,24,.25,.12,[.75,.12,.12]);
+ building(260,85,42,8,28,[.49,.62,.43]);building(430,130,58,10,36,[.69,.7,.66]);building(160,330,65,18,45,[.77,.78,.76]);building(-280,300,44,12,38,[.74,.69,.56]);building(320,-220,34,7,25,[.54,.61,.65]);
+ // hospital red cross
+ draw('cube',160,18,306,2,9,.25,[.8,.1,.12]);draw('cube',160,18,306,9,2,.25,[.8,.1,.12]);
+ // mountain ridge in distance
+ for(let i=0;i<18;i++){let x=-520+i*65;draw('sphere',x,12,-560,55,26+Math.sin(i*1.7)*10,35,[.47,.48,.43]);}
+ for(let i=0;i<34;i++){let x=-490+(i*97)%980,z=-480+((i*173)%940);if(Math.hypot(x,z)<65||Math.hypot(x-player.x,z-player.z)>330)continue;tree(x,z);}
+ // commercial parking bays
+ for(let x=90;x<205;x+=12)for(let z=-130;z<-105;z+=10)draw('cube',x,-.1,z,5,.04,.15,[.82,.82,.75]);
+}
+function render(t){resize();let dt=Math.min(.04,(t-(render.last||t))/1000);render.last=t;if(started){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let speed=player.car?27:(keys.shift?9:4.2),ang=yawCam;let dx=(Math.sin(ang)*f+Math.cos(ang)*s)*speed*dt,dz=(Math.cos(ang)*f-Math.sin(ang)*s)*speed*dt;player.x+=dx;player.z+=dz;if(!player.car)player.yaw=Math.atan2(dx,dz);else player.yaw=Math.atan2(dx,dz);}day+=dt*.8;}
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.58,.7,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let aspect=canvas.width/canvas.height;let target=[player.x,player.car?.9:1.25,player.z];let dist=player.car?12:9;cam=[player.x-Math.sin(yawCam)*dist,player.car?6:5,player.z-Math.cos(yawCam)*dist];cam[1]+=pitch*6;vp=mul(perspective(Math.PI/3,aspect,.1,1800),lookAt(cam,target,[0,1,0]));gl.uniform3fv(loc.sun,[-.4,.9,.35]);gl.uniform3fv(loc.camera,cam);
+world();if(player.car)carModel(player.x,player.z,player.yaw);else character();
+let p=near();document.getElementById('mode').textContent=player.car?'Driving':'On foot';document.getElementById('place').textContent=p.d<60?p.name:'North Las Vegas';document.getElementById('coords').textContent=Math.round(player.x)+' m, '+Math.round(player.z)+' m';document.getElementById('goal').textContent=goal;document.getElementById('clock').textContent=String(Math.floor(day/60)%24).padStart(2,'0')+':'+String(Math.floor(day%60)).padStart(2,'0');requestAnimationFrame(render);}
+requestAnimationFrame(render);
+})();
+</script></body></html>+player.cash.toLocaleString();}
+
 function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
 function building(x,z,w,h,d,color=C.stucco){draw('cube',x,h/2,z,w,h,d,color);draw('cube',x,h+.35,z,w+.5,.7,d+.5,C.roof);draw('cube',x,h*.55,z+d/2+.01,w*.58,h*.32,.04,C.glass);draw('cube',x-w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x+w*.32,h*.45,z+d/2+.04,w*.12,h*.48,.08,C.white);draw('cube',x,h*.18,z+d/2+.05,w*.16,h*.36,.1,C.roof);}
 function tree(x,z){draw('cylinder',x,1.7,z,.45,3.4,.45,C.trunk);draw('sphere',x,4,z,.9,2.1,.9,C.tree);draw('sphere',x-.35,4.5,z+.15,.65,1.1,.7,[.25,.39,.23]);}
