@@ -1,12 +1,13 @@
 {
   "name": "northvegasroam",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "NorthVegasRoam desktop game prototype",
   "main": "desktop/main.cjs",
   "private": true,
   "scripts": {
     "start": "electron .",
     "check:html": "node desktop/check-html.cjs",
+    "check:project": "node desktop/check-project.cjs",
     "dist:mac": "electron-builder --mac dmg --arm64 --publish never",
     "dist:win": "electron-builder --win nsis --x64"
   },
@@ -25,19 +26,16 @@
       "web/**/*",
       "package.json"
     ],
+    "afterPack": "desktop/after-pack.cjs",
     "mac": {
-      "target": [
-        "dmg"
-      ],
+      "target": ["dmg"],
       "category": "public.app-category.games",
       "artifactName": "NorthVegasRoam-macOS-${arch}.${ext}",
-      "identity": "-",
-      "forceCodeSigning": true
+      "identity": null,
+      "forceCodeSigning": false
     },
     "win": {
-      "target": [
-        "nsis"
-      ],
+      "target": ["nsis"],
       "artifactName": "NorthVegasRoam-Windows-${arch}.${ext}"
     },
     "nsis": {
