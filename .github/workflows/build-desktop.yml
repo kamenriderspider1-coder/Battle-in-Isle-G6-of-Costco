@@ -60,7 +60,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  # Do not label the current 2D/browser prototype as the finished game.
+  # Enable publishing only after the full game and its end-to-end tests exist.
   publish:
+    if: ${{ vars.NORTHVEGASROAM_FULL_GAME_READY == 'true' }}
     needs: build-mac
     runs-on: ubuntu-latest
     steps:
