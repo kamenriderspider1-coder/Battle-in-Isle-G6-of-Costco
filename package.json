@@ -1,7 +1,7 @@
 {
   "name": "northvegasroam",
-  "version": "1.8.0",
-  "description": "NorthVegasRoam landmark-specific 3D environment and WebGL prototype",
+  "version": "1.9.0",
+  "description": "NorthVegasRoam material-detail and environmental-lighting upgrade",
   "main": "desktop/main.cjs",
   "private": true,
   "scripts": {
