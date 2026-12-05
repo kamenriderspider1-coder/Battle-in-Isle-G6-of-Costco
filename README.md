@@ -2,7 +2,7 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Current playable milestone: v1.3.0 expanded 3D prototype
+## Current playable milestone: v1.4.0 streamed 3D world prototype
 
 The Mac desktop app and browser entry point load the self-contained WebGL 2 game at [web/3d.html](web/3d.html).
 
@@ -10,6 +10,8 @@ The Mac desktop app and browser entry point load the self-contained WebGL 2 game
 - Third-person 3D camera, keyboard movement, mouse orbit, walking and driving.
 - Selectable Maya and Ethan character profiles.
 - Procedural neighborhood blocks, roads, homes, commercial lots, desert vegetation and distant mountain silhouettes.
+- 500 m × 500 m terrain chunks streamed around the player in a 3 × 3 active neighborhood, with deterministic lot placement across chunk boundaries.
+- Locally rendered road segments, curb/sidewalk edges, broken arterial lane markings, and distance-limited landmark, traffic and mountain rendering.
 - Procedural lighting with changing sun direction, fog, surface variation and specular highlights.
 - More detailed building facades, windows, roof trim and storefronts.
 - Ambient traffic vehicles and pedestrian figures.
@@ -34,7 +36,7 @@ Controls: WASD/arrows move, Shift runs on foot, mouse drag orbits the camera, V 
 
 ## Important development status
 
-**This is an expanded 3D prototype, not the finished game.** The scene is still built from procedural primitive geometry and shader effects. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
+**This is an expanded 3D prototype, not the finished game.** The scene is still built from procedural primitive geometry and shader effects. The new chunk system improves world organization and rendering scope, but it does not create photorealistic assets. It is more developed than the earlier flat 2D prototype, but it is not photorealistic and does not yet match GTA V-level graphics.
 
 The following requested systems still need substantial work:
 - High-fidelity real-world character, vehicle, architecture, road, landscape and interior assets; realistic shadows, reflections, materials and animations.
