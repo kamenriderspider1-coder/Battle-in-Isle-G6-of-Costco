@@ -73,13 +73,13 @@ jobs:
       - name: Publish the 3D foundation Mac preview
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.0
+          tag_name: v1.5.0
           target_commitish: ${{ github.sha }}
-          name: NorthVegasRoam v1.4.0 - Streamed 3D World Preview
+          name: NorthVegasRoam v1.5.0 - Streamed 3D World Preview
           body: |
-            This is the NorthVegasRoam v1.4.0 streamed 3D world prototype, not the completed game.
-            Adds a 3 x 3 active neighborhood of 500 m x 500 m terrain chunks, deterministic residential lot placement across chunk boundaries, locally rendered roads and curb edges, broken arterial lane markings, and distance-limited landmarks, traffic and mountain geometry. Retains the existing phone, inventory, home, store, Costco and vehicle prototype systems.
-            Visuals are still procedural geometry and are not photorealistic or GTA V-level. Accurate real-world map reconstruction, high-fidelity production assets, full enterable interiors, advanced NPC AI, real-world verified vehicle pricing and purchase flow, complete property systems, native Switch 3D support, and full gameplay QA remain in development.
+            This is the NorthVegasRoam v1.5.0 streamed 3D world prototype, not the completed game.
+            Adds a 3 x 3 active neighborhood of 500 m x 500 m terrain chunks and replaces the invented repeating road grid with a simplified named-street layout based on public North Las Vegas / RTC and Clark County street-map references: Decatur Boulevard, Rancho Drive, Simmons Street, Losee Road, Lone Mountain Road, Ann Road, Craig Road, Centennial Parkway, Alexander Road and Cheyenne Avenue. Road geometry is clipped to the streamed view and the GPS HUD reports nearby street names. Road coordinates and landmark positions are approximate local-game placements, not surveyed GPS geometry. Retains the existing phone, inventory, home, store, Costco and vehicle prototype systems.
+            Visuals are still procedural geometry and are not photorealistic or GTA V-level. GPS-accurate road curves, exact intersections and surveyed landmark placement, high-fidelity production assets, full enterable interiors, advanced NPC AI, real-world verified vehicle pricing and purchase flow, complete property systems, native Switch 3D support, and full gameplay QA remain in development.
             The Mac installer is built and checked by CI for architecture, mounted app contents, and the under-1-GB app/DMG limit.
           prerelease: true
           files: release-assets/*.dmg
