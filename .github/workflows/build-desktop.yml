@@ -60,7 +60,33 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  # Do not label the current 2D/browser prototype as the finished game.
+  # Publish this clearly labeled 3D foundation preview after the Mac installer passes validation.
+  publish-3d-preview:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: build-mac
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NorthVegasRoam-macOS-arm64
+          path: release-assets
+      - name: Publish the 3D foundation Mac preview
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.0
+          target_commitish: ${{ github.sha }}
+          name: NorthVegasRoam v1.2.0 - 3D Foundation Preview
+          body: |
+            This is the first WebGL 2 3D foundation milestone, not the completed NorthVegasRoam game.
+            Includes a procedural third-person neighborhood, selectable character profiles, a purple electric sports car, basic walking/driving, and initial landmark interactions.
+            Visuals are a procedural prototype and are not photorealistic or GTA V-level yet. Detailed assets, interiors, NPCs, traffic, complete business/life-simulation systems, native Switch 3D support, and full gameplay QA remain in development.
+            The Mac installer is built and checked by CI for architecture, mounted app contents, and the under-1-GB app/DMG limit.
+          prerelease: true
+          files: release-assets/*.dmg
+          overwrite_files: true
+          fail_on_unmatched_files: true
+
+  # Keep the full-game release gate closed until all requested systems and gameplay tests are complete.
   # Enable publishing only after the full game and its end-to-end tests exist.
   publish:
     if: ${{ vars.NORTHVEGASROAM_FULL_GAME_READY == 'true' }}
