@@ -72,6 +72,43 @@ window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowU
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(drag){yawCam+=(e.clientX-lastX)*.006;pitch=Math.max(-.05,Math.min(.8,pitch+(e.movementY||0)*.002));lastX=e.clientX}});
 const places=[{name:'6017 Guild Ct • Home',x:0,z:0,kind:'home'},{name:'Costco Wholesale • Decatur',x:145,z:-90,kind:'store'},{name:'Star Nursery',x:260,z:85,kind:'store'},{name:'CarMax Centennial',x:430,z:130,kind:'dealer'},{name:'MountainView Hospital',x:160,z:330,kind:'public'},{name:'St. Elizabeth Ann Seton Church',x:-280,z:300,kind:'public'},{name:'Lone Mountain',x:-360,z:40,kind:'park'},{name:'Game Repair Center',x:320,z:-220,kind:'store'},{name:'Verizon Store',x:350,z:-100,kind:'verizon'}];
+
+// Simplified North Las Vegas road layout, in local game metres.
+// Street names and hierarchy are based on public RTC/CNLV street maps.
+// Coordinates are approximate game placement, not survey/GPS coordinates.
+const roadNetwork=[
+ {name:'Decatur Boulevard',x1:180,z1:-1700,x2:180,z2:1700,width:25,type:'arterial'},
+ {name:'Rancho Drive',x1:930,z1:-1700,x2:930,z2:1700,width:22,type:'arterial'},
+ {name:'Simmons Street',x1:-620,z1:-1500,x2:-620,z2:1500,width:18,type:'collector'},
+ {name:'Losee Road',x1:1450,z1:-1500,x2:1450,z2:1500,width:20,type:'collector'},
+ {name:'Lone Mountain Road',x1:-1700,z1:210,x2:1700,z2:210,width:22,type:'arterial'},
+ {name:'Ann Road',x1:-1700,z1:-520,x2:1700,z2:-520,width:22,type:'arterial'},
+ {name:'Craig Road',x1:-1700,z1:880,x2:1700,z2:880,width:24,type:'arterial'},
+ {name:'Centennial Parkway',x1:-1700,z1:-1250,x2:1700,z2:-1250,width:24,type:'arterial'},
+ {name:'Alexander Road',x1:-1600,z1:1230,x2:1600,z2:1230,width:18,type:'collector'},
+ {name:'Cheyenne Avenue',x1:-1600,z1:1510,x2:1600,z2:1510,width:22,type:'arterial'},
+ {name:'Neighborhood connector',x1:-620,z1:-900,x2:930,z2:-900,width:9,type:'local'},
+ {name:'Neighborhood connector',x1:-620,z1:-170,x2:930,z2:-170,width:9,type:'local'},
+ {name:'Neighborhood connector',x1:-620,z1:570,x2:930,z2:570,width:9,type:'local'},
+ {name:'Neighborhood connector',x1:-300,z1:-520,x2:-300,z2:880,width:9,type:'local'},
+ {name:'Neighborhood connector',x1:520,z1:-520,x2:520,z2:880,width:9,type:'local'}
+];
+function drawRoadNetwork(){
+ for(const r of roadNetwork){
+  const dx=r.x2-r.x1,dz=r.z2-r.z1,len=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
+  const mx=(r.x1+r.x2)/2,mz=(r.z1+r.z2)/2;
+  if(Math.hypot(mx-player.x,mz-player.z)>1900+len*.5)continue;
+  draw('cube',mx,-.23,mz,r.width,.17,len,C.road,angle);
+  const nx=dz/len,nz=-dx/len,edge=r.width*.5+1.2;
+  for(const side of [-1,1])draw('cube',mx+nx*edge,-.13,mz+nz*edge,.8,.22,len,C.concrete,angle);
+  if(r.type!=='local'){
+   for(let d=18;d<len-10;d+=34){
+    const px=r.x1+dx*d/len,pz=r.z1+dz*d/len;
+    draw('cube',px,-.115,pz,.22,.035,12,C.line,angle);
+   }
+  }
+ }
+}
 function near(){return places.map(p=>({...p,d:Math.hypot(p.x-player.x,p.z-player.z)})).sort((a,b)=>a.d-b.d)[0]}
 function toggleCar(){if(player.car){player.car=false;lastInteract='You stepped out. The Tesla key remains in your inventory.';}else{let d=Math.hypot(player.x,player.z);if(d<28){player.car=true;lastInteract='You unlocked your purple electric sports car.';}else lastInteract='Walk closer to your purple Tesla to enter it.';}showMessage(lastInteract)}
 function showMessage(t){let el=document.getElementById('interaction');el.textContent=t;el.style.display='block';clearTimeout(showMessage.timer);showMessage.timer=setTimeout(()=>el.style.display='none',3500)}
@@ -114,29 +151,7 @@ function world(){
    const gx=cx+dx,gz=cz+dz,ox=gx*CHUNK,oz=gz*CHUNK;
    visible.push({gx,gz,ox,oz});
    draw('cube',ox+CHUNK/2,-.82,oz+CHUNK/2,CHUNK,1,CHUNK,C.grass);
-   // Local street grid: 160 m arterial roads and 80 m neighborhood streets.
-   for(let rz=Math.ceil(oz/80)*80;rz<oz+CHUNK;rz+=80){
-     const arterial=((Math.round(rz/160)%1)===0 && Math.abs(rz/160-Math.round(rz/160))<.001);
-     const width=arterial?23:9;
-     draw('cube',ox+CHUNK/2,-.23,rz,CHUNK,.16,width,C.road);
-     if(arterial){
-       for(const side of [-1,1])draw('cube',ox+CHUNK/2,-.12,rz+side*13.2,CHUNK,.24,1.1,C.concrete);
-       for(let lx=ox+12;lx<ox+CHUNK-8;lx+=30)draw('cube',lx,-.115,rz,10,.035,.22,C.line);
-     } else {
-       for(const side of [-1,1])draw('cube',ox+CHUNK/2,-.14,rz+side*5.4,CHUNK,.12,.7,C.concrete);
-     }
-   }
-   for(let rx=Math.ceil(ox/80)*80;rx<ox+CHUNK;rx+=80){
-     const arterial=Math.abs(rx/160-Math.round(rx/160))<.001;
-     const width=arterial?23:9;
-     draw('cube',rx,-.23,oz+CHUNK/2,width,.16,CHUNK,C.road);
-     if(arterial){
-       for(const side of [-1,1])draw('cube',rx+side*13.2,-.12,oz+CHUNK/2,1.1,.24,CHUNK,C.concrete);
-       for(let lz=oz+12;lz<oz+CHUNK-8;lz+=30)draw('cube',rx,-.115,lz,.22,.035,10,C.line);
-     } else {
-       for(const side of [-1,1])draw('cube',rx+side*5.4,-.14,oz+CHUNK/2,.7,.12,CHUNK,C.concrete);
-     }
-   }
+   // Named streets are drawn once from the simplified real-world road layout.
    // Deterministic residential lots, generated in world coordinates so chunk
    // boundaries never move or duplicate a house when the player crosses them.
    const firstX=Math.ceil(ox/80)*80,firstZ=Math.ceil(oz/80)*80;
@@ -160,6 +175,8 @@ function world(){
      tree(tx,tz);
    }
  }
+ // Draw named North Las Vegas streets over the active streamed terrain.
+ drawRoadNetwork();
  // The starting property and key destination buildings retain fixed map positions.
  draw('cube',0,-.03,0,42,.14,38,[.38,.46,.31]);
  building(0,0,28,7.6,26,[.72,.67,.57]);
