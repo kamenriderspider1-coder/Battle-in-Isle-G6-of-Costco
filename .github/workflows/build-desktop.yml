@@ -73,13 +73,13 @@ jobs:
       - name: Publish the 3D foundation Mac preview
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
+          tag_name: v1.3.0
           target_commitish: ${{ github.sha }}
-          name: NorthVegasRoam v1.2.0 - 3D Foundation Preview
+          name: NorthVegasRoam v1.3.0 - 3D Foundation Preview
           body: |
-            This is the first WebGL 2 3D foundation milestone, not the completed NorthVegasRoam game.
-            Includes a procedural third-person neighborhood, selectable character profiles, a purple electric sports car, basic walking/driving, and initial landmark interactions.
-            Visuals are a procedural prototype and are not photorealistic or GTA V-level yet. Detailed assets, interiors, NPCs, traffic, complete business/life-simulation systems, native Switch 3D support, and full gameplay QA remain in development.
+            This is the NorthVegasRoam v1.3.0 expanded 3D gameplay prototype, not the completed game.
+            Adds upgraded procedural lighting/material shading, more detailed building facades, ambient road traffic and pedestrians, starter-home and store interior scenes, phone and inventory panels, local save data, Verizon phone shopping, Costco electronics purchases using the $600,000 starter Costco card, vehicle trunk storage, a Tesla-style cabin/dashboard, and store opening hours.
+            Visuals are still procedural geometry and are not photorealistic or GTA V-level. Accurate real-world map reconstruction, high-fidelity production assets, full enterable interiors, advanced NPC AI, real-world verified vehicle pricing and purchase flow, complete property systems, native Switch 3D support, and full gameplay QA remain in development.
             The Mac installer is built and checked by CI for architecture, mounted app contents, and the under-1-GB app/DMG limit.
           prerelease: true
           files: release-assets/*.dmg
