@@ -1,6 +1,6 @@
 {
   "name": "northvegasroam",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "NorthVegasRoam desktop game prototype",
   "main": "desktop/main.cjs",
   "private": true,
@@ -28,14 +28,18 @@
     ],
     "afterPack": "desktop/after-pack.cjs",
     "mac": {
-      "target": ["dmg"],
+      "target": [
+        "dmg"
+      ],
       "category": "public.app-category.games",
       "artifactName": "NorthVegasRoam-macOS-${arch}.${ext}",
       "identity": null,
       "forceCodeSigning": false
     },
     "win": {
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "artifactName": "NorthVegasRoam-Windows-${arch}.${ext}"
     },
     "nsis": {
