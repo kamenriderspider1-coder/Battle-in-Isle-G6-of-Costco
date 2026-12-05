@@ -22,6 +22,24 @@ jobs:
         run: npm run check:html
       - name: Package macOS Apple Silicon app
         run: npm run dist:mac
+      - name: Verify the packaged Mac app and DMG
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$(find dist -type d -name 'NorthVegasRoam.app' -print -quit)"
+          DMG="$(find dist -maxdepth 1 -type f -name '*.dmg' -print -quit)"
+          test -n "$APP"
+          test -n "$DMG"
+          test -x "$APP/Contents/MacOS/NorthVegasRoam"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          lipo -verify_arch arm64 "$APP/Contents/MacOS/NorthVegasRoam"
+          MOUNT="$(mktemp -d)"
+          hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$DMG"
+          trap 'hdiutil detach "$MOUNT" -quiet || true; rmdir "$MOUNT" || true' EXIT
+          test -d "$MOUNT/NorthVegasRoam.app"
+          codesign --verify --deep --strict --verbose=2 "$MOUNT/NorthVegasRoam.app"
+          test -x "$MOUNT/NorthVegasRoam.app/Contents/MacOS/NorthVegasRoam"
+          echo "DMG contains a signed Apple Silicon NorthVegasRoam.app."
       - name: Upload Mac installer artifact
         uses: actions/upload-artifact@v4
         with:
