@@ -93,8 +93,6 @@ jobs:
           files: release-assets/*.dmg
           overwrite_files: true
           fail_on_unmatched_files: true
-          prerelease: false
-          make_latest: true
 
   # Keep the full-game release gate closed until all requested systems and gameplay tests are complete.
   # Enable publishing only after the full game and its end-to-end tests exist.
@@ -138,3 +136,5 @@ jobs:
           files: release-assets/*.dmg
           overwrite_files: true
           fail_on_unmatched_files: true
+          prerelease: false
+          make_latest: true
