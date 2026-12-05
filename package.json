@@ -26,12 +26,18 @@
       "package.json"
     ],
     "mac": {
-      "target": ["dmg"],
+      "target": [
+        "dmg"
+      ],
       "category": "public.app-category.games",
-      "artifactName": "NorthVegasRoam-macOS-${arch}.${ext}"
+      "artifactName": "NorthVegasRoam-macOS-${arch}.${ext}",
+      "identity": "-",
+      "forceCodeSigning": true
     },
     "win": {
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "artifactName": "NorthVegasRoam-Windows-${arch}.${ext}"
     },
     "nsis": {
