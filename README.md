@@ -17,7 +17,7 @@ The Mac desktop app and browser entry point load the self-contained WebGL 2 game
 - Landmark-specific 3D facades guided by reference imagery: Costco's beige warehouse and red/blue fascia, Star Nursery's ribbed garden-center shed and outdoor plant yard, CarMax's tan showroom with white entrance frame and blue/yellow fascia, MountainView Hospital's pale multi-wing facade with vertical blue glass and covered drop-off, and the church's beige stucco front with blue inset and cross.
 - Verified address metadata for the starting house, Costco, Star Nursery, CarMax, MountainView Hospital, St. Elizabeth Ann Seton Church and Verizon Craig Road store.
 - Ambient traffic vehicles and pedestrian figures.
-- Starting property at the 6017 Guild Ct map origin, with a two-storey home massing, garage and EV charger marker.
+- Starting property at a private map origin, with a two-storey home massing, garage and EV charger marker.
 - Purple electric sports-car prototype with simplified cabin geometry, a Tesla-style dashboard, phone-connected display and entry/exit controls.
 - Initial landmarks: Costco Decatur, Star Nursery, CarMax Centennial, MountainView Hospital, St. Elizabeth Ann Seton Church, Lone Mountain, Game Repair Center and a Verizon store.
 - Starter phone UI, GPS panel, inventory, garage panel and local browser save data.
@@ -57,7 +57,7 @@ The current shop catalogue prices are sample in-game values and are **not verifi
 
 ## Release policy
 
-A successful packaging build does not mean the full game is complete. Do not mark the full-game release gate ready until all requested systems are implemented and end-to-end gameplay tests pass. The Mac app and DMG must both remain under 1 GB.
+A successful packaging build does not mean the full game is complete. Do not mark the full-game release gate ready until all requested systems are implemented and end-to-end gameplay tests pass. The full-game Mac DMG must be exactly 999,000,000 bytes (999 MB decimal). The full-game publishing workflow rejects any other size. A successful prototype build does not satisfy this requirement.
 
 ## Real-world map reference and accuracy
 
@@ -73,7 +73,7 @@ The game uses an original, simplified local-coordinate road layout based on thos
 
 The following public sources were checked for the building identity, address and visible architectural features. The game uses original 3D geometry inspired by these references; third-party photos are not redistributed as game textures without permission.
 
-- Starting home: private starting-home reference in the Las Vegas area (exact residential address intentionally omitted from the public repository) (2-storey stucco home, tile roof, three-car garage).
+- Starting home: private residential reference in the Las Vegas area (exact address and street name intentionally omitted from public project files) (2-storey stucco home, tile roof, three-car garage).
 - Costco Centennial: [official warehouse listing, 6555 N Decatur Blvd](https://www.costco.com/w/-/NV/LASVEGAS/737) and [storefront photo reference](https://www.loc8nearme.com/nevada/las-vegas/costco/156172/).
 - Star Nursery North: [official Ann Road & Simmons location, 2600 W Ann Rd](https://www.starnursery.com/locations/) and [North Las Vegas garden-center photo references](https://www.loc8nearme.com/nevada/north-las-vegas/star-nursery-garden-and-rock-centers/7643593/).
 - CarMax Centennial: [official store page, 4900 N Rancho Dr](https://www.carmax.com/stores/6074) and [exterior photo reference](https://www.loc8nearme.com/nevada/las-vegas/carmax/756487/).
