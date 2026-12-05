@@ -112,6 +112,20 @@ jobs:
         with:
           name: NorthVegasRoam-macOS-arm64
           path: release-assets
+      - name: Enforce the exact 999 MB full-game DMG requirement
+        shell: bash
+        run: |
+          set -euo pipefail
+          DMG="$(find release-assets -maxdepth 1 -type f -name '*.dmg' -print -quit)"
+          test -n "$DMG"
+          TARGET_BYTES=999000000
+          ACTUAL_BYTES="$(stat -c%s "$DMG")"
+          echo "Required DMG size: $TARGET_BYTES bytes"
+          echo "Actual DMG size: $ACTUAL_BYTES bytes"
+          if [ "$ACTUAL_BYTES" -ne "$TARGET_BYTES" ]; then
+            echo "Full-game publishing is blocked: the DMG must be exactly 999,000,000 bytes."
+            exit 1
+          fi
       - name: Update the v1.1.4 GitHub Release
         uses: softprops/action-gh-release@v2
         with:
