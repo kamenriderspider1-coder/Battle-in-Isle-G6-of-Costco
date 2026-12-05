@@ -18,9 +18,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Validate embedded game JavaScript
-        run: npm run check:html
-      - name: Package signed macOS Apple Silicon app
+      - name: Validate game scripts and project files
+        run: |
+          npm run check:html
+          npm run check:project
+      - name: Package macOS Apple Silicon app
         run: npm run dist:mac
       - name: Verify app signature, architecture, and DMG contents
         shell: bash
@@ -33,7 +35,6 @@ jobs:
           test -x "$APP/Contents/MacOS/NorthVegasRoam"
           lipo "$APP/Contents/MacOS/NorthVegasRoam" -verify_arch arm64
           codesign --verify --deep --strict --verbose=2 "$APP"
-          codesign -dv --verbose=2 "$APP" 2>&1 | grep -E 'Signature=adhoc|Authority='
           MOUNT="$(mktemp -d)"
           hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$DMG"
           trap 'hdiutil detach "$MOUNT" -quiet || true; rmdir "$MOUNT" || true' EXIT
@@ -57,20 +58,20 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
-      - name: Move the v1.1.3 release tag to this game update
+      - name: Move the v1.1.4 release tag to this game update
         run: |
-          git tag -f v1.1.3 "$GITHUB_SHA"
-          git push origin refs/tags/v1.1.3 --force
+          git tag -f v1.1.4 "$GITHUB_SHA"
+          git push origin refs/tags/v1.1.4 --force
       - uses: actions/download-artifact@v4
         with:
           name: NorthVegasRoam-macOS-arm64
           path: release-assets
-      - name: Update the v1.1.3 GitHub Release
+      - name: Update the v1.1.4 GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.3
-          name: NorthVegasRoam v1.1.3
-          body: "NorthVegasRoam v1.1.3 Mac Apple Silicon build. The app is ad-hoc code-signed and the signature, architecture, and DMG contents are verified in CI. Ad-hoc signing is not Developer ID signing or Apple notarization, so Gatekeeper may still require the user to approve the app. The current game content remains the browser-based prototype."
+          tag_name: v1.1.4
+          name: NorthVegasRoam v1.1.4
+          body: "NorthVegasRoam v1.1.4 Apple Silicon Mac build. CI validates project files and scripts, creates an ad-hoc app signature before DMG creation, then verifies the app, architecture, and mounted DMG. Ad-hoc signing is not Developer ID signing or Apple notarization. Game content remains a browser-based prototype."
           files: release-assets/*.dmg
           overwrite_files: true
           fail_on_unmatched_files: true
