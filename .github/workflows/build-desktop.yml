@@ -22,6 +22,12 @@ jobs:
         run: |
           npm run check:html
           npm run check:project
+      - name: Install browser test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Run automated game launch and interaction tests
+        run: npm run test:browser
       - name: Package macOS Apple Silicon app
         run: npm run dist:mac
       - name: Verify app signature, architecture, and DMG contents
