@@ -22,6 +22,12 @@ jobs:
         run: |
           npm run check:html
           npm run check:project
+      - name: Install browser test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Run automated game launch and interaction tests
+        run: node desktop/test-browser.cjs
       - name: Build Apple Silicon Mac app
         run: npm run dist:mac
       - name: Create an exactly 999,000,000-byte downloadable package
