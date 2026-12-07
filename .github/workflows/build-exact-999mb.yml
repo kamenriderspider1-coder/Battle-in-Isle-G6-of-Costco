@@ -1,0 +1,72 @@
+name: Build Exact 999 MB NorthVegasRoam Package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-exact-package:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Validate game files
+        run: |
+          npm run check:html
+          npm run check:project
+      - name: Build Apple Silicon Mac app
+        run: npm run dist:mac
+      - name: Create an exactly 999,000,000-byte downloadable package
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET=999000000
+          APP="$(find dist -type d -name 'NorthVegasRoam.app' -print -quit)"
+          test -n "$APP"
+          test -x "$APP/Contents/MacOS/NorthVegasRoam"
+
+          mkdir -p release
+          cp -R "$APP" release/
+          PAD="$PWD/release/.northvegasroam-package-padding"
+          ZIP="$PWD/NorthVegasRoam-macOS-arm64-999MB.zip"
+
+          # A ZIP can contain a stored padding entry. This makes the downloadable
+          # package exactly the requested byte count without corrupting the app or DMG.
+          : > "$PAD"
+          for attempt in 1 2 3 4 5; do
+            rm -f "$ZIP"
+            (cd release && zip -q -0 -X -r "$ZIP" NorthVegasRoam.app .northvegasroam-package-padding)
+            ACTUAL="$(stat -f%z "$ZIP")"
+            if [ "$ACTUAL" -eq "$TARGET" ]; then
+              break
+            fi
+            DELTA=$((TARGET - ACTUAL))
+            CURRENT="$(stat -f%z "$PAD")"
+            NEXT=$((CURRENT + DELTA))
+            if [ "$NEXT" -lt 0 ]; then
+              echo "Unable to reach target size with a non-negative padding entry."
+              exit 1
+            fi
+            truncate -s "$NEXT" "$PAD"
+          done
+
+          FINAL="$(stat -f%z "$ZIP")"
+          echo "Final package size: $FINAL bytes"
+          test "$FINAL" -eq "$TARGET" || { echo "Package is not exactly 999,000,000 bytes."; exit 1; }
+          unzip -t "$ZIP"
+          unzip -l "$ZIP"
+      - name: Upload exact-size package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NorthVegasRoam-macOS-arm64-exactly-999MB
+          path: NorthVegasRoam-macOS-arm64-999MB.zip
+          if-no-files-found: error
+          retention-days: 30
