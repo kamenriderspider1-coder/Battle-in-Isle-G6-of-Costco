@@ -9,7 +9,8 @@
     "check:html": "node desktop/check-html.cjs",
     "check:project": "node desktop/check-project.cjs",
     "dist:mac": "electron-builder --mac dmg --arm64 --publish never",
-    "dist:win": "electron-builder --win nsis --x64"
+    "dist:win": "electron-builder --win nsis --x64",
+    "test:browser": "node desktop/test-browser.cjs"
   },
   "devDependencies": {
     "electron": "^34.0.0",
