@@ -40,6 +40,7 @@ jobs:
               "Assets/Scripts/World/NVRWorldInteractable.cs",
               "Assets/Scripts/World/NVRWorldBootstrap.cs",
               "Assets/Scripts/World/NVRProceduralAssetPack.cs",
+              "Assets/Scripts/World/NVRSessionSettings.cs",
               "Assets/Scripts/Vehicles/NVRVehicleController.cs",
               "Assets/Editor/NVRCreateStarterScene.cs",
               "README.md",
@@ -51,6 +52,11 @@ jobs:
           bootstrap = (root / "Assets/Scripts/World/NVRWorldBootstrap.cs").read_text()
           for feature in ("BuildStartingHome", "BuildTeslaPrototype", "BuildCostco", "BuildNeighborhood", "BuildPlayer", "NVRProceduralAssetPack.Build"):
               assert feature in bootstrap, "Missing world feature: " + feature
+
+          session = (root / "Assets/Scripts/World/NVRSessionSettings.cs").read_text()
+          assert "PlayerCount == 2" in bootstrap and "Tesla_Roadster" in bootstrap
+          assert "PlayerCount > 2" in session and "Tesla Model S Plaid" in session
+          assert "ConfigurePlayerCount" in session
 
           assets = (root / "Assets/Scripts/World/NVRProceduralAssetPack.cs").read_text()
           for feature in ("BuildTeslaDetail", "BuildHomeFacadeDetail", "BuildDesertLandscaping", "BuildStreetFurniture", "BuildCostcoDetail", "Tesla_Front_LED_Left", "Shopping_Cart_Basket"):
@@ -64,6 +70,6 @@ jobs:
           vehicle = (root / "Assets/Scripts/Vehicles/NVRVehicleController.cs").read_text()
           assert "WheelCollider" in vehicle and "motorTorque" in vehicle
 
-          print("Unity 6 HDRP manifest, player, vehicle, world bootstrap and procedural asset-pack structure validated.")
+          print("Unity 6 HDRP manifest, player, vehicle, player-count Tesla selection, world bootstrap and procedural asset-pack structure validated.")
           print("This is a source-structure check, not a Unity Editor compile or gameplay test.")
           PY
