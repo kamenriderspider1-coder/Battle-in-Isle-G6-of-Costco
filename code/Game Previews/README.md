@@ -19,3 +19,9 @@ For every future game update that changes visible gameplay, update this folder i
 3. Update this README with the preview name, version, and whether it is concept art or a screenshot from a tested build.
 4. Only label an image **in-game screenshot** when it was actually captured from that build. Keep concept art clearly labeled.
 5. Include the preview folder in the release notes so the Code view and update history stay in sync.
+
+
+## v2.1.0 Northwest Las Vegas map overview
+
+- `04-v2.1.0-Northwest-Map-Overview.svg` is a schematic concept map of the new user-defined playable boundary and selected landmarks.
+- It is concept art, not a screenshot from the game and not a surveyed navigation map.
