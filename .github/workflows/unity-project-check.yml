@@ -1,0 +1,63 @@
+name: Validate Unity 6 HDRP project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Unity/**"
+      - ".github/workflows/unity-project-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Unity/**"
+      - ".github/workflows/unity-project-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Unity project sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Unity manifest and required source files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("Unity")
+          manifest = json.loads((root / "Packages/manifest.json").read_text())
+          deps = manifest["dependencies"]
+          assert "com.unity.render-pipelines.high-definition" in deps
+          assert (root / "ProjectSettings/ProjectVersion.txt").is_file()
+
+          required = [
+              "Assets/Scripts/Player/NVRPlayerController.cs",
+              "Assets/Scripts/Player/NVRPlayerData.cs",
+              "Assets/Scripts/World/NVRWorldInteractable.cs",
+              "Assets/Scripts/World/NVRWorldBootstrap.cs",
+              "Assets/Scripts/Vehicles/NVRVehicleController.cs",
+              "Assets/Editor/NVRCreateStarterScene.cs",
+              "README.md",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          if missing:
+              raise SystemExit("Missing Unity project files: " + ", ".join(missing))
+
+          bootstrap = (root / "Assets/Scripts/World/NVRWorldBootstrap.cs").read_text()
+          for feature in ("BuildStartingHome", "BuildTeslaPrototype", "BuildCostco", "BuildNeighborhood", "BuildPlayer"):
+              assert feature in bootstrap, "Missing world feature: " + feature
+
+          player = (root / "Assets/Scripts/Player/NVRPlayerController.cs").read_text()
+          assert "TryInteract" in player and "CharacterController" in player
+          data = (root / "Assets/Scripts/Player/NVRPlayerData.cs").read_text()
+          assert "600000.0" in data and "Purchase(" in data
+          vehicle = (root / "Assets/Scripts/Vehicles/NVRVehicleController.cs").read_text()
+          assert "WheelCollider" in vehicle and "motorTorque" in vehicle
+
+          print("Unity 6 HDRP manifest, source layout, player, vehicle and world foundations validated.")
+          print("This is a source-structure check, not a Unity Editor compile or gameplay test.")
+          PY
