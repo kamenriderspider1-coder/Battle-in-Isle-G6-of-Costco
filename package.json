@@ -1,7 +1,7 @@
 {
   "name": "northvegasroam",
-  "version": "2.0.0",
-  "description": "NorthVegasRoam gameplay systems update: retail purchases, vehicle ownership and real estate",
+  "version": "2.1.0",
+  "description": "NorthVegasRoam map update: Northwest Las Vegas boundary, roads and landmarks",
   "main": "desktop/main.cjs",
   "private": true,
   "scripts": {
