@@ -1,25 +1,23 @@
-# NorthVegasRoam Game Previews
+# NorthVegasRoam Gameplay Previews
 
-The preview artwork now follows the **current v2.1.0 WebGL renderer's visual language**: low-poly cube-based architecture and vehicles, muted desert materials, warm sunlight, atmospheric distance fog, and the dark translucent in-game HUD with mint-green highlights.
+These images are **real screenshots captured from the game's WebGL renderer** by the automated Playwright browser test in GitHub Actions. They are generated from the exact source revision being tested, after the game starts. They include the live game scene and HUD, not separately illustrated concept art.
 
-## Current visual previews
+## Latest automated gameplay captures
 
-### 01 • North Las Vegas driving
-![NorthVegasRoam driving preview in current renderer style](./01-North-Las-Vegas-Driving.svg)
+### 01 • Starting area
+![Actual NorthVegasRoam gameplay screenshot: starting area](./01-Live-Gameplay-Starting-Home.png)
 
-### 02 • Costco retail exterior
-![NorthVegasRoam Costco preview in current renderer style](./02-Costco-Retail-Preview.svg)
+### 02 • Costco area
+![Actual NorthVegasRoam gameplay screenshot: Costco area](./02-Live-Gameplay-Costco-Area.png)
 
-### 03 • Starting home and garage
-![NorthVegasRoam home preview in current renderer style](./03-Home-and-Garage-Preview.svg)
+### 03 • North Las Vegas streets
+![Actual NorthVegasRoam gameplay screenshot: North Las Vegas streets](./03-Live-Gameplay-North-Las-Vegas-Streets.png)
 
-### 04 • Northwest Las Vegas world map
-![NorthVegasRoam map preview in current renderer style](./04-v2.1.0-Northwest-Map-Overview.svg)
+### 04 • Starting home
+![Actual NorthVegasRoam gameplay screenshot: starting home](./04-Live-Gameplay-Starting-Home.png)
 
-## Accuracy note
+## Important accuracy note
 
-These are **renderer-style preview illustrations**, not screenshots captured from a running game build. They are designed to match the current game's WebGL palette, procedural geometry, lighting, materials, and HUD. They do not prove that every pictured scene or feature is implemented. The world map remains schematic and approximate, not surveyed GIS geometry.
+The screenshots show the **actual current graphics quality**, including the game's present procedural geometry, materials, lighting, terrain, vehicles, and HUD. They are not photorealistic promotional renders. The current game uses a stylized low-poly procedural WebGL renderer, so the screenshots should be treated as an honest representation of what the current build looks like when played.
 
-## Preview update rule
-
-When a future game update changes visible gameplay, update these previews in the same repository update. Only call an image an in-game screenshot when it was captured from that exact tested build.
+The screenshots are refreshed automatically by the browser test on each main-branch build. They should not be described as screenshots of a build unless the corresponding browser test completes successfully.
