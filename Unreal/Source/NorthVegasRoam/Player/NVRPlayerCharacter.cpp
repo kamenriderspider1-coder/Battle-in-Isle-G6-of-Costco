@@ -53,7 +53,7 @@ void ANVRPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &ANVRPlayerCharacter::LookCamera);
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &ACharacter::Jump);
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
-    PlayerInputComponent->BindKey(EKeys::E, IE_Pressed, this, &ANVRPlayerCharacter::Interact);
+    PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ANVRPlayerCharacter::Interact);
 }
 
 void ANVRPlayerCharacter::MoveForward(float Value)
