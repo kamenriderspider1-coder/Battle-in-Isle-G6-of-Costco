@@ -114,7 +114,7 @@ namespace NorthVegasRoam
         private void BuildTeslaPrototype()
         {
             Vector3 p = new Vector3(-92,.75f,-100);
-            bool useRoadster = NVRSessionSettings.PlayerCount == 2;
+            bool useRoadster = NVRSessionSettings.PlayerCount <= 2;
             string modelName = useRoadster ? "Tesla_Roadster" : "Tesla_Model_S_Plaid";
             var car = new GameObject("Purple_" + modelName + "_Starting_Vehicle");
 
