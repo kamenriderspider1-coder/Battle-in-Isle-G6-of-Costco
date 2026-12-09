@@ -1,0 +1,63 @@
+name: Validate Unreal Engine 5 project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Unreal/**"
+      - ".github/workflows/unreal-project-check.yml"
+  pull_request:
+    paths:
+      - "Unreal/**"
+      - ".github/workflows/unreal-project-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    name: Validate UE5 project structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project descriptor and required source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("Unreal")
+          project = json.loads((root / "NorthVegasRoam.uproject").read_text())
+          assert project["EngineAssociation"] == "5.6", project
+          assert any(m["Name"] == "NorthVegasRoam" for m in project["Modules"]), project
+
+          required = [
+              "Source/NorthVegasRoam.Target.cs",
+              "Source/NorthVegasRoamEditor.Target.cs",
+              "Source/NorthVegasRoam/NorthVegasRoam.Build.cs",
+              "Source/NorthVegasRoam/NorthVegasRoam.cpp",
+              "Source/NorthVegasRoam/Player/NVRPlayerCharacter.h",
+              "Source/NorthVegasRoam/Player/NVRPlayerCharacter.cpp",
+              "Source/NorthVegasRoam/Game/NVRGameMode.h",
+              "Source/NorthVegasRoam/Game/NVRGameMode.cpp",
+              "Config/DefaultEngine.ini",
+              "Config/DefaultGame.ini",
+              "Config/DefaultInput.ini",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          if missing:
+              raise SystemExit("Missing UE5 project files: " + ", ".join(missing))
+
+          module = (root / "Source/NorthVegasRoam/NorthVegasRoam.Build.cs").read_text()
+          assert '"Core"' in module and '"Engine"' in module
+          game_mode = (root / "Source/NorthVegasRoam/Game/NVRGameMode.cpp").read_text()
+          assert "ANVRPlayerCharacter::StaticClass()" in game_mode
+          print("UE5 project descriptor and starter source structure validated.")
+          PY
+      - name: Report build limitation
+        run: |
+          echo "This hosted job validates project structure only."
+          echo "A real Unreal compile/package requires an authorized UE5 installation on a configured developer machine or self-hosted runner."
