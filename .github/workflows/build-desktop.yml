@@ -97,25 +97,41 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Point the single rolling release tag at the tested source commit
+      - name: Point the rolling and versioned release tags at the tested source commit
         run: |
           git tag -f latest "$GITHUB_SHA"
           git push origin refs/tags/latest --force
+          git tag -f v2.1.0 "$GITHUB_SHA"
+          git push origin refs/tags/v2.1.0 --force
       - uses: actions/download-artifact@v4
         with:
           name: NorthVegasRoam-macOS-arm64
           path: release-assets
-      - name: Remove older release entries, keeping only the rolling Latest release
+      - name: Remove obsolete release entries, retaining Latest and v2.1.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh release list --limit 100 --json tagName --jq '.[].tagName' | while IFS= read -r tag; do
-            if [ "$tag" != "latest" ]; then
-              echo "Removing old release entry: $tag"
+            if [ "$tag" != "latest" ] && [ "$tag" != "v2.1.0" ]; then
+              echo "Removing obsolete release entry: $tag"
               gh release delete "$tag" --yes
             fi
           done
+      - name: Publish the versioned v2.1.0 Mac release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.1.0
+          target_commitish: ${{ github.sha }}
+          name: NorthVegasRoam v2.1.0
+          body: |
+            NorthVegasRoam v2.1.0 Apple Silicon Mac build. This is the current WebGL game prototype, not the completed photorealistic game. The release is published only after the browser gameplay test, Mac packaging, architecture/signature checks, mounted DMG validation, and exact 999,000,000-byte installed-app size check pass.
+            The preview gallery contains genuine screenshots captured from the running WebGL game. Road and local game placements are approximate, not surveyed GPS geometry. The renderer is procedural and stylized, not photorealistic or GTA V-level.
+          prerelease: false
+          make_latest: false
+          files: release-assets/*.dmg
+          overwrite_files: true
+          fail_on_unmatched_files: true
       - name: Publish the rolling Latest Mac release
         uses: softprops/action-gh-release@v2
         with:
@@ -166,14 +182,14 @@ jobs:
             echo "Full-game publishing is blocked: the DMG must be exactly 999,000,000 bytes."
             exit 1
           fi
-      - name: Remove older release entries, keeping only the rolling Latest release
+      - name: Remove obsolete release entries, retaining Latest and v2.1.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh release list --limit 100 --json tagName --jq '.[].tagName' | while IFS= read -r tag; do
-            if [ "$tag" != "latest" ]; then
-              echo "Removing old release entry: $tag"
+            if [ "$tag" != "latest" ] && [ "$tag" != "v2.1.0" ]; then
+              echo "Removing obsolete release entry: $tag"
               gh release delete "$tag" --yes
             fi
           done
