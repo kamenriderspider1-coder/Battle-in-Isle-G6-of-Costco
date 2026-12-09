@@ -18,6 +18,10 @@ Unity 6 supports Apple Silicon development on macOS and uses Metal. Unity's docu
 
 The initial scripts are an early playable foundation, not a finished photorealistic game. HDRP must be configured in the Editor using the Render Pipeline Wizard before the scene uses HDRP lighting and materials. The generated buildings and car are geometry blockouts. They must be replaced with detailed, licensed assets and geographically accurate models before the game can be called realistic.
 
+## Original procedural asset pack
+
+`Assets/Scripts/World/NVRProceduralAssetPack.cs` adds original Unity-generated geometry at runtime and is called automatically by `NVRWorldBootstrap`. It adds Tesla exterior and cabin details (LED lamps, mirrors, handles, alloy-wheel accents, seats and dashboard), starting-home facade trim and garage details, desert shrubs/cacti/Palo Verde-style trees, streetlights and a road sign, plus Costco facade/loading-bay details, entrance bollards, retail rack bays, product boxes and shopping carts. Materials are generated with HDRP/Lit when available and Standard as a fallback. These are stylized prototype assets made from editable Unity primitives, not photogrammetry or production-quality imported models; they need visual review in the Unity Editor and further mesh/material refinement.
+
 ## First playable foundation
 
 - Third-person player movement, mouse camera look, sprint, jump, and E interaction.
