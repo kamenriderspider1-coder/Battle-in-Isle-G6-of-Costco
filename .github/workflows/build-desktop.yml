@@ -81,8 +81,8 @@ jobs:
           fetch-depth: 0
       - name: Point the preview tag at the exact tested source commit
         run: |
-          git tag -f v1.9.0 "$GITHUB_SHA"
-          git push origin refs/tags/v1.9.0 --force
+          git tag -f v2.0.0 "$GITHUB_SHA"
+          git push origin refs/tags/v2.0.0 --force
       - uses: actions/download-artifact@v4
         with:
           name: NorthVegasRoam-macOS-arm64
@@ -90,14 +90,14 @@ jobs:
       - name: Publish the 3D foundation Mac preview
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.9.0
+          tag_name: v2.0.0
           target_commitish: ${{ github.sha }}
-          name: NorthVegasRoam v1.9.0 - Landmark Environment Preview
+          name: NorthVegasRoam v2.0.0 - Gameplay Systems Update
           body: |
-            This is the NorthVegasRoam v1.9.0 material-detail and environmental-lighting WebGL prototype update, not the completed game.
+            This is the NorthVegasRoam v2.0.0 gameplay-systems WebGL prototype update, not the completed game. Adds working Costco Electronics & Gaming, Verizon, Star Nursery and Game Repair Center purchase catalogs; property purchases; CarMax vehicle purchases; vehicle keys; garage ownership listings; local save persistence; and a browser test for a real property purchase and cash deduction.
             Repairs vehicle entry/exit and driving input, separates the car's position from the walking character, makes W/S accelerate or reverse and A/D steer, prevents key-repeat toggles, restores mouse camera drag, and improves camera follow. Adds multi-scale procedural material detail for desert ground, asphalt, concrete, stucco, roof surfaces and glazing; improves roughness response, specular highlights, fresnel reflections, warm daylight balance, tone mapping and distance haze. Retains the landmark-specific original geometry and redesigned electric sports-car model. Expands the landmark environments with more detailed original geometry: Costco warehouse frontage, service wing and parking; Star Nursery shade bays, plant tables and rock yard; CarMax peaked showroom entrance and display-car rows; MountainView Hospital wings, glazed cores and covered drop-off; St. Elizabeth Ann Seton entry, mosaic niche, windows and courtyard; and detailed Verizon / repair storefronts. Adds verified address metadata for the home and listed landmarks. Road and local game placements are still approximate, not surveyed GPS geometry.
             The landmark scenes are original procedural 3D geometry guided by public reference imagery, not copied photo textures. The material pass improves surface variation and lighting, but the renderer still lacks imported high-detail PBR assets, shadow maps and a production art pipeline. It is not photorealistic or GTA V-level. Exact GPS road curves and building placement, production-grade textures and models, full interiors, advanced NPC AI, complete purchase systems, native Switch 3D support, and full gameplay QA remain in development.
-            The Mac installer is checked by CI for architecture and mounted app contents. The exact 999,000,000-byte requirement is enforced only for the full-game publishing gate.
+            The Mac installer is checked by CI for architecture and mounted app contents. The installed Mac app is required to measure exactly 999,000,000 bytes. CI verifies this after packaging and before the installer is published.
           prerelease: false
           make_latest: true
           files: release-assets/*.dmg
