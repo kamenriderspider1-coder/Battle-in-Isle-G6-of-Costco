@@ -35,6 +35,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Other preview-folder housekeeping commits may land while this build runs.
+          # Rebase the capture commit onto the current main branch before pushing.
+          git fetch origin main
+          git rebase origin/main
           git add "code/Game Previews/"*.png
           if git diff --cached --quiet; then
             echo "Gameplay screenshots are already current."
