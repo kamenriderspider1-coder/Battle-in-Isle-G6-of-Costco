@@ -164,9 +164,12 @@ void ANVRWorldBuilder::BuildTesla()
     {
         for (int32 Axle : {-1, 1})
         {
-            AddCylinder(FString::Printf(TEXT("TeslaWheel_%d_%d"), Side, Axle),
+            if (UStaticMeshComponent* Wheel = AddCylinder(FString::Printf(TEXT("TeslaWheel_%d_%d"), Side, Axle),
                 Car + FVector(Axle * 145.0f, Side * 92.0f, -20.0f),
-                FVector(42.0f, 18.0f, 42.0f), Black);
+                FVector(42.0f, 18.0f, 42.0f), Black))
+            {
+                Wheel->SetRelativeRotation(FRotator(90.0f, 0.0f, 0.0f));
+            }
         }
     }
 
