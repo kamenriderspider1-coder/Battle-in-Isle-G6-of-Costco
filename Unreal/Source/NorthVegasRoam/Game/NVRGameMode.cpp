@@ -2,6 +2,7 @@
 
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
 #include "Player/NVRPlayerCharacter.h"
 #include "World/NVRWorldBuilder.h"
 
