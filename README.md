@@ -102,6 +102,10 @@ The source references include the [official Costco Centennial listing](https://w
 These references guide building silhouettes, visible facade details and landscape composition. The project does not redistribute the reference photos as textures. The current renderer still uses primitive meshes and procedural shading, so the result remains an early 3D prototype and is not equivalent to GTA V. Photorealistic materials, high-detail imported models, shadow maps, reflections, physically based rendering, character rigs, animation and dense world dressing remain future work.
 
 
+## Game preview gallery
+
+Visual previews are stored in [code/Game Previews](code/Game%20Previews/). They show the intended NorthVegasRoam art direction and are clearly labeled as concept art rather than gameplay screenshots. Future visible gameplay updates should add or refresh the matching preview images in that folder.
+
 ## v2.0.0 gameplay systems update
 
 This update adds working in-game purchasing and ownership flows to the existing WebGL prototype:
