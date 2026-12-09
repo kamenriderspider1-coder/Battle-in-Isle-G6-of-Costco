@@ -2,9 +2,9 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Legacy WebGL prototype milestone: v2.1.0 Northwest Las Vegas map-boundary update
+## Primary development: Unity 6 HDRP | Legacy WebGL prototype milestone: v2.1.0
 
-The older Mac desktop app and browser entry point load the self-contained WebGL 2 prototype at [web/3d.html](web/3d.html). This is retained for reference while native UE5 development proceeds.
+The older Mac desktop app and browser entry point load the self-contained WebGL 2 prototype at [web/3d.html](web/3d.html). This is retained for reference while native Unity 6 HDRP development proceeds.
 
 ### Implemented prototype systems
 - Third-person 3D camera, keyboard movement, mouse orbit, walking and driving.
@@ -31,7 +31,7 @@ The older Mac desktop app and browser entry point load the self-contained WebGL 
 
 Controls: On foot, WASD or arrow keys move and Shift runs. In the car, W/S accelerate or reverse and A/D steer. Drag the mouse on the game view to orbit the camera. V enters/exits the car, E interacts, P opens the phone and I opens inventory. Repeated keydown events no longer toggle the car repeatedly. Use Escape to close a panel or leave an interior.
 
-## Build targets
+## Current native engine direction\n\nThe primary native game project is now [Unity 6 HDRP](Unity/README.md). Unity HDRP is selected for high-fidelity physically based rendering while retaining macOS Apple Silicon support through Metal. The earlier Unreal project is retained as a historical experiment and is no longer the active engine. The Unity folder currently contains an early playable source foundation and procedural blockout, not a finished realistic game.\n\n## Build targets
 
 - macOS app: Electron loads `web/3d.html`.
 - Windows app: uses the same Electron entry point and game scene.
