@@ -11,4 +11,7 @@ class NORTHVEGASROAM_API ANVRGameMode : public AGameModeBase
 
 public:
     ANVRGameMode();
+
+protected:
+    virtual void BeginPlay() override;
 };
