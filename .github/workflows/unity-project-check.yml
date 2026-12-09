@@ -39,6 +39,7 @@ jobs:
               "Assets/Scripts/Player/NVRPlayerData.cs",
               "Assets/Scripts/World/NVRWorldInteractable.cs",
               "Assets/Scripts/World/NVRWorldBootstrap.cs",
+              "Assets/Scripts/World/NVRProceduralAssetPack.cs",
               "Assets/Scripts/Vehicles/NVRVehicleController.cs",
               "Assets/Editor/NVRCreateStarterScene.cs",
               "README.md",
@@ -48,6 +49,13 @@ jobs:
               raise SystemExit("Missing Unity project files: " + ", ".join(missing))
 
           bootstrap = (root / "Assets/Scripts/World/NVRWorldBootstrap.cs").read_text()
+          for feature in ("BuildStartingHome", "BuildTeslaPrototype", "BuildCostco", "BuildNeighborhood", "BuildPlayer", "NVRProceduralAssetPack.Build"):
+              assert feature in bootstrap, "Missing world feature: " + feature
+
+          assets = (root / "Assets/Scripts/World/NVRProceduralAssetPack.cs").read_text()
+          for feature in ("BuildTeslaDetail", "BuildHomeFacadeDetail", "BuildDesertLandscaping", "BuildStreetFurniture", "BuildCostcoDetail", "Tesla_Front_LED_Left", "Shopping_Cart_Basket"):
+              assert feature in assets, "Missing procedural asset: " + feature
+
           for feature in ("BuildStartingHome", "BuildTeslaPrototype", "BuildCostco", "BuildNeighborhood", "BuildPlayer"):
               assert feature in bootstrap, "Missing world feature: " + feature
 
