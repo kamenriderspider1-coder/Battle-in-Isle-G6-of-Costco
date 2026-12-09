@@ -197,6 +197,114 @@ function trunkScreen(){openPanel('Vehicle trunk','<p>Store purchased electronics
 function handlePanelAction(action){if(action==='verizon')shopScreen('verizon');if(action==='costco')shopScreen('costco');if(action==='garage')garageScreen();if(action==='trunk')trunkScreen();if(action==='homes')homesScreen();if(action==='map'){closePanel();goal='Explore North Las Vegas';showMessage('GPS set to explore North Las Vegas.');}if(action==='save'){saveGame();showMessage('Game saved on this device.');}if(action==='exit')exitInterior();}
 document.getElementById('panelContent').addEventListener('click',e=>{let b=e.target.closest('[data-act],[data-buy],[data-store]');if(!b)return;if(b.dataset.act)handlePanelAction(b.dataset.act);if(b.dataset.buy){let parts=b.dataset.buy.split(':');buyProduct(parts[0],Number(parts[1]));}if(b.dataset.store!==undefined){let index=Number(b.dataset.store),item=player.items[index];if(item){player.trunk.push(item);player.items.splice(index,1);player.inventory=player.inventory.filter((x,i)=>x!==item||i<4);saveGame();trunkScreen();showMessage(item+' moved to the vehicle trunk.');}}});
 function interact(){if(interior){if(interior==='home')homeScreen();else shopScreen(interior);return;}let p=near();if(p.d>38){let hx=Math.round(player.x/80)*80,hz=Math.round(player.z/80)*80;if(Math.hypot(player.x-hx,player.z-hz)<16&&Math.hypot(hx,hz)>65){enterInterior('home');homeScreen();return;}showMessage('Move closer to a destination or house entrance.');return;}if(p.kind==='home'){enterInterior('home');homeScreen();}else if(['costco','nursery','repair','verizon'].includes(p.kind)){let hour=Math.floor(day/60)%24;if(hour<8||hour>=21){showMessage(p.name+' is closed. Check the real store hours before visiting.');return;}enterInterior(p.kind);shopScreen(p.kind);}else if(p.kind==='dealer'){openPanel('CarMax Centennial','<p>Vehicle showroom. Accurate live vehicle pricing, vehicle purchase flow and ownership integration still need development.</p><button class="gamebtn" data-act="exit"><b>Close showroom</b></button>');}else if(p.kind==='park'){showMessage('Lone Mountain • You take a break and enjoy the desert view.');}else showMessage('You visited '+p.name+'.');saveGame();document.getElementById('cash').textContent=money(player.cash);}
+
+// v2.0 gameplay systems: working retail catalogs, property ownership and vehicle purchasing.
+const nvrCatalogs={
+ costco:[
+  {name:'Game console',price:499},{name:'Wireless controller',price:69},
+  {name:'Video game',price:59},{name:'4K television',price:449},
+  {name:'Gaming headset',price:89},{name:'Gaming laptop',price:1299},
+  {name:'Portable game console',price:349},{name:'Racing wheel',price:249}
+ ],
+ verizon:[
+  {name:'iPhone 17',price:799},{name:'Google Pixel',price:699},
+  {name:'Samsung Galaxy',price:899},{name:'Protective phone case',price:39},
+  {name:'Wireless earbuds',price:129}
+ ],
+ nursery:[
+  {name:'Desert tree sapling',price:45},{name:'Agave plant',price:28},
+  {name:'Landscape rock bag',price:12},{name:'Drip irrigation kit',price:39},
+  {name:'Large desert planter',price:85}
+ ],
+ repair:[
+  {name:'Controller repair service',price:35},{name:'Console cleaning service',price:49},
+  {name:'HDMI port diagnostic',price:29},{name:'Game disc resurfacing',price:8}
+ ]
+};
+const nvrHomes=[
+ {name:'Desert Modern Home',price:425000,description:'Single-storey desert home with a two-car garage.'},
+ {name:'Centennial Family Home',price:585000,description:'Two-storey family home with a three-car garage.'},
+ {name:'Lone Mountain Estate',price:875000,description:'Large estate property near the mountain area.'}
+];
+const nvrCars=[
+ {name:'Electric Sedan',price:38990},{name:'Electric Performance Sedan',price:54990},
+ {name:'Electric Family SUV',price:52990},{name:'Full-Size Pickup',price:61990},
+ {name:'Performance Coupe',price:74990}
+];
+function refreshMoney(){document.getElementById('cash').textContent=money(player.cash);}
+shopScreen=function(kind){
+ const products=nvrCatalogs[kind]||nvrCatalogs.costco;
+ const title=kind==='verizon'?'Verizon Store':kind==='nursery'?'Star Nursery Garden Center':kind==='repair'?'Game Repair Center':'Costco Electronics & Gaming';
+ const payment=kind==='costco'?'Costco card: '+money(player.costcoBalance):'Cash: '+money(player.cash);
+ openPanel(title,'<p>Choose an item or service. Purchases are saved to your local game save.</p><div class="panelgrid">'+products.map((p,i)=>'<button class="gamebtn" data-buy="'+kind+':'+i+'"><b>'+p.name+'</b><small>'+money(p.price)+(kind==='costco'?' • Costco card':' • Cash')+'</small></button>').join('')+'</div><p>'+payment+'</p><button class="gamebtn" data-act="exit"><b>Leave store</b><small>Return to the street</small></button>');
+};
+buyProduct=function(kind,index){
+ const p=(nvrCatalogs[kind]||[])[index];if(!p)return;
+ if(kind==='costco'){
+  if(player.costcoBalance<p.price){showMessage('Your Costco card does not have enough balance.');return;}
+  player.costcoBalance-=p.price;
+ }else{
+  if(player.cash<p.price){showMessage('Not enough cash for this purchase.');return;}
+  player.cash-=p.price;
+ }
+ player.inventory.push(p.name);player.items.push(p.name);
+ saveGame();refreshMoney();
+ showMessage('Purchased '+p.name+'. Added to your inventory.');
+ shopScreen(kind);
+};
+homesScreen=function(){
+ const cards=nvrHomes.map((h,i)=>{
+  const owned=player.ownedHomes.includes(h.name);
+  return '<div class="gamebtn"><b>'+h.name+'</b><small>'+h.description+'<br>'+money(h.price)+(owned?' • OWNED':'')+'</small>'+(owned?'':'<button class="primary" style="margin-top:10px" data-home="'+i+'">Purchase home</button>')+'</div>';
+ }).join('');
+ openPanel('Real estate','<p>Your starting home is already owned. Additional homes can be purchased with in-game cash.</p><div class="panelgrid"><div class="gamebtn"><b>Starting Home</b><small>Owned • Starting property</small></div>'+cards+'</div><p>Available cash: '+money(player.cash)+'</p>');
+};
+function purchaseHome(index){
+ const h=nvrHomes[index];if(!h)return;
+ if(player.ownedHomes.includes(h.name)){showMessage('You already own '+h.name+'.');return;}
+ if(player.cash<h.price){showMessage('You do not have enough cash to purchase '+h.name+'.');return;}
+ player.cash-=h.price;player.ownedHomes.push(h.name);
+ saveGame();refreshMoney();showMessage('Congratulations! You purchased '+h.name+'.');
+ homesScreen();
+}
+function dealerScreen(){
+ const cards=nvrCars.map((c,i)=>{
+  const owned=player.ownedCars.includes(c.name);
+  return '<div class="gamebtn"><b>'+c.name+'</b><small>Sample in-game price: '+money(c.price)+(owned?' • OWNED':'')+'</small>'+(owned?'':'<button class="primary" style="margin-top:10px" data-car="'+i+'">Purchase vehicle</button>')+'</div>';
+ }).join('');
+ openPanel('CarMax Centennial','<p>Vehicle showroom. Select a vehicle to add it to your garage. Prices are game prices and do not represent live dealer inventory.</p><div class="panelgrid">'+cards+'</div><p>Available cash: '+money(player.cash)+'</p>');
+}
+function purchaseCar(index){
+ const c=nvrCars[index];if(!c)return;
+ if(player.ownedCars.includes(c.name)){showMessage('You already own '+c.name+'.');return;}
+ if(player.cash<c.price){showMessage('You do not have enough cash for this vehicle.');return;}
+ player.cash-=c.price;player.ownedCars.push(c.name);
+ const key='Vehicle key: '+c.name;if(!player.inventory.includes(key))player.inventory.push(key);
+ saveGame();refreshMoney();showMessage('Purchased '+c.name+'. Its key was added to your inventory.');
+ dealerScreen();
+}
+garageScreen=function(){
+ openPanel('Garage','<p>Owned vehicles</p><div class="panelgrid">'+player.ownedCars.map(v=>'<div class="gamebtn"><b>'+v+'</b><small>'+((v==='Purple electric sports car')?'Starting vehicle':'Owned vehicle')+'</small></div>').join('')+'</div><p>Permanent items: Tesla key and garage-door opener.</p><button class="gamebtn" data-act="trunk"><b>Open vehicle trunk</b><small>Move purchased items into storage</small></button>');
+};
+const previousPanelAction=handlePanelAction;
+handlePanelAction=function(action){
+ if(action==='homes'){homesScreen();return;}
+ if(action==='dealer'){dealerScreen();return;}
+ previousPanelAction(action);
+};
+document.getElementById('panelContent').addEventListener('click',e=>{
+ const home=e.target.closest('[data-home]');if(home){purchaseHome(Number(home.dataset.home));return;}
+ const car=e.target.closest('[data-car]');if(car){purchaseCar(Number(car.dataset.car));return;}
+});
+const previousInteract=interact;
+interact=function(){
+ if(!interior){
+  const p=near();
+  if(p.d<=38&&p.kind==='dealer'){dealerScreen();saveGame();return;}
+ }
+ previousInteract();
+};
+
 function renderInterior(){draw('cube',player.x,-.35,player.z,34,.5,34,[.47,.44,.38]);draw('cube',player.x,5,player.z,34,.4,34,[.82,.79,.71]);draw('cube',player.x-17,2.3,player.z,.5,5,34,[.69,.65,.58]);draw('cube',player.x+17,2.3,player.z,.5,5,34,[.69,.65,.58]);draw('cube',player.x,2.3,player.z-17,34,5,.5,[.69,.65,.58]);draw('cube',player.x,2.3,player.z+17,34,5,.5,[.69,.65,.58]);if(interior==='home'){draw('cube',player.x-5,.2,player.z-5,7,.5,5,[.35,.25,.18]);draw('cube',player.x-5,1,player.z-5,7,1.3,3,[.52,.36,.24]);draw('cube',player.x+6,.4,player.z+4,6,.8,4,[.25,.28,.31]);draw('cube',player.x-10,.2,player.z+6,5,.35,4,[.42,.31,.22]);draw('cube',player.x-10,.8,player.z+6,5,1,2,[.53,.38,.27]);draw('cube',player.x+9,.35,player.z-7,4,.7,3,[.27,.29,.31]);draw('cube',player.x,2,player.z-12,8,2,.2,C.glass);}else{for(let x=-10;x<=10;x+=5){draw('cube',player.x+x,1.4,player.z-5,2,2.8,8,[.45,.48,.46]);draw('cube',player.x+x,1.4,player.z+5,2,2.8,8,[.45,.48,.46]);draw('cube',player.x+x,2.85,player.z-5,2.1,.12,8,[.31,.34,.32]);draw('cube',player.x+x,2.85,player.z+5,2.1,.12,8,[.31,.34,.32]);}draw('cube',player.x,1.1,player.z-14,12,2.2,.4,C.glass);draw('cube',player.x+8,.65,player.z-12,7,1.3,2,[.34,.29,.22]);draw('cube',player.x+8,1.55,player.z-12,2,.5,.5,C.skin);draw('cube',player.x+8,1.15,player.z-12,1.5,.8,.8,[.15,.24,.32]);draw('sphere',player.x+8,2.05,player.z-12,.34,.4,.34,C.skin);draw('cube',player.x-8,1.0,player.z+12,2,.9,2,[.42,.33,.23]);}character();}
 function resize(){let d=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*d),h=Math.floor(innerHeight*d);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}window.addEventListener('resize',resize);
 function building(x,z,w,h,d,color=C.stucco){
