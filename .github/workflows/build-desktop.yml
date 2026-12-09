@@ -68,7 +68,7 @@ jobs:
           # The installed game bundle must be exactly 999,000,000 bytes.
           # The DMG is a separate container and must remain below the same ceiling.
           TARGET_BYTES=999000000
-          APP_BYTES="$(find "$APP" -type f -exec stat -f%z {} \; | awk '{s+=$1} END {printf "%.0f\\n",s}')"
+          APP_BYTES="$(find "$APP" -type f -exec stat -f%z {} \; | awk '{s+=$1} END {printf "%.0f\n",s}')"
           DMG_BYTES="$(stat -f%z "$DMG")"
           echo "Installed app size: $APP_BYTES bytes"
           echo "DMG download size: $DMG_BYTES bytes"
@@ -81,7 +81,7 @@ jobs:
           test -d "$MOUNT/NorthVegasRoam.app"
           test -x "$MOUNT/NorthVegasRoam.app/Contents/MacOS/NorthVegasRoam"
           codesign --verify --deep --strict "$MOUNT/NorthVegasRoam.app"
-          MOUNTED_APP_BYTES="$(find "$MOUNT/NorthVegasRoam.app" -type f -exec stat -f%z {} \; | awk '{s+=$1} END {printf "%.0f\\n",s}')"
+          MOUNTED_APP_BYTES="$(find "$MOUNT/NorthVegasRoam.app" -type f -exec stat -f%z {} \; | awk '{s+=$1} END {printf "%.0f\n",s}')"
           echo "Mounted installed game size: $MOUNTED_APP_BYTES bytes"
           test "$MOUNTED_APP_BYTES" -eq "$TARGET_BYTES" || { echo "Mounted game is not exactly 999,000,000 bytes"; exit 1; }
           echo "DMG contains the exact-size verified Apple Silicon app. Ad-hoc signing is not Developer ID signing or Apple notarization."
