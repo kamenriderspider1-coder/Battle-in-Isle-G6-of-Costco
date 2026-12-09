@@ -1,54 +1,94 @@
 # NorthVegasRoam Unreal Engine 5 project
 
-This directory is the native game project. It targets Unreal Engine 5.6 and uses C++ as the gameplay foundation. The existing WebGL/Electron prototype remains in the repository as a reference while its gameplay systems are rebuilt in Unreal.
+NorthVegasRoam is being rebuilt as a native Unreal Engine 5.6 C++/Blueprint game. The Unreal project is under active development in this directory. The older WebGL/Electron prototype remains in the repository as a legacy reference and is not the target implementation.
 
-## Primary development target: MacBook
-
-The primary development target is macOS on Apple Silicon, including the user's M2 MacBook. The project is configured to build the ARM64 Mac target and uses Unreal's native Metal graphics backend on macOS.
+## Open the project on the M2 Mac
 
 1. Install Unreal Engine 5.6 for macOS through the Epic Games Launcher.
-2. Open `NorthVegasRoam.uproject` from this directory.
-3. Allow Unreal to generate project files and compile the `NorthVegasRoam` C++ module.
-4. Create a level named `NorthVegasRoam_Main` in the Content Browser, save it under `/Game/Maps`, and set it as the Editor Startup Map and Game Default Map in Project Settings.
-5. Add a Player Start to the level and press Play.
+2. Open `Unreal/NorthVegasRoam.uproject`.
+3. Allow Unreal to compile the `NorthVegasRoam` C++ module.
+4. Open the project startup map and press Play.
 
-The current project is a starter foundation. The editor and packaged game must be tested on the actual target Mac before a Mac release is declared ready.
+The project targets Apple Silicon ARM64 and uses Unreal's Metal renderer. Rendering features must still be verified on the actual Mac and may be adjusted for performance and platform support.
 
-## Package for macOS
+## Current playable foundation
 
-Install the matching Unreal Engine 5.6 version and run the following from the repository root:
+The first native UE5 gameplay milestone now includes:
+
+- Native C++ game module, game mode, and third-person player character.
+- Runtime-generated 3D neighborhood blockout created by an Unreal actor.
+- Starting two-story house massing, three-car garage area, driveway, and yard.
+- A purple electric sports-car visual prototype parked by the starting driveway.
+- A local road, sidewalks, lane markings, neighborhood houses, trees, and street furniture blockout.
+- A Costco warehouse and parking-lot blockout.
+- Keyboard movement, mouse camera look, jump, and gamepad movement/look/jump bindings.
+- A line-trace interaction system using E or the gamepad left-face button.
+- A starting Costco balance of $600,000.
+- A working sample checkout interaction that deducts a purchase from the balance and adds the item to the player's inventory.
+- A starting Tesla-key inventory flag and garage-door interaction state.
+
+The environment is intentionally an early gameplay blockout made from Unreal Engine basic meshes. It is not yet a photorealistic recreation, finished architectural model, drivable Chaos Vehicle, or complete North Las Vegas map. The vehicle is currently a visual prototype, not a physics-driven car.
+
+## Current controls
+
+| Action | Keyboard | Controller |
+|---|---|---|
+| Move | WASD | Left stick |
+| Look | Mouse | Right stick |
+| Jump | Space | Bottom face button |
+| Interact | E | Left face button |
+
+The project uses Unreal's legacy axis/action mappings for this initial input pass. Enhanced Input migration and full controller remapping remain future work.
+
+## Current interaction prototype
+
+Look at a marked interaction object and press E:
+
+- The Costco checkout sample purchases a gaming accessory for $129.99.
+- The player balance starts at $600,000.
+- The sample purchase deducts from that balance and records the item in the character inventory.
+- The Tesla key interaction adds the starting key to the inventory.
+- The garage control toggles its open/closed interaction state and reports the result.
+
+These are initial C++ gameplay foundations. The balance and inventory are not yet connected to a persistent SaveGame system or a finished HUD/phone UI.
+
+## Packaging for macOS
+
+Install the matching Unreal Engine 5.6 version and run from the repository root:
 
 ```bash
 export UE_ROOT="/path/to/UE_5.6"
 bash Unreal/Scripts/package-macos.sh
 ```
 
-The script invokes Unreal Automation Tool to build, cook, stage and package the game for the Mac platform. Its default output directory is `Unreal/Build/Mac`; set `OUTPUT_DIR` to change it.
+The script invokes Unreal Automation Tool to build, cook, stage, and package for Mac. Its default output directory is `Unreal/Build/Mac`; set `OUTPUT_DIR` to change it.
 
-## Current native foundation
+A real package requires an authorized UE5.6 installation. GitHub-hosted runners do not include Unreal Engine by default. A developer Mac with UE5.6 or a properly configured self-hosted runner is required for a real Unreal compile and package.
 
-- Native UE5 C++ game module and Editor/Game targets.
-- Apple Silicon ARM64 Mac target configuration.
-- Third-person character with a spring-arm follow camera.
-- Keyboard movement, mouse camera look and jump input.
-- A native game mode that spawns the NorthVegasRoam player character.
-- UE5 rendering defaults enabling dynamic global illumination, reflections and Virtual Shadow Maps where supported by the selected hardware and project settings.
+## Remaining major work
 
-## Migration status
+The current milestone is not the complete game. Still required:
 
-This is a compile-oriented starter foundation, not a port of the complete WebGL prototype. No North Las Vegas map, Tesla vehicle, home interior, stores, NPC schedules, inventory, phone, purchasing, save system, or finished UI has been migrated yet. Those systems must be rebuilt as Unreal levels, meshes, materials, Blueprints and C++ gameplay systems. The project intentionally does not claim that those systems already work.
+1. Replace the primitive blockout with a geographically grounded North Las Vegas World Partition map.
+2. Build detailed, enterable house interiors and the complete 4,429-square-foot starting home.
+3. Implement a real Chaos Vehicle with a detailed purple Tesla-style exterior and interior, driving, keys, charging, and garage storage.
+4. Build detailed Costco interiors, product shelves, checkout UI, and shopping inventory.
+5. Add enterable businesses, NPC navigation/behavior, and business hours.
+6. Build the smartphone, CarPlay-style vehicle interface, property ownership, and banking systems.
+7. Implement SaveGame persistence for player, money, inventory, keys, vehicles, properties, and settings.
+8. Add polished UI, animation, audio, lighting, materials, and performance optimization.
+9. Capture screenshots from the actual running Unreal game.
+10. Compile, launch, test, and package native Mac and Windows builds.
 
-## Planned implementation order
+## Exact application-size requirement
 
-1. North Las Vegas world map, georeferenced road layout and World Partition streaming.
-2. Starting home, player spawn, third-person character animation and interaction framework.
-3. Purple electric sports car, enter/exit flow and Chaos Vehicles tuning.
-4. Building interiors, business hours and NPC schedules.
-5. Phone, inventory, Costco/Verizon shopping, vehicle/property ownership and save-game persistence.
-6. Mac packaging, Windows packaging, in-engine functional tests and gameplay captures.
+The requested 999,000,000-byte target refers to the installed macOS `.app` bundle, not the DMG. It has not been achieved or verified for the Unreal project. A UE5 packaged game may be substantially larger than the legacy Electron prototype. Do not remove required game assets to force an artificial size match. Measure a real packaged build first and report the actual result.
 
-## Platform/build notes
+## Quality rules
 
-Unreal Engine is proprietary software distributed under Epic's license. GitHub-hosted runners do not include the Unreal Engine installation. A real packaged build requires an authorized UE5 installation and a configured developer machine or self-hosted runner. The repository's hosted CI validates project structure and the Mac packaging script; it does not pretend that this is an Unreal compile or packaged game.
-
-The existing 999,000,000-byte Electron/WebGL bundle check does not apply to a UE5 package. A UE5 package's actual size must be measured after a real cook/package and may be much larger. The existing downloadable Mac installer remains the legacy Electron/WebGL prototype until the Unreal game is migrated, built and tested.
+- A passing project-structure workflow is not an Unreal compile.
+- A successful compile is not proof that gameplay works.
+- Do not call a primitive blockout photorealistic or complete.
+- Do not claim the Tesla is drivable until a real vehicle pawn and controls are implemented and tested.
+- Do not publish a Mac or Windows package until it launches and passes its platform checks.
+- Preserve the existing game requirements and build working systems incrementally.
