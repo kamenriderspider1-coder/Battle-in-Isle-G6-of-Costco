@@ -1,8 +1,18 @@
-name: Build NorthVegasRoam for Mac
+name: Build legacy Electron prototype for Mac
 
 on:
+  # This is the legacy Electron/WebGL prototype builder. Do not run it for
+  # Unreal-only commits or publish a legacy package as if it were the UE5 game.
   push:
     branches: [main]
+    paths:
+      - "desktop/**"
+      - "web/**"
+      - "source/**"
+      - "code/**"
+      - "package.json"
+      - "package-lock.json"
+      - "Makefile"
   workflow_dispatch:
 
 # Prevent an older queued release workflow from deleting the new versioned release.
