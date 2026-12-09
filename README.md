@@ -100,3 +100,16 @@ The v1.8.0 source update expands the landmark scenes using original WebGL geomet
 The source references include the [official Costco Centennial listing](https://www.costco.com/warehouse-locations/-737.html), [Costco-area aerial/site reference](https://images1.showcase.com/d2/67b3wW1HdxhGnOYNiXXgqgItViLMvB3ML3WQYV-Y0kw/document.pdf#page=1), [Star Nursery Ann Road location](https://www.starnursery.com/locations/), [CarMax Centennial store page](https://www.carmax.com/stores/6074), [MountainView Hospital entrance reference](https://www.fox5vegas.com/2026/04/13/mountainview-hospital-conduct-mass-casualty-emergency-drill/), and [St. Elizabeth Ann Seton front-entry photo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saint_Elizabeth_Ann_Seton_Las_Vegas_Nevada_Front_Entry.jpg).
 
 These references guide building silhouettes, visible facade details and landscape composition. The project does not redistribute the reference photos as textures. The current renderer still uses primitive meshes and procedural shading, so the result remains an early 3D prototype and is not equivalent to GTA V. Photorealistic materials, high-detail imported models, shadow maps, reflections, physically based rendering, character rigs, animation and dense world dressing remain future work.
+
+
+## v2.0.0 gameplay systems update
+
+This update adds working in-game purchasing and ownership flows to the existing WebGL prototype:
+
+- Costco Electronics & Gaming now has an expanded catalog and deducts purchases from the separate Costco card balance.
+- Verizon, Star Nursery and Game Repair Center have working catalogs. Nursery purchases now use the correct catalog and all purchases deduct cash, enter inventory and persist in the local save.
+- CarMax Centennial now offers a set of sample in-game vehicles for purchase. Purchased vehicles are added to garage ownership and receive a vehicle-key inventory item.
+- The phone's real-estate app now offers three additional properties with purchase prices, ownership checks, cash deductions and save persistence.
+- The browser smoke test now checks a real property purchase and verifies the cash deduction.
+
+This is a gameplay-systems milestone, not a claim that the project is already a photorealistic GTA V-scale game. The renderer, world assets, character animation, full building interiors, advanced traffic/NPC simulation, online multiplayer and complete map fidelity remain in development. Vehicle and property catalogs use sample game prices. The Mac build must still pass its automated tests and exact 999,000,000-byte installed-app size check before it can be called verified.
