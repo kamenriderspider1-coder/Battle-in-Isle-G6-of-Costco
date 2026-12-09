@@ -25,6 +25,7 @@ void ANVRGameMode::BeginPlay()
             {
                 PlayerPawn->SetActorLocation(FVector(-300.0f, -2350.0f, 140.0f));
                 PlayerPawn->SetActorRotation(FRotator(0.0f, 90.0f, 0.0f));
+                PlayerController->SetControlRotation(FRotator(0.0f, 90.0f, 0.0f));
             }
         }
     }
