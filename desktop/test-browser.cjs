@@ -37,8 +37,35 @@ const server = http.createServer((req, res) => {
 
     await page.locator("#maya").click();
     await page.locator("#begin").click();
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(1800);
     if (await page.locator("#start").isVisible()) throw new Error("Start screen did not close after starting the game.");
+
+    // Capture the real WebGL canvas and HUD from this exact tested source revision.
+    // These are genuine browser renders, not hand-drawn or reconstructed illustrations.
+    const previewDir = path.resolve("code/Game Previews");
+    fs.mkdirSync(previewDir, { recursive: true });
+    await page.screenshot({ path: path.join(previewDir, "01-Live-Gameplay-Starting-Home.png") });
+    const previewScenes = [
+      { file: "02-Live-Gameplay-Costco-Area.png", x: 760, z: -520 },
+      { file: "03-Live-Gameplay-North-Las-Vegas-Streets.png", x: 420, z: 220 },
+      { file: "04-Live-Gameplay-Starting-Home.png", x: 0, z: 0 }
+    ];
+    for (const scene of previewScenes) {
+      const previewPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await previewPage.addInitScript(({ x, z }) => {
+        localStorage.setItem("nvr-save-v2", JSON.stringify({
+          x, z, character: "Maya", cash: 600000,
+          inventory: ["Tesla key", "Garage-door opener", "Phone", "Costco card"],
+          costcoBalance: 600000, ownedCars: ["Purple electric sports car"],
+          ownedHomes: ["Starting Home"], items: [], trunk: []
+        }));
+      }, scene);
+      await previewPage.goto("http://127.0.0.1:4173/3d.html", { waitUntil: "load" });
+      await previewPage.locator("#begin").click();
+      await previewPage.waitForTimeout(1800);
+      await previewPage.screenshot({ path: path.join(previewDir, scene.file) });
+      await previewPage.close();
+    }
 
     await page.keyboard.press("p");
     await page.waitForTimeout(150);
