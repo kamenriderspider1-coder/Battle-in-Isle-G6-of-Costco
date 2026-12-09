@@ -18,6 +18,9 @@ namespace NorthVegasRoam
             BuildDesertLandscaping();
             BuildStreetFurniture();
             BuildCostcoDetail();
+            BuildStreetSurfaceDetail();
+            BuildResidentialArchitectureDetail();
+            BuildParkingLotDetail();
         }
 
         private static Material Mat(string name, Color color, float metallic = 0f, float smooth = .4f)
