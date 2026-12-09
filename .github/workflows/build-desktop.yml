@@ -42,14 +42,15 @@ jobs:
           lipo "$APP/Contents/MacOS/NorthVegasRoam" -verify_arch arm64
           codesign --verify --deep --strict --verbose=2 "$APP"
 
-          # Keep both the installed app bundle and downloadable DMG at or below 999 MB (999,000,000 bytes).
-          MAX_BYTES=999000000
-          APP_BYTES=$(( $(du -sk "$APP" | awk '{print $1}') * 1024 ))
+          # The installed game bundle must be exactly 999,000,000 bytes.
+          # The DMG is a separate container and must remain below the same ceiling.
+          TARGET_BYTES=999000000
+          APP_BYTES="$(find "$APP" -type f -exec stat -f%z {} \; | awk '{s+=$1} END {printf "%.0f\\n",s}')"
           DMG_BYTES="$(stat -f%z "$DMG")"
           echo "Installed app size: $APP_BYTES bytes"
           echo "DMG download size: $DMG_BYTES bytes"
-          test "$APP_BYTES" -lt "$MAX_BYTES" || { echo "App bundle exceeds the 999 MB limit"; exit 1; }
-          test "$DMG_BYTES" -lt "$MAX_BYTES" || { echo "DMG exceeds the 999 MB limit"; exit 1; }
+          test "$APP_BYTES" -eq "$TARGET_BYTES" || { echo "Installed app is not exactly 999,000,000 bytes"; exit 1; }
+          test "$DMG_BYTES" -lt "$TARGET_BYTES" || { echo "DMG exceeds the 999 MB ceiling"; exit 1; }
 
           MOUNT="$(mktemp -d)"
           hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$DMG"
@@ -57,7 +58,10 @@ jobs:
           test -d "$MOUNT/NorthVegasRoam.app"
           test -x "$MOUNT/NorthVegasRoam.app/Contents/MacOS/NorthVegasRoam"
           codesign --verify --deep --strict "$MOUNT/NorthVegasRoam.app"
-          echo "DMG contains the verified Apple Silicon app. Ad-hoc signing is not Developer ID signing or Apple notarization."
+          MOUNTED_APP_BYTES="$(find "$MOUNT/NorthVegasRoam.app" -type f -exec stat -f%z {} \; | awk '{s+=$1} END {printf "%.0f\\n",s}')"
+          echo "Mounted installed game size: $MOUNTED_APP_BYTES bytes"
+          test "$MOUNTED_APP_BYTES" -eq "$TARGET_BYTES" || { echo "Mounted game is not exactly 999,000,000 bytes"; exit 1; }
+          echo "DMG contains the exact-size verified Apple Silicon app. Ad-hoc signing is not Developer ID signing or Apple notarization."
       - name: Upload Mac installer artifact
         uses: actions/upload-artifact@v4
         with:
