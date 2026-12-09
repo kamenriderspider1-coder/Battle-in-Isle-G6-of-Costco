@@ -10,11 +10,13 @@ Unity 6 supports Apple Silicon development on macOS and uses Metal. Unity's docu
 
 1. Install a Unity 6 Editor release compatible with the package versions in `Packages/manifest.json`.
 2. Open this `Unity` directory as the project in Unity Hub.
-3. Install the High Definition 3D template / HDRP package if Unity Hub asks for template setup.
-4. In Project Settings, verify HDRP is the active render pipeline and Metal is selected for macOS.
-5. Open Play mode. The runtime bootstrap creates an initial playable environment.
+3. Let Unity resolve the High Definition Render Pipeline package in `Packages/manifest.json`.
+4. Open **Window > Rendering > Render Pipeline Wizard** and use its HDRP section to create/fix the HDRP Asset and Global Settings.
+5. Assign the HDRP Asset as the Default Render Pipeline in **Edit > Project Settings > Graphics**. Set Color Space to **Linear** in Player settings. HDRP falls back to Built-in rendering if no HDRP Asset is assigned.
+6. Set **Active Input Handling** to **Input Manager (Old)** or **Both** for this first prototype's keyboard/mouse controls.
+7. Open Play mode. The runtime bootstrap creates an initial playable environment.
 
-The initial scripts are an early playable foundation, not a finished photorealistic game. The generated buildings and car are geometry blockouts. They must be replaced with detailed, licensed assets and geographically accurate models before the game can be called realistic.
+The initial scripts are an early playable foundation, not a finished photorealistic game. HDRP must be configured in the Editor using the Render Pipeline Wizard before the scene uses HDRP lighting and materials. The generated buildings and car are geometry blockouts. They must be replaced with detailed, licensed assets and geographically accurate models before the game can be called realistic.
 
 ## First playable foundation
 
