@@ -50,6 +50,16 @@ const server = http.createServer((req, res) => {
     if (!(await page.locator("#gamepanel").isVisible())) throw new Error("Inventory shortcut did not open the game panel.");
     await page.locator("#closePanel").click();
 
+    await page.keyboard.press("p");
+    await page.locator('[data-act="homes"]').click();
+    await page.locator('[data-home="0"]').click();
+    await page.waitForTimeout(100);
+    const propertyOwned = await page.locator("#panelContent").getByText("Desert Modern Home").count();
+    if (!propertyOwned) throw new Error("Property purchase flow did not return to the real-estate screen.");
+    const cashAfterHome = await page.locator("#cash").textContent();
+    if (!cashAfterHome || !cashAfterHome.includes("175,000")) throw new Error("Property purchase did not correctly deduct the $425,000 in-game price.");
+    await page.locator("#closePanel").click();
+
     if (failures.length) throw new Error(failures.join("\\n"));
     console.log("PASS: WebGL 2 initialization, character selection, game start, phone shortcut, inventory shortcut, and browser runtime.");
   } catch (error) {
