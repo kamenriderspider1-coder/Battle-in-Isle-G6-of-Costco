@@ -114,17 +114,39 @@ namespace NorthVegasRoam
         private void BuildTeslaPrototype()
         {
             Vector3 p = new Vector3(-92,.75f,-100);
-            var car = new GameObject("Purple_Tesla_Starting_Vehicle_Prototype");
-            Block("Tesla_Main_Body",p,new Vector3(5.0f,.7f,2.15f),purple,car.transform);
-            Block("Tesla_Cabin",p+new Vector3(-.15f,.72f,0),new Vector3(2.6f,.82f,1.75f),glass,car.transform);
-            Block("Tesla_Hood",p+new Vector3(1.75f,.25f,0),new Vector3(1.35f,.28f,2.05f),purple,car.transform);
-            Block("Tesla_Rear",p+new Vector3(-2.0f,.25f,0),new Vector3(.8f,.3f,2.05f),purple,car.transform);
-            foreach (float x in new[]{-1.55f,1.55f})
-            foreach (float z in new[]{-.98f,.98f})
-                Cylinder("Tesla_Wheel",p+new Vector3(x,-.35f,z),new Vector3(.72f,.22f,.72f),rubber,car.transform).transform.rotation=Quaternion.Euler(90,0,0);
+            bool useRoadster = NVRSessionSettings.PlayerCount == 2;
+            string modelName = useRoadster ? "Tesla_Roadster" : "Tesla_Model_S_Plaid";
+            var car = new GameObject("Purple_" + modelName + "_Starting_Vehicle");
+
+            // The two-player local split-screen preset gets the low, two-seat Roadster.
+            // Sessions with more than two players get the longer four-door Model S Plaid.
+            float length = useRoadster ? 4.15f : 4.98f;
+            float width = useRoadster ? 1.86f : 1.96f;
+            float bodyHeight = useRoadster ? .48f : .62f;
+            float cabinLength = useRoadster ? 1.72f : 2.72f;
+            float cabinHeight = useRoadster ? .56f : .78f;
+            Block(modelName + "_Main_Body",p,new Vector3(length,bodyHeight,width),purple,car.transform);
+            Block(modelName + "_Cabin",p+new Vector3(-.12f,bodyHeight*.5f+cabinHeight*.5f,0),
+                new Vector3(cabinLength,cabinHeight,width*.80f),glass,car.transform);
+            Block(modelName + "_Hood",p+new Vector3(length*.31f,.16f,0),
+                new Vector3(length*.30f,.22f,width*.96f),purple,car.transform);
+            Block(modelName + "_Rear",p+new Vector3(-length*.39f,.13f,0),
+                new Vector3(length*.19f,.22f,width*.96f),purple,car.transform);
+
+            float axle = useRoadster ? 1.32f : 1.55f;
+            foreach (float x in new[]{-axle,axle})
+            foreach (float z in new[]{-width*.49f,width*.49f})
+                Cylinder(modelName + "_Wheel",p+new Vector3(x,-.34f,z),
+                    new Vector3(.68f,.22f,.68f),rubber,car.transform).transform.rotation=Quaternion.Euler(90,0,0);
+
             var key = Cylinder("Tesla_Key_Pickup",p+new Vector3(0,1.4f,-2.3f),new Vector3(.12f,.12f,.12f),metal);
             Interactable(key,NVRInteractionType.TeslaKey,"Starting Tesla key");
-            Block("Tesla_Interior_Dashboard",p+new Vector3(.15f,.6f,0),new Vector3(.6f,.18f,1.2f),metal,car.transform);
+            Block(modelName + "_Interior_Dashboard",p+new Vector3(.18f,.48f,0),
+                new Vector3(.55f,.14f,width*.62f),metal,car.transform);
+            car.AddComponent<Rigidbody>().mass = useRoadster ? 1320f : 2050f;
+            car.AddComponent<NVRVehicleController>();
+            Debug.Log("[NorthVegasRoam] Starting vehicle selected: " + modelName +
+                " for " + NVRSessionSettings.PlayerCount + " player(s).");
         }
 
         private void BuildCostco()
