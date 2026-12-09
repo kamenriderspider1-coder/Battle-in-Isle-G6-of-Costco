@@ -2,9 +2,9 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Current playable milestone: v2.1.0 Northwest Las Vegas map-boundary update
+## Legacy WebGL prototype milestone: v2.1.0 Northwest Las Vegas map-boundary update
 
-The Mac desktop app and browser entry point load the self-contained WebGL 2 game at [web/3d.html](web/3d.html).
+The older Mac desktop app and browser entry point load the self-contained WebGL 2 prototype at [web/3d.html](web/3d.html). This is retained for reference while native UE5 development proceeds.
 
 ### Implemented prototype systems
 - Third-person 3D camera, keyboard movement, mouse orbit, walking and driving.
