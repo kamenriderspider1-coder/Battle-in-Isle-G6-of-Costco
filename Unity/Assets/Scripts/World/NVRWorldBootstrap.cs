@@ -25,6 +25,7 @@ namespace NorthVegasRoam
             BuildNeighborhood();
             BuildPlayer();
             SetupLighting();
+            NVRProceduralAssetPack.Build();
         }
 
         private Material MakeMaterial(string name, Color color, float metallic = 0f, float smoothness = 0.35f)
