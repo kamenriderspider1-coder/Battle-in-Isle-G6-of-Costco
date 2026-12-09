@@ -43,6 +43,10 @@ jobs:
               "Source/NorthVegasRoam/Player/NVRPlayerCharacter.cpp",
               "Source/NorthVegasRoam/Game/NVRGameMode.h",
               "Source/NorthVegasRoam/Game/NVRGameMode.cpp",
+              "Source/NorthVegasRoam/World/NVRWorldBuilder.h",
+              "Source/NorthVegasRoam/World/NVRWorldBuilder.cpp",
+              "Source/NorthVegasRoam/World/NVRWorldInteractable.h",
+              "Source/NorthVegasRoam/World/NVRWorldInteractable.cpp",
               "Config/DefaultEngine.ini",
               "Config/DefaultGame.ini",
               "Config/DefaultInput.ini",
@@ -61,7 +65,13 @@ jobs:
           assert '"Core"' in module and '"Engine"' in module
           game_mode = (root / "Source/NorthVegasRoam/Game/NVRGameMode.cpp").read_text()
           assert "ANVRPlayerCharacter::StaticClass()" in game_mode
-          print("UE5.6 project structure and Apple Silicon Mac target validated.")
+          assert "ANVRWorldBuilder" in game_mode
+          player = (root / "Source/NorthVegasRoam/Player/NVRPlayerCharacter.cpp").read_text()
+          assert "PurchaseItem" in player and "LineTraceSingleByChannel" in player
+          world = (root / "Source/NorthVegasRoam/World/NVRWorldBuilder.cpp").read_text()
+          for feature in ("BuildStartingHome", "BuildTesla", "BuildCostco", "BuildNeighborhood"):
+              assert feature in world, feature
+          print("UE5.6 source structure, playable-world foundations, and Apple Silicon Mac target validated.")
           PY
       - name: Check macOS packaging script syntax
         run: bash -n Unreal/Scripts/package-macos.sh
