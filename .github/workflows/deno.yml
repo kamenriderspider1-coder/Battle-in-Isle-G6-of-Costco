@@ -1,12 +1,4 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# This workflow will install Deno then run `deno lint` and `deno test`.
-# For more information see: https://github.com/denoland/setup-deno
-
-name: Deno
+name: Validate repository with Node.js
 
 on:
   push:
@@ -18,25 +10,55 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  validate:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Setup repo
+      - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Setup Deno
-        # uses: denoland/setup-deno@v1
-        uses: denoland/setup-deno@61fe2df320078202e33d7d5ad347e7dcfa0e8f31  # v1.1.2
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          deno-version: v1.x
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
 
-      # Uncomment this step to verify the use of 'deno fmt' on each commit.
-      # - name: Verify formatting
-      #   run: deno fmt --check
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
 
-      - name: Run linter
-        run: deno lint
+      - name: Validate game HTML and project configuration
+        run: |
+          npm run check:html
+          npm run check:project
 
-      - name: Run tests
-        run: deno test -A
+      - name: Validate Unreal Engine project structure and Mac target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("Unreal")
+          project = json.loads((root / "NorthVegasRoam.uproject").read_text())
+          assert project["EngineAssociation"] == "5.6", project
+          assert any(m["Name"] == "NorthVegasRoam" for m in project["Modules"]), project
+          config = (root / "Config/DefaultEngine.ini").read_text()
+          assert "[/Script/MacTargetPlatform.MacTargetSettings]" in config
+          assert "bBuildForArm64=True" in config
+          assert "bBuildForIntel64=False" in config
+          required = [
+              "Source/NorthVegasRoam.Target.cs",
+              "Source/NorthVegasRoamEditor.Target.cs",
+              "Source/NorthVegasRoam/NorthVegasRoam.Build.cs",
+              "Source/NorthVegasRoam/NorthVegasRoam.cpp",
+              "Source/NorthVegasRoam/Player/NVRPlayerCharacter.cpp",
+              "Source/NorthVegasRoam/Game/NVRGameMode.cpp",
+              "Scripts/package-macos.sh",
+          ]
+          missing = [item for item in required if not (root / item).is_file()]
+          if missing:
+              raise SystemExit("Missing Unreal project files: " + ", ".join(missing))
+          print("Unreal Engine 5.6 project and Apple Silicon Mac target validated.")
+          PY
+          bash -n Unreal/Scripts/package-macos.sh
