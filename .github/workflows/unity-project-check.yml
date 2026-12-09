@@ -54,7 +54,7 @@ jobs:
               assert feature in bootstrap, "Missing world feature: " + feature
 
           session = (root / "Assets/Scripts/World/NVRSessionSettings.cs").read_text()
-          assert "PlayerCount == 2" in bootstrap and "Tesla_Roadster" in bootstrap
+          assert "PlayerCount <= 2" in bootstrap and "Tesla_Roadster" in bootstrap
           assert "PlayerCount > 2" in session and "Tesla Model S Plaid" in session
           assert "ConfigurePlayerCount" in session
 
