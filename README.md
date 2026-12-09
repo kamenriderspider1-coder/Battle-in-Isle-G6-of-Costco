@@ -2,7 +2,7 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
-## Current playable milestone: v1.9.0 material and lighting upgrade
+## Current playable milestone: v2.1.0 Northwest Las Vegas map-boundary update
 
 The Mac desktop app and browser entry point load the self-contained WebGL 2 game at [web/3d.html](web/3d.html).
 
@@ -105,6 +105,19 @@ These references guide building silhouettes, visible facade details and landscap
 ## Game preview gallery
 
 Visual previews are stored in [code/Game Previews](code/Game%20Previews/). They show the intended NorthVegasRoam art direction and are clearly labeled as concept art rather than gameplay screenshots. Future visible gameplay updates should add or refresh the matching preview images in that folder.
+
+## v2.1.0 Northwest Las Vegas map-boundary update
+
+The playable area has been expanded and reshaped around the user-defined northwest Las Vegas boundary:
+- North/northwest perimeter follows the US 95 / I-11 corridor toward the Skye Canyon Park Drive interchange.
+- East perimeter follows the highway edge beyond the MountainView Hospital / Tenaya area and includes the Target at 6371 N Decatur Blvd.
+- South perimeter runs through the Cheyenne Avenue / Star Nursery area, including 7330 W Cheyenne Ave and the Target at 3210 N Tenaya Way.
+- West/southwest perimeter includes the Elizabeth Avenue / Teton Avenue church area and CC-215 / I-215 near Lone Mountain Road Exit 32.
+- Added named road segments for Tenaya Way, Rainbow Boulevard, Durango Drive, Buffalo Drive, Jones Boulevard, Decatur Boulevard, Rancho Drive, Simmons Street, Grand Teton Drive, Elkhorn Road, Centennial Parkway, Ann Road, Lone Mountain Road, Craig Road, Cheyenne Avenue, Alexander Road, Guild Court, Elizabeth Avenue, Teton Avenue and Pueblo Vista Drive.
+- Player and vehicle movement are constrained to the selected playable-area polygon.
+- Added both Target destinations and corrected the Star Nursery map landmark to the Northwest location at 7330 W Cheyenne Ave.
+
+**Geographic accuracy note:** this is a first-pass local-coordinate game map. The perimeter and street centerlines are approximate placements, not a downloaded or surveyed GIS street network. The starting home is represented only as a private local origin and its street address is not embedded in the public project files. Official reference pages used to confirm named destinations include [Target North Decatur](https://www.target.com/sl/las-vegas-n-decatur/2569), [Target Las Vegas NW](https://www.target.com/sl/las-vegas-nw/826), [Star Nursery Northwest](https://www.starnursery.com/locations/), [MountainView Hospital](https://www.sunrisehealthinfo.com/locations/mountainview-hospital/about-us/contact-us), and [NDOT's US 95 northwest corridor project](https://nevadaus95nw.mplshdrpi.com/). This update does not claim Google Maps-level parcel, road-curve or building-footprint fidelity.
 
 ## v2.0.0 gameplay systems update
 
