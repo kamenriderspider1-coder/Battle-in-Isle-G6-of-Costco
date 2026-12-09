@@ -2,11 +2,31 @@
 
 This folder is the visual preview gallery for the game. Open the SVG files directly in GitHub to view them.
 
+## View previews directly on GitHub
+
+The images below are embedded in this page. Click an image to open GitHub's image viewer. No download is needed.
+
+### 01 • North Las Vegas Driving
+
+![NorthVegasRoam driving concept preview](./01-North-Las-Vegas-Driving.svg)
+
+### 02 • Costco Retail
+
+![NorthVegasRoam Costco retail concept preview](./02-Costco-Retail-Preview.svg)
+
+### 03 • Home and Garage
+
+![NorthVegasRoam home and garage concept preview](./03-Home-and-Garage-Preview.svg)
+
+### 04 • Northwest Las Vegas Map, v2.1.0
+
+![NorthVegasRoam Northwest Las Vegas map concept preview](./04-v2.1.0-Northwest-Map-Overview.svg)
+
 ## Current preview set
 
 - **01 North Las Vegas Driving:** purple starting car, desert-city roads, shops and distant skyline.
 - **02 Costco Retail:** Costco storefront and the shopping-focused gameplay direction.
-- **03 Home and Garage:** property ownership, starting-home direction and vehicle parking.
+- **03 Home and Garage:** property ownership, starting-home direction and vehicle parking.\n- **04 Northwest Las Vegas Map, v2.1.0:** approximate playable boundary, freeway edges, major roads and selected landmarks.
 
 > **Important:** These are concept-art preview illustrations, not captured screenshots of the current playable build. They communicate the intended visual direction and planned features. They should not be treated as proof that every depicted feature is implemented.
 
