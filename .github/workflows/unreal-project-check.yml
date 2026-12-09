@@ -17,11 +17,11 @@ permissions:
 
 jobs:
   validate-project:
-    name: Validate UE5 project structure
+    name: Validate UE5 Mac project structure
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate project descriptor and required source files
+      - name: Validate project descriptor, Mac target and required source files
         shell: bash
         run: |
           set -euo pipefail
@@ -46,18 +46,26 @@ jobs:
               "Config/DefaultEngine.ini",
               "Config/DefaultGame.ini",
               "Config/DefaultInput.ini",
+              "Scripts/package-macos.sh",
           ]
           missing = [p for p in required if not (root / p).is_file()]
           if missing:
               raise SystemExit("Missing UE5 project files: " + ", ".join(missing))
 
+          engine_config = (root / "Config/DefaultEngine.ini").read_text()
+          assert "[/Script/MacTargetPlatform.MacTargetSettings]" in engine_config
+          assert "bBuildForArm64=True" in engine_config
+          assert "bBuildForIntel64=False" in engine_config
+
           module = (root / "Source/NorthVegasRoam/NorthVegasRoam.Build.cs").read_text()
           assert '"Core"' in module and '"Engine"' in module
           game_mode = (root / "Source/NorthVegasRoam/Game/NVRGameMode.cpp").read_text()
           assert "ANVRPlayerCharacter::StaticClass()" in game_mode
-          print("UE5 project descriptor and starter source structure validated.")
+          print("UE5.6 project structure and Apple Silicon Mac target validated.")
           PY
+      - name: Check macOS packaging script syntax
+        run: bash -n Unreal/Scripts/package-macos.sh
       - name: Report build limitation
         run: |
-          echo "This hosted job validates project structure only."
-          echo "A real Unreal compile/package requires an authorized UE5 installation on a configured developer machine or self-hosted runner."
+          echo "This hosted job validates project structure and packaging-script syntax only."
+          echo "A real Unreal compile/package requires an authorized UE5.6 installation on a Mac developer machine or configured self-hosted runner."
