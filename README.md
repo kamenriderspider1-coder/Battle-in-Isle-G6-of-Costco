@@ -2,6 +2,14 @@
 
 NorthVegasRoam is an in-development open-world life-simulation game set in North Las Vegas.
 
+## Nintendo Switch 1 native prototype
+
+The Switch target now has a separate SDL2/libnx gameplay implementation in `source/main.c`. It replaces the previous ASCII map with a perspective-projected 3D scene: a road corridor, sidewalks, local-style building blocks, desert landscaping, a player avatar and the purple Roadster. It includes walking/driving movement, a follow camera, controller input, simple destination interactions, and a small in-game HUD.
+
+**Switch controls:** left stick or D-pad to move/steer; A near the Roadster to enter or exit; X to interact; Y for the phone check-in bonus; Start to quit. Keyboard fallback is available in desktop SDL builds: arrows to move, V to enter/exit, E to interact, Escape to quit.
+
+The NRO workflow installs the Switch SDL2 port, compiles the native target, checks that the `.nro` exists, and uploads it as a workflow artifact on every relevant push. This is an early, low-poly playable foundation, not the complete open-world game: the map is still a compact approximation, building interiors, full persistence, advanced vehicle physics, traffic/NPC simulation, multiplayer and hardware play-testing remain unfinished.
+
 ## Primary development: Unity 6 HDRP | Legacy WebGL prototype milestone: v2.1.0
 
 The older Mac desktop app and browser entry point load the self-contained WebGL 2 prototype at [web/3d.html](web/3d.html). This is retained for reference while native Unity 6 HDRP development proceeds.
