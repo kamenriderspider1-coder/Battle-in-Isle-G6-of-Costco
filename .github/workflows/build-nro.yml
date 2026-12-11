@@ -2,6 +2,12 @@ name: Build Switch NRO
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "source/**"
+      - "Makefile"
+      - ".github/workflows/build-nro.yml"
 
 permissions:
   contents: read
@@ -31,4 +37,4 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" NorthVegasRoam.nro \
             --repo "${GITHUB_REPOSITORY}" \
             --title "NorthVegasRoam ${GITHUB_REF_NAME}" \
-            --notes "Automated Nintendo Switch NRO build. This is an early prototype; it is not the finished 3D open-world game."
+            --notes "Early Nintendo Switch homebrew prototype. Not the finished 3D open-world game."
