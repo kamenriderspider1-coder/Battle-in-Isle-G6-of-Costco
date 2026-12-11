@@ -21,7 +21,10 @@ jobs:
       - name: Install SDL2 for Nintendo Switch
         run: dkp-pacman -Sy --noconfirm switch-sdl2
       - name: Build native Nintendo Switch game
+        shell: bash
         run: |
+          export PATH="$DEVKITPRO/portlibs/switch/bin:$PATH"
+          command -v sdl2-config
           sdl2-config --version
           make clean
           make
